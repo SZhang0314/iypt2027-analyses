@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title data-zh="第10题　空气漩涡" data-en="Problem 10 · Air Vortex">第10题　空气漩涡</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="page-problem">
+<button class="theme-switch" id="themeSwitch" aria-label="切换暗色模式" title="切换暗色/亮色模式">
+  <span class="icon-light">☀️</span>
+  <span class="icon-dark">🌙</span>
+</button>
+
+<script>
+(function(){
+  const btn = document.getElementById('themeSwitch');
+  const html = document.documentElement;
+  
+  // 读取本地保存的主题
+  const saved = localStorage.getItem('iypt-theme');
+  if (saved) html.setAttribute('data-theme', saved);
+  
+  btn.addEventListener('click', () => {
+    const current = html.getAttribute('data-theme');
+    const next = current === 'dark' ? 'light' : 'dark';
+    html.setAttribute('data-theme', next);
+    localStorage.setItem('iypt-theme', next);
+  });
+})();
+</script>
+
+<div class="lang-switch">
+  <button data-lang="zh" class="active">中文</button>
+  <button data-lang="en">EN</button>
+</div>
+
+<nav class="top-bar container">
+  <a href="index.html" class="home-link" data-zh="&larr; 返回题目列表" data-en="&larr; Back to problem list">&larr; 返回题目列表</a>
+</nav>
+
+<main class="container">
+  <article>
+    <h1 data-zh="第10题　空气漩涡" data-en="Problem 10 · Air Vortex">第10题　空气漩涡</h1>
+    <p class="title-en">Air vortex</p>
+
+    <div class="summary-box">
+      <p data-zh="在一个盛有液体的容器底部放一根小棒状磁铁，用磁力搅拌器使它旋转。超过某一旋转速度后，从液面延伸到旋转磁铁附近会形成一条细的空气通道。请研究并解释这一现象。" data-en="A small rod-shaped magnet is placed at the bottom of a container with liquid and rotated with a magnetic stirrer. Above a certain rotation speed, a thin air channel forms from the free surface down to the rotating magnet. Investigate and explain this phenomenon.">在一个盛有液体的容器底部放一根小棒状磁铁，用磁力搅拌器使它旋转。超过某一旋转速度后，从液面延伸到旋转磁铁附近会形成一条细的空气通道。请研究并解释这一现象。</p>
+    </div>
+
+    <h2 data-zh="物理原理" data-en="Physical Principles">物理原理</h2>
+    
+    <details class="principle-accordion" open>
+      <summary><strong class="i18n-title" data-zh="自由涡与液面变形" data-en="Free vortex and surface deformation">自由涡与液面变形</strong></summary>
+      <div class="accordion-body">
+        <p data-zh="磁力搅拌器驱动液体旋转，形成类自由涡（vortex）流场。随着转速提高，液面中心因离心力下降，形成漏斗状涡孔。当涡心下降至旋转体附近时，形成连通的空气通道。这是离心力与重力平衡的结果。" data-en="The magnetic stirrer spins the liquid into a quasi-free vortex flow. With increasing speed, the centre of the surface drops due to centrifugal force, forming a funnel-shaped vortex. When the vortex centre reaches the rotating body, a connected air channel forms — the result of the balance between centrifugal force and gravity.">磁力搅拌器驱动液体旋转，形成类自由涡（vortex）流场。随着转速提高，液面中心因离心力下降，形成漏斗状涡孔。当涡心下降至旋转体附近时，形成连通的空气通道。这是离心力与重力平衡的结果。</p>
+      </div>
+    </details>
+    
+    <details class="principle-accordion" open>
+      <summary><strong class="i18n-title" data-zh="涡强度与转速门槛" data-en="Vortex strength and speed threshold">涡强度与转速门槛</strong></summary>
+      <div class="accordion-body">
+        <p data-zh="从离心力平衡关系看，液面下降量与旋转角速度 Ω 的平方和涡强度相关。存在一个临界转速 Ωc：超过后涡孔深度达到底部（液面下降量等于液深），形成空气通道。磁铁外形、液体粘度与密度会改变临界转速与通道形成条件。" data-en="From centrifugal balance, the surface drop scales with the square of the angular velocity Ω and with the vortex strength. A critical speed Ωc exists: beyond it the vortex depth reaches the bottom (the surface drop equals the liquid depth) and the air channel forms. Magnet shape, liquid viscosity and density modify the critical speed and channel-formation conditions.">从离心力平衡关系看，液面下降量与旋转角速度 Ω 的平方和涡强度相关。存在一个临界转速 Ωc：超过后涡孔深度达到底部（液面下降量等于液深），形成空气通道。磁铁外形、液体粘度与密度会改变临界转速与通道形成条件。</p>
+      </div>
+    </details>
+    
+    <details class="principle-accordion" open>
+      <summary><strong class="i18n-title" data-zh="粘度与涡结构" data-en="Viscosity and vortex structure">粘度与涡结构</strong></summary>
+      <div class="accordion-body">
+        <p data-zh="在底部，磁铁与液体的相对运动及边界层影响空气通道的形成与稳定。当转速足够高时，离心力克服重力与表面张力，使空气深入液体。可用伯努利方程与离心平衡近似描述液面形状与临界条件。" data-en="Near the bottom, the relative motion of magnet and liquid plus the boundary layers affect the formation and stability of the air channel. At sufficiently high speed, centrifugal force overcomes gravity and surface tension, driving air deep into the liquid. The surface profile and critical conditions can be modelled with Bernoulli&#39;s equation and centrifugal balance.">在底部，磁铁与液体的相对运动及边界层影响空气通道的形成与稳定。当转速足够高时，离心力克服重力与表面张力，使空气深入液体。可用伯努利方程与离心平衡近似描述液面形状与临界条件。</p>
+      </div>
+    </details>
+    
+    <details class="principle-accordion" open>
+      <summary><strong class="i18n-title" data-zh="可研究的参数" data-en="Tunable parameters">可研究的参数</strong></summary>
+      <div class="accordion-body">
+        <p data-zh="转速 Ω、液体粘度/密度、液深、磁铁尺寸与外形、容器形状、磁力引擎的旋转方式。" data-en="Rotation speed Ω, liquid viscosity/density, liquid depth, magnet size and shape, container geometry, stirring mechanism.">转速 Ω、液体粘度/密度、液深、磁铁尺寸与外形、容器形状、磁力引擎的旋转方式。</p>
+      </div>
+    </details>
+    
+
+    <h2 data-zh="参考资料链接" data-en="Reference Links">参考资料链接</h2>
+    <div class="ref-links-box">
+      
+      <ul class="ref-links">
+        
+        <li>
+          <a href="https://youtu.be/v16xvcW-Law" target="_blank" rel="noopener noreferrer">Вихрь в магнитной мешалке (youtube, GetAClass - Physics in experiments, 13.01.2026)</a>
+          
+            <span class="link-tag" data-zh="&#9654; 视频" data-en="&#9654; Video">&#9654; 视频</span>
+          
+        </li>
+        
+        <li>
+          <a href="https://youtu.be/vClS9qHNxls" target="_blank" rel="noopener noreferrer">Sweatpants, 29.12.2025)</a>
+          
+            <span class="link-tag" data-zh="&#9654; 视频" data-en="&#9654; Video">&#9654; 视频</span>
+          
+        </li>
+        
+        <li>
+          <a href="https://youtu.be/5fsiA8UY8Q4" target="_blank" rel="noopener noreferrer">DIY a Water Vortex with Magnets | Magnetic Games (youtube, Magnetic Games, 27.06.2020)</a>
+          
+            <span class="link-tag" data-zh="&#9654; 视频" data-en="&#9654; Video">&#9654; 视频</span>
+          
+        </li>
+        
+        <li>
+          <a href="https://en.wikipedia.org/wiki/Vortex" target="_blank" rel="noopener noreferrer">Wikipedia: Vortex</a>
+          
+            <span class="link-tag" data-zh="维基百科" data-en="Wikipedia">维基百科</span>
+          
+        </li>
+        
+        <li>
+          <a href="https://en.wikipedia.org/wiki/Whirlpool" target="_blank" rel="noopener noreferrer">Wikipedia: Whirlpool</a>
+          
+            <span class="link-tag" data-zh="维基百科" data-en="Wikipedia">维基百科</span>
+          
+        </li>
+        
+        <li>
+          <a href="https://en.wikipedia.org/wiki/Magnetic_stirrer" target="_blank" rel="noopener noreferrer">Wikipedia: Magnetic stirrer</a>
+          
+            <span class="link-tag" data-zh="维基百科" data-en="Wikipedia">维基百科</span>
+          
+        </li>
+        
+        <li>
+          <a href="https://doi.org/10.1017/jfm.2025.10778" target="_blank" rel="noopener noreferrer">amphibious rotor transitions. J. Fluid Mech. 1022, A18 (2025)</a>
+          
+            <span class="link-tag" data-zh="论文" data-en="Paper">论文</span>
+          
+        </li>
+        
+        <li>
+          <a href="https://doi.org/10.1017/flo.2022.24" target="_blank" rel="noopener noreferrer">The transition to aeration in turbulent two-phase mixing in stirred vessels. Flow 2, E30 (2022)</a>
+          
+            <span class="link-tag" data-zh="论文" data-en="Paper">论文</span>
+          
+        </li>
+        
+        <li>
+          <a href="https://doi.org/10.1016/j.ces.2021.116787" target="_blank" rel="noopener noreferrer">Chem. Eng. Sci. 243, 116787 (2021)</a>
+          
+            <span class="link-tag" data-zh="论文" data-en="Paper">论文</span>
+          
+        </li>
+        
+        <li>
+          <a href="https://doi.org/10.1016/j.nucengdes.2021.111450" target="_blank" rel="noopener noreferrer">numbers. Nucl. Eng. Des. 384, 111450 (2021)</a>
+          
+            <span class="link-tag" data-zh="论文" data-en="Paper">论文</span>
+          
+        </li>
+        
+        <li>
+          <a href="https://doi.org/10.1016/j.cej.2019.02.130" target="_blank" rel="noopener noreferrer">in an unbaffled vessel stirred by on-axis and eccentric impellers. Chem. Eng. J. 367, 25-36 (2019)</a>
+          
+            <span class="link-tag" data-zh="论文" data-en="Paper">论文</span>
+          
+        </li>
+        
+        <li>
+          <a href="https://www.physicsforums.com/threads/vortex-physics-explained-bernoullis-principle-beaker-resistance.818952/" target="_blank" rel="noopener noreferrer">physicsforums.com, Jun 13, 2015)</a>
+          
+            <span class="link-tag" data-zh="网页" data-en="Web">网页</span>
+          
+        </li>
+        
+        <li>
+          <a href="https://edu.rsc.org/feature/chemical-tornadoes/2020115.article" target="_blank" rel="noopener noreferrer">1 November 2009)</a>
+          
+            <span class="link-tag" data-zh="网页" data-en="Web">网页</span>
+          
+        </li>
+        
+      </ul>
+      
+    </div>
+
+    <h2 data-zh="参考资料" data-en="References">参考资料</h2>
+    <div class="ref-box">
+      <ul>
+        
+        <li data-zh="期刊：G. Halász 等, &#34;Vortex flow generated by a magnetic stirrer&#34;, Am. J. Phys. 75, 1092 (2007)——磁力搅拌器涡流的基础研究。" data-en="G. Halász et al., &#39;Vortex flow generated by a magnetic stirrer&#39;, Am. J. Phys. 75, 1092 (2007) — fundamental study.">期刊：G. Halász 等, &#34;Vortex flow generated by a magnetic stirrer&#34;, Am. J. Phys. 75, 1092 (2007)——磁力搅拌器涡流的基础研究。</li>
+        
+        <li data-zh="期刊：T. Mahmud 等, &#34;Measurements and modelling of free-surface turbulent flows induced by a magnetic stirrer&#34;, Chem. Eng. Sci. 64, 4197 (2009)。" data-en="T. Mahmud et al., &#39;Measurements and modelling of free-surface turbulent flows induced by a magnetic stirrer&#39;, Chem. Eng. Sci. 64, 4197 (2009).">期刊：T. Mahmud 等, &#34;Measurements and modelling of free-surface turbulent flows induced by a magnetic stirrer&#34;, Chem. Eng. Sci. 64, 4197 (2009)。</li>
+        
+        <li data-zh="期刊：L. Kahouadji 等, &#34;The transition to aeration in turbulent two-phase mixing in stirred vessels&#34;, Flow 2, E30 (2022)——液面吸气转变。" data-en="L. Kahouadji et al., &#39;The transition to aeration in turbulent two-phase mixing in stirred vessels&#39;, Flow 2, E30 (2022) — air-entrainment transition.">期刊：L. Kahouadji 等, &#34;The transition to aeration in turbulent two-phase mixing in stirred vessels&#34;, Flow 2, E30 (2022)——液面吸气转变。</li>
+        
+        <li data-zh="视频：GetAClass &#34;Vortex in a magnetic stirrer&#34; 及 &#34;DIY a Water Vortex with Magnets&#34;——直观演示。" data-en="Videos: GetAClass &#39;Vortex in a magnetic stirrer&#39;; &#39;DIY a Water Vortex with Magnets&#39;.">视频：GetAClass &#34;Vortex in a magnetic stirrer&#34; 及 &#34;DIY a Water Vortex with Magnets&#34;——直观演示。</li>
+        
+        <li data-zh="概念条目：Wikipedia 的 Vortex、Whirlpool、Magnetic stirrer。" data-en="Concepts: Wikipedia entries on Vortex, Whirlpool, Magnetic stirrer.">概念条目：Wikipedia 的 Vortex、Whirlpool、Magnetic stirrer。</li>
+        
+      </ul>
+    </div>
+  </article>
+
+  <nav class="page-nav">
+    <div class="nav-prev">
+      
+        <a href="problem9.html" data-zh="&larr; 上一题（第9题）" data-en="&larr; Previous (Problem 9)">&larr; 上一题（第9题）</a>
+      
+    </div>
+    <div class="nav-next">
+      
+        <a href="problem11.html" data-zh="下一题（第11题）&rarr;" data-en="Next (Problem 11) &rarr;">下一题（第11题）&rarr;</a>
+      
+    </div>
+  </nav>
+</main>
+
+<footer>
+  <p data-zh="解析整理：基于 IYPT 2027 官方题目与参考工具手册（First Day Draft, July 16, 2026）" data-en="Compiled from the official IYPT 2027 problems and the Reference Kit (First Day Draft, July 16, 2026)">解析整理：基于 IYPT 2027 官方题目与参考工具手册（First Day Draft, July 16, 2026）</p>
+</footer>
+
+<script src="js/i18n.js"></script>
+</body>
+</html>

@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title data-zh="第7题　下沉漏斗" data-en="Problem 7 · Sinking Funnel">第7题　下沉漏斗</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="page-problem">
+<button class="theme-switch" id="themeSwitch" aria-label="切换暗色模式" title="切换暗色/亮色模式">
+  <span class="icon-light">☀️</span>
+  <span class="icon-dark">🌙</span>
+</button>
+
+<script>
+(function(){
+  const btn = document.getElementById('themeSwitch');
+  const html = document.documentElement;
+  
+  // 读取本地保存的主题
+  const saved = localStorage.getItem('iypt-theme');
+  if (saved) html.setAttribute('data-theme', saved);
+  
+  btn.addEventListener('click', () => {
+    const current = html.getAttribute('data-theme');
+    const next = current === 'dark' ? 'light' : 'dark';
+    html.setAttribute('data-theme', next);
+    localStorage.setItem('iypt-theme', next);
+  });
+})();
+</script>
+
+<div class="lang-switch">
+  <button data-lang="zh" class="active">中文</button>
+  <button data-lang="en">EN</button>
+</div>
+
+<nav class="top-bar container">
+  <a href="index.html" class="home-link" data-zh="&larr; 返回题目列表" data-en="&larr; Back to problem list">&larr; 返回题目列表</a>
+</nav>
+
+<main class="container">
+  <article>
+    <h1 data-zh="第7题　下沉漏斗" data-en="Problem 7 · Sinking Funnel">第7题　下沉漏斗</h1>
+    <p class="title-en">Sinking funnel</p>
+
+    <div class="summary-box">
+      <p data-zh="将一个长柄且足够重的漏斗以柄朝下的方式释放进水中，它会经历一系列阻尼的竖直振动并渐渐下沉。请研究下沉漏斗的运动、稳定性以及漏斗翻倒的条件。" data-en="Release a long-handled, sufficiently heavy funnel into water with the handle pointing down; it undergoes a series of damped vertical oscillations and gradually sinks. Investigate the motion of the sinking funnel, its stability, and the conditions under which it falls over.">将一个长柄且足够重的漏斗以柄朝下的方式释放进水中，它会经历一系列阻尼的竖直振动并渐渐下沉。请研究下沉漏斗的运动、稳定性以及漏斗翻倒的条件。</p>
+    </div>
+
+    <h2 data-zh="物理原理" data-en="Physical Principles">物理原理</h2>
+    
+    <details class="principle-accordion" open>
+      <summary><strong class="i18n-title" data-zh="浮力与振荡" data-en="Buoyancy and oscillation">浮力与振荡</strong></summary>
+      <div class="accordion-body">
+        <p data-zh="漏斗入水时，困在漏斗内部的空气被水压缩，产生瞬时浮力；同时水从漏斗口流入（遵循托里拆利定律）。这两个过程相互耦合，使得漏斗在做阻尼竖直振动的同时缓缓下沉。若没有阻尼这近似于压缩气体-水柱的类弹簧系统。" data-en="When the funnel enters water, the air trapped inside is compressed, producing transient buoyancy, while water flows in through the mouth (Torricelli&#39;s law). These two processes couple: the funnel performs damped vertical oscillations while slowly sinking. Without damping this resembles a spring-like compressed-gas/water-column system.">漏斗入水时，困在漏斗内部的空气被水压缩，产生瞬时浮力；同时水从漏斗口流入（遵循托里拆利定律）。这两个过程相互耦合，使得漏斗在做阻尼竖直振动的同时缓缓下沉。若没有阻尼这近似于压缩气体-水柱的类弹簧系统。</p>
+      </div>
+    </details>
+    
+    <details class="principle-accordion" open>
+      <summary><strong class="i18n-title" data-zh="稳定性与翻倒" data-en="Stability and capsizing">稳定性与翻倒</strong></summary>
+      <div class="accordion-body">
+        <p data-zh="漏斗是凹体，自由液面位于漏斗内部时，浮力作用点（浮心）与重心的相对位置决定稳定性（稳心高度 GM / metacentric height、初始稳性）。当下沉到某个深度、气锁部分消失或浮心偏位时，漏斗失稳并翻倒。这与（&#34;Saxon bowl&#34;）现象类似。" data-en="For a concave body with the free surface inside the funnel, stability is set by the relative positions of the centre of buoyancy and the centre of mass (metacentric height GM, initial stability). Sinking past a critical depth — losing part of the air lock or shifting the buoyancy — destabilizes the funnel so it tips over (cf. the &#39;Saxon bowl&#39;).">漏斗是凹体，自由液面位于漏斗内部时，浮力作用点（浮心）与重心的相对位置决定稳定性（稳心高度 GM / metacentric height、初始稳性）。当下沉到某个深度、气锁部分消失或浮心偏位时，漏斗失稳并翻倒。这与（&#34;Saxon bowl&#34;）现象类似。</p>
+      </div>
+    </details>
+    
+    <details class="principle-accordion" open>
+      <summary><strong class="i18n-title" data-zh="附加质量与流体阻力" data-en="Added mass and fluid drag">附加质量与流体阻力</strong></summary>
+      <div class="accordion-body">
+        <p data-zh="漏斗加速度下沉时，周围流体被推开，产生&#34;附加质量&#34;作用力（added mass），降低了有效加速度，使振动更缓慢。流体粘性阻力使振动逐渐阻尼。" data-en="An accelerating funnel pushes surrounding fluid aside — this &#39;added mass&#39; reduces the effective acceleration and slows the oscillations. Viscous drag gradually damps them.">漏斗加速度下沉时，周围流体被推开，产生&#34;附加质量&#34;作用力（added mass），降低了有效加速度，使振动更缓慢。流体粘性阻力使振动逐渐阻尼。</p>
+      </div>
+    </details>
+    
+    <details class="principle-accordion" open>
+      <summary><strong class="i18n-title" data-zh="可研究的参数" data-en="Tunable parameters">可研究的参数</strong></summary>
+      <div class="accordion-body">
+        <p data-zh="漏斗几何（口径、深度、柄长）、质量/配重、气锁体积、液体密度与粘度、释放深度。" data-en="Funnel geometry (mouth size, depth, handle length), mass/ballast, trapped-air volume, liquid density and viscosity, release depth.">漏斗几何（口径、深度、柄长）、质量/配重、气锁体积、液体密度与粘度、释放深度。</p>
+      </div>
+    </details>
+    
+
+    <h2 data-zh="参考资料链接" data-en="Reference Links">参考资料链接</h2>
+    <div class="ref-links-box">
+      
+      <ul class="ref-links">
+        
+        <li>
+          <a href="https://youtube.com/shorts/oWBBG1vxZG4" target="_blank" rel="noopener noreferrer">Reproduction of Dancing Funnel (youtube, Alex Mirkin, 26.06.2026)</a>
+          
+            <span class="link-tag" data-zh="&#9654; 视频" data-en="&#9654; Video">&#9654; 视频</span>
+          
+        </li>
+        
+        <li>
+          <a href="https://youtube.com/shorts/b62XwNUpvfg" target="_blank" rel="noopener noreferrer">Reproduction of Dancing Funnel with additional weight (youtube, Alex Mirkin, 26.06.2026)</a>
+          
+            <span class="link-tag" data-zh="&#9654; 视频" data-en="&#9654; Video">&#9654; 视频</span>
+          
+        </li>
+        
+        <li>
+          <a href="https://youtube.com/shorts/AqK3Hf5oFT4" target="_blank" rel="noopener noreferrer">Saxon Bowl 正面下沉 (youtube, 晏玲 , 13.04.2020)</a>
+          
+            <span class="link-tag" data-zh="&#9654; 视频" data-en="&#9654; Video">&#9654; 视频</span>
+          
+        </li>
+        
+        <li>
+          <a href="https://en.wikipedia.org/wiki/Metacentric_height" target="_blank" rel="noopener noreferrer">Wikipedia: Metacentric height</a>
+          
+            <span class="link-tag" data-zh="维基百科" data-en="Wikipedia">维基百科</span>
+          
+        </li>
+        
+        <li>
+          <a href="https://en.wikipedia.org/wiki/Ship_stability" target="_blank" rel="noopener noreferrer">Wikipedia: Ship stability</a>
+          
+            <span class="link-tag" data-zh="维基百科" data-en="Wikipedia">维基百科</span>
+          
+        </li>
+        
+        <li>
+          <a href="https://en.wikipedia.org/wiki/Added_mass" target="_blank" rel="noopener noreferrer">Wikipedia: Added mass</a>
+          
+            <span class="link-tag" data-zh="维基百科" data-en="Wikipedia">维基百科</span>
+          
+        </li>
+        
+        <li>
+          <a href="https://doi.org/10.1088/1361-6404/ad7107" target="_blank" rel="noopener noreferrer">J. Otto and C. E Mungan. Flow of water out of a funnel. Eur. J. Phys. 45, 5, 055007 (2024)</a>
+          
+            <span class="link-tag" data-zh="论文" data-en="Paper">论文</span>
+          
+        </li>
+        
+        <li>
+          <a href="https://doi.org/10.1017/jfm.2024.179" target="_blank" rel="noopener noreferrer">B. Voisin. Buoyancy oscillations. J. Fluid Mech. 984, A29 (2024)</a>
+          
+            <span class="link-tag" data-zh="论文" data-en="Paper">论文</span>
+          
+        </li>
+        
+        <li>
+          <a href="https://doi.org/10.1088/1361-6404/ad57a2" target="_blank" rel="noopener noreferrer">internal gravity waves in a stratified fluid. Eur. J. Phys. 45, 4, 045803 (2024)</a>
+          
+            <span class="link-tag" data-zh="论文" data-en="Paper">论文</span>
+          
+        </li>
+        
+        <li>
+          <a href="https://doi.org/10.1088/1361-6404/ac4b6a" target="_blank" rel="noopener noreferrer">Saxon bowls. Eur. J. Phys. 43, 2, 024001 (2022)</a>
+          
+            <span class="link-tag" data-zh="论文" data-en="Paper">论文</span>
+          
+        </li>
+        
+        <li>
+          <a href="https://doi.org/10.1119/1.5095945" target="_blank" rel="noopener noreferrer">R. P. Smith and E. H. Matlis. Gravity-driven fluid oscillations in a drinking straw. Am. J. Phys. 87, 6, 433-435 (2019)</a>
+          
+            <span class="link-tag" data-zh="论文" data-en="Paper">论文</span>
+          
+        </li>
+        
+        <li>
+          <a href="https://www.usna.edu/Users/physics/mungan/_files/documents/Publications/EJP37.pdf" target="_blank" rel="noopener noreferrer">https://doi.org/10.1088/1361-6404/ad7107</a>
+          
+            <span class="link-tag" data-zh="网页" data-en="Web">网页</span>
+          
+        </li>
+        
+        <li>
+          <a href="https://web.archive.org/web/20191002171303/http://ilinblog.ru/article.php?id_article=58" target="_blank" rel="noopener noreferrer">analytical solution from ilinblog (Саксонская миска) (Ivan Ilin, 25 2019)</a>
+          
+            <span class="link-tag" data-zh="网页" data-en="Web">网页</span>
+          
+        </li>
+        
+      </ul>
+      
+    </div>
+
+    <h2 data-zh="参考资料" data-en="References">参考资料</h2>
+    <div class="ref-box">
+      <ul>
+        
+        <li data-zh="期刊：S. Jaikumar &amp; L. Yang, &#34;Theoretical and experimental study of motion and sinking time of Saxon bowls&#34;, Eur. J. Phys. 43, 024001 (2022)——与本题同源。" data-en="S. Jaikumar &amp; L. Yang, &#39;Theoretical and experimental study of motion and sinking time of Saxon bowls&#39;, Eur. J. Phys. 43, 024001 (2022) — same family of phenomena.">期刊：S. Jaikumar &amp; L. Yang, &#34;Theoretical and experimental study of motion and sinking time of Saxon bowls&#34;, Eur. J. Phys. 43, 024001 (2022)——与本题同源。</li>
+        
+        <li data-zh="期刊：R. P. Smith &amp; E. H. Matlis, &#34;Gravity-driven fluid oscillations in a drinking straw&#34;, Am. J. Phys. 87, 433 (2019)；P. Weidman &amp; I. Kliakhandler, &#34;Gravitational oscillations of a capped liquid-air column&#34;, Phys. Fluids 26, 047101 (2014)——气-液柱振动的理论模型。" data-en="R. P. Smith &amp; E. H. Matlis, &#39;Gravity-driven fluid oscillations in a drinking straw&#39;, Am. J. Phys. 87, 433 (2019); P. Weidman &amp; I. Kliakhandler, &#39;Gravitational oscillations of a capped liquid-air column&#39;, Phys. Fluids 26, 047101 (2014) — theoretical gas–liquid column models.">期刊：R. P. Smith &amp; E. H. Matlis, &#34;Gravity-driven fluid oscillations in a drinking straw&#34;, Am. J. Phys. 87, 433 (2019)；P. Weidman &amp; I. Kliakhandler, &#34;Gravitational oscillations of a capped liquid-air column&#34;, Phys. Fluids 26, 047101 (2014)——气-液柱振动的理论模型。</li>
+        
+        <li data-zh="期刊：J. Otto &amp; C. E. Mungan, &#34;Flow of water out of a funnel&#34;, Eur. J. Phys. 45, 055007 (2024)——漏斗流出的动力学。" data-en="J. Otto &amp; C. E. Mungan, &#39;Flow of water out of a funnel&#39;, Eur. J. Phys. 45, 055007 (2024) — dynamics of flow out of a funnel.">期刊：J. Otto &amp; C. E. Mungan, &#34;Flow of water out of a funnel&#34;, Eur. J. Phys. 45, 055007 (2024)——漏斗流出的动力学。</li>
+        
+        <li data-zh="视频：“Saxon Bowl IYPT 2020 Problem 6” 及 GetAClass 演示视频；Alex Mirkin 2026 漏斗再现视频。" data-en="Videos: &#39;Saxon Bowl IYPT 2020 Problem 6&#39; and GetAClass demos; Alex Mirkin&#39;s 2026 funnel recreation.">视频：“Saxon Bowl IYPT 2020 Problem 6” 及 GetAClass 演示视频；Alex Mirkin 2026 漏斗再现视频。</li>
+        
+        <li data-zh="概念条目：Wikipedia 的 Metacentric height、Ship stability、Added mass、Torricelli’s law、Archimedes’ principle、Buoyancy、Damped harmonic motion。" data-en="Concepts: Wikipedia entries on Metacentric height, Ship stability, Added mass, Torricelli&#39;s law, Archimedes&#39; principle, Buoyancy, Damped harmonic motion.">概念条目：Wikipedia 的 Metacentric height、Ship stability、Added mass、Torricelli’s law、Archimedes’ principle、Buoyancy、Damped harmonic motion。</li>
+        
+      </ul>
+    </div>
+  </article>
+
+  <nav class="page-nav">
+    <div class="nav-prev">
+      
+        <a href="problem6.html" data-zh="&larr; 上一题（第6题）" data-en="&larr; Previous (Problem 6)">&larr; 上一题（第6题）</a>
+      
+    </div>
+    <div class="nav-next">
+      
+        <a href="problem8.html" data-zh="下一题（第8题）&rarr;" data-en="Next (Problem 8) &rarr;">下一题（第8题）&rarr;</a>
+      
+    </div>
+  </nav>
+</main>
+
+<footer>
+  <p data-zh="解析整理：基于 IYPT 2027 官方题目与参考工具手册（First Day Draft, July 16, 2026）" data-en="Compiled from the official IYPT 2027 problems and the Reference Kit (First Day Draft, July 16, 2026)">解析整理：基于 IYPT 2027 官方题目与参考工具手册（First Day Draft, July 16, 2026）</p>
+</footer>
+
+<script src="js/i18n.js"></script>
+</body>
+</html>

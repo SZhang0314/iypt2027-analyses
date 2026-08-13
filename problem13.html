@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title data-zh="第13题　涡街摆" data-en="Problem 13 · Vortex Pendulum">第13题　涡街摆</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="page-problem">
+<button class="theme-switch" id="themeSwitch" aria-label="切换暗色模式" title="切换暗色/亮色模式">
+  <span class="icon-light">☀️</span>
+  <span class="icon-dark">🌙</span>
+</button>
+
+<script>
+(function(){
+  const btn = document.getElementById('themeSwitch');
+  const html = document.documentElement;
+  
+  // 读取本地保存的主题
+  const saved = localStorage.getItem('iypt-theme');
+  if (saved) html.setAttribute('data-theme', saved);
+  
+  btn.addEventListener('click', () => {
+    const current = html.getAttribute('data-theme');
+    const next = current === 'dark' ? 'light' : 'dark';
+    html.setAttribute('data-theme', next);
+    localStorage.setItem('iypt-theme', next);
+  });
+})();
+</script>
+
+<div class="lang-switch">
+  <button data-lang="zh" class="active">中文</button>
+  <button data-lang="en">EN</button>
+</div>
+
+<nav class="top-bar container">
+  <a href="index.html" class="home-link" data-zh="&larr; 返回题目列表" data-en="&larr; Back to problem list">&larr; 返回题目列表</a>
+</nav>
+
+<main class="container">
+  <article>
+    <h1 data-zh="第13题　涡街摆" data-en="Problem 13 · Vortex Pendulum">第13题　涡街摆</h1>
+    <p class="title-en">Vortex pendulum</p>
+
+    <div class="summary-box">
+      <p data-zh="一个竖直圆柱形摆锤的摆悬挂在流水槽上方。当摆锤部分浸入水中时，水流可能使摆沿垂直于水流的方向摆动。请解释该现象并确定其如何取决于相关参数。" data-en="A pendulum with a vertical cylindrical bob is suspended above a water flume. When the bob is partly immersed, the water flow can cause the pendulum to oscillate perpendicular to the flow. Explain the phenomenon and determine how it depends on relevant parameters.">一个竖直圆柱形摆锤的摆悬挂在流水槽上方。当摆锤部分浸入水中时，水流可能使摆沿垂直于水流的方向摆动。请解释该现象并确定其如何取决于相关参数。</p>
+    </div>
+
+    <h2 data-zh="物理原理" data-en="Physical Principles">物理原理</h2>
+    
+    <details class="principle-accordion" open>
+      <summary><strong class="i18n-title" data-zh="涡脱落与涡致振动（VIV）" data-en="Vortex shedding and vortex-induced vibration (VIV)">涡脱落与涡致振动（VIV）</strong></summary>
+      <div class="accordion-body">
+        <p data-zh="当水流绕过部分浸没的圆柱（摆锤）时，会在其下游交替脱落旋涡（卡门涡街，Kármán vortex street）。交替的涡脱落产生垂直于流动方向的随时间变化的升力，把柱体推向两侧，从而驱动摆做横向（垂直流向）振荡。这正是涡致振动（vortex-induced vibration, VIV）机制。" data-en="When flow passes the partly immersed cylinder (bob), alternating vortices are shed downstream (Kármán vortex street). The alternating shedding produces a time-varying lift perpendicular to the flow, pushing the cylinder sideways and driving the transverse oscillation — the vortex-induced vibration (VIV) mechanism.">当水流绕过部分浸没的圆柱（摆锤）时，会在其下游交替脱落旋涡（卡门涡街，Kármán vortex street）。交替的涡脱落产生垂直于流动方向的随时间变化的升力，把柱体推向两侧，从而驱动摆做横向（垂直流向）振荡。这正是涡致振动（vortex-induced vibration, VIV）机制。</p>
+      </div>
+    </details>
+    
+    <details class="principle-accordion" open>
+      <summary><strong class="i18n-title" data-zh="锁定（lock-in）与共振" data-en="Lock-in and resonance">锁定（lock-in）与共振</strong></summary>
+      <div class="accordion-body">
+        <p data-zh="涡脱落频率由斯特劳哈尔数决定：f ≈ St·U/d（St≈0.2，U 为流速，d 为直径）。当脱落频率接近摆的自然频率时，出现&#34;锁定&#34;（lock-in）：摆以固定频率大幅振荡，振荡反过来同步涡的脱落。摆的横向运动幅度在锁定区间明显增大。" data-en="The shedding frequency follows the Strouhal law: f ≈ St·U/d (St ≈ 0.2, U flow speed, d diameter). When the shedding frequency approaches the pendulum&#39;s natural frequency, &#39;lock-in&#39; occurs: the pendulum oscillates at a fixed frequency with large amplitude, and the oscillation in turn synchronizes the shedding. The transverse amplitude grows markedly in the lock-in regime.">涡脱落频率由斯特劳哈尔数决定：f ≈ St·U/d（St≈0.2，U 为流速，d 为直径）。当脱落频率接近摆的自然频率时，出现&#34;锁定&#34;（lock-in）：摆以固定频率大幅振荡，振荡反过来同步涡的脱落。摆的横向运动幅度在锁定区间明显增大。</p>
+      </div>
+    </details>
+    
+    <details class="principle-accordion" open>
+      <summary><strong class="i18n-title" data-zh="部分浸没与附加质量" data-en="Partial immersion and added mass">部分浸没与附加质量</strong></summary>
+      <div class="accordion-body">
+        <p data-zh="摆锤部分浸水时，被排开的水（附加质量 added mass）和浮力改变其有效质量与自然频率，同时自由液面与浸没深度影响涡结构。浸没深度、流速、摆的质量/长度均影响是否进入锁定及振幅大小。" data-en="Immersion displaces water (added mass) and changes buoyancy, altering the effective mass and natural frequency; the free surface and immersion depth also affect the vortex structure. Immersion depth, flow speed and pendulum mass/length determine whether lock-in occurs and the resulting amplitude.">摆锤部分浸水时，被排开的水（附加质量 added mass）和浮力改变其有效质量与自然频率，同时自由液面与浸没深度影响涡结构。浸没深度、流速、摆的质量/长度均影响是否进入锁定及振幅大小。</p>
+      </div>
+    </details>
+    
+    <details class="principle-accordion" open>
+      <summary><strong class="i18n-title" data-zh="可研究的参数" data-en="Tunable parameters">可研究的参数</strong></summary>
+      <div class="accordion-body">
+        <p data-zh="流速 U、圆柱直径 d、浸没深度、摆长/质量（决定自然频率）、水密度与粘度（雷诺数）、斯特劳哈尔数与锁定区间。" data-en="Flow speed U, cylinder diameter d, immersion depth, pendulum length/mass (setting the natural frequency), water density and viscosity (Reynolds number), Strouhal number, lock-in range.">流速 U、圆柱直径 d、浸没深度、摆长/质量（决定自然频率）、水密度与粘度（雷诺数）、斯特劳哈尔数与锁定区间。</p>
+      </div>
+    </details>
+    
+
+    <h2 data-zh="参考资料链接" data-en="Reference Links">参考资料链接</h2>
+    <div class="ref-links-box">
+      
+      <ul class="ref-links">
+        
+        <li>
+          <a href="https://www.youtube.com/shorts/ijsY3Dbu9Tc" target="_blank" rel="noopener noreferrer">VIV in waves (youtube, Narakorn Srinil, 17.10.2024)</a>
+          
+            <span class="link-tag" data-zh="&#9654; 视频" data-en="&#9654; Video">&#9654; 视频</span>
+          
+        </li>
+        
+        <li>
+          <a href="https://www.youtube.com/shorts/PAKInUlWeGY" target="_blank" rel="noopener noreferrer">Vortex Induced Vibration Based Hydro Turbine (youtube, Sumesh Ghatane, 06.10.2023)</a>
+          
+            <span class="link-tag" data-zh="&#9654; 视频" data-en="&#9654; Video">&#9654; 视频</span>
+          
+        </li>
+        
+        <li>
+          <a href="https://youtu.be/2k-4cZdlRNQ" target="_blank" rel="noopener noreferrer">(youtube, Xingwen Zheng, 28.10.2022)</a>
+          
+            <span class="link-tag" data-zh="&#9654; 视频" data-en="&#9654; Video">&#9654; 视频</span>
+          
+        </li>
+        
+        <li>
+          <a href="https://en.wikipedia.org/wiki/Vortex-induced_vibration" target="_blank" rel="noopener noreferrer">Wikipedia: Vortex-induced vibration</a>
+          
+            <span class="link-tag" data-zh="维基百科" data-en="Wikipedia">维基百科</span>
+          
+        </li>
+        
+        <li>
+          <a href="https://en.wikipedia.org/wiki/K%C3%A1rm%C3%A1n_vortex_street" target="_blank" rel="noopener noreferrer">Wikipedia: Kármán vortex street</a>
+          
+            <span class="link-tag" data-zh="维基百科" data-en="Wikipedia">维基百科</span>
+          
+        </li>
+        
+        <li>
+          <a href="https://en.wikipedia.org/wiki/Vortex_shedding" target="_blank" rel="noopener noreferrer">Wikipedia: Vortex shedding</a>
+          
+            <span class="link-tag" data-zh="维基百科" data-en="Wikipedia">维基百科</span>
+          
+        </li>
+        
+        <li>
+          <a href="https://doi.org/10.1016/j.jfluidstructs.2025.104449" target="_blank" rel="noopener noreferrer">Fluids Struct. 140, 104449 (2026)</a>
+          
+            <span class="link-tag" data-zh="论文" data-en="Paper">论文</span>
+          
+        </li>
+        
+        <li>
+          <a href="https://doi.org/10.1017/jfm.2024.1122" target="_blank" rel="noopener noreferrer">lock-in for circular cylinders in an oscillating flow. J. Fluid Mech. 1002, A37 (2025)</a>
+          
+            <span class="link-tag" data-zh="论文" data-en="Paper">论文</span>
+          
+        </li>
+        
+        <li>
+          <a href="https://doi.org/10.1016/j.apor.2025.104430" target="_blank" rel="noopener noreferrer">Ocean Res. 154, 104430 (2025)</a>
+          
+            <span class="link-tag" data-zh="论文" data-en="Paper">论文</span>
+          
+        </li>
+        
+        <li>
+          <a href="https://doi.org/10.1017/jfm.2023.1008" target="_blank" rel="noopener noreferrer">Dynamics of heavy subaqueous spherical pendulums. J. Fluid Mech. 978, A19 (2024)</a>
+          
+            <span class="link-tag" data-zh="论文" data-en="Paper">论文</span>
+          
+        </li>
+        
+        <li>
+          <a href="https://doi.org/10.1063/5.0206451" target="_blank" rel="noopener noreferrer">effects. Phys. Fluids 36, 7, 077132 (2024)</a>
+          
+            <span class="link-tag" data-zh="论文" data-en="Paper">论文</span>
+          
+        </li>
+        
+        <li>
+          <a href="https://physics.stackexchange.com/questions/852624/what-causes-the-oscillation-in-vortex-shedding" target="_blank" rel="noopener noreferrer">What causes the oscillation in vortex shedding? (Wyatt, physics.stackexchange.com, May 28, 2025)</a>
+          
+            <span class="link-tag" data-zh="网页" data-en="Web">网页</span>
+          
+        </li>
+        
+        <li>
+          <a href="https://physics.stackexchange.com/questions/514979/how-do-the-vortices-in-vortex-induced-vibrations-viv-form" target="_blank" rel="noopener noreferrer">physics.stackexchange.com, Nov 20, 2019)</a>
+          
+            <span class="link-tag" data-zh="网页" data-en="Web">网页</span>
+          
+        </li>
+        
+      </ul>
+      
+    </div>
+
+    <h2 data-zh="参考资料" data-en="References">参考资料</h2>
+    <div class="ref-box">
+      <ul>
+        
+        <li data-zh="期刊/综述：C. H. K. Williamson &amp; R. Govardhan, &#34;Vortex-induced vibrations&#34;, Annu. Rev. Fluid Mech. 36, 413 (2004)——权威综述。" data-en="C. H. K. Williamson &amp; R. Govardhan, &#39;Vortex-induced vibrations&#39;, Annu. Rev. Fluid Mech. 36, 413 (2004) — authoritative review.">期刊/综述：C. H. K. Williamson &amp; R. Govardhan, &#34;Vortex-induced vibrations&#34;, Annu. Rev. Fluid Mech. 36, 413 (2004)——权威综述。</li>
+        
+        <li data-zh="期刊：R. Govardhan &amp; C. H. K. Williamson, &#34;Resonance forever: existence of a critical mass...&#34;, J. Fluid Mech. 473, 147 (2002)——临界质量与无限共振。" data-en="R. Govardhan &amp; C. H. K. Williamson, &#39;Resonance forever: Existence of a critical mass...&#39;, J. Fluid Mech. 473, 147 (2002) — critical mass and infinite resonance.">期刊：R. Govardhan &amp; C. H. K. Williamson, &#34;Resonance forever: existence of a critical mass...&#34;, J. Fluid Mech. 473, 147 (2002)——临界质量与无限共振。</li>
+        
+        <li data-zh="期刊：D. Kim, M. Song, D. Kim, &#34;Large-amplitude flow-induced vibration of cylindrical pendulums&#34;, J. Fluids Struct. 79, 39 (2018)——圆柱摆的大振幅流致振动，与本题直接相关。" data-en="D. Kim, M. Song, D. Kim, &#39;Large-amplitude flow-induced vibration of cylindrical pendulums&#39;, J. Fluids Struct. 79, 39 (2018) — directly relevant.">期刊：D. Kim, M. Song, D. Kim, &#34;Large-amplitude flow-induced vibration of cylindrical pendulums&#34;, J. Fluids Struct. 79, 39 (2018)——圆柱摆的大振幅流致振动，与本题直接相关。</li>
+        
+        <li data-zh="期刊：F. J. Huera-Huarte, &#34;Energy harvesting from vortex-induced vibrations using a pendulum&#34;, J. Fluids Struct. 140, 104449 (2026)——最新相关研究。" data-en="F. J. Huera-Huarte, &#39;Energy harvesting from vortex-induced vibrations using a pendulum&#39;, J. Fluids Struct. 140, 104449 (2026).">期刊：F. J. Huera-Huarte, &#34;Energy harvesting from vortex-induced vibrations using a pendulum&#34;, J. Fluids Struct. 140, 104449 (2026)——最新相关研究。</li>
+        
+        <li data-zh="概念条目：Wikipedia 的 Vortex-induced vibration、Kármán vortex street、Vortex shedding、Strouhal number、Added mass。" data-en="Concepts: Wikipedia entries on Vortex-induced vibration, Kármán vortex street, Vortex shedding, Strouhal number, Added mass.">概念条目：Wikipedia 的 Vortex-induced vibration、Kármán vortex street、Vortex shedding、Strouhal number、Added mass。</li>
+        
+        <li data-zh="视频：Gabe Weymouth &#34;Vortex Induced Vibrations demo&#34;（本题同名演示）及 &#34;Vortex Shedding in Water&#34;（Harvard）。" data-en="Videos: Gabe Weymouth &#39;Vortex Induced Vibrations demo&#39;; &#39;Vortex Shedding in Water&#39; (Harvard).">视频：Gabe Weymouth &#34;Vortex Induced Vibrations demo&#34;（本题同名演示）及 &#34;Vortex Shedding in Water&#34;（Harvard）。</li>
+        
+      </ul>
+    </div>
+  </article>
+
+  <nav class="page-nav">
+    <div class="nav-prev">
+      
+        <a href="problem12.html" data-zh="&larr; 上一题（第12题）" data-en="&larr; Previous (Problem 12)">&larr; 上一题（第12题）</a>
+      
+    </div>
+    <div class="nav-next">
+      
+        <a href="problem14.html" data-zh="下一题（第14题）&rarr;" data-en="Next (Problem 14) &rarr;">下一题（第14题）&rarr;</a>
+      
+    </div>
+  </nav>
+</main>
+
+<footer>
+  <p data-zh="解析整理：基于 IYPT 2027 官方题目与参考工具手册（First Day Draft, July 16, 2026）" data-en="Compiled from the official IYPT 2027 problems and the Reference Kit (First Day Draft, July 16, 2026)">解析整理：基于 IYPT 2027 官方题目与参考工具手册（First Day Draft, July 16, 2026）</p>
+</footer>
+
+<script src="js/i18n.js"></script>
+</body>
+</html>

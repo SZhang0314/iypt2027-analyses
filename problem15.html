@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title data-zh="第15题　冷饮" data-en="Problem 15 · Cold Drink">第15题　冷饮</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="page-problem">
+<button class="theme-switch" id="themeSwitch" aria-label="切换暗色模式" title="切换暗色/亮色模式">
+  <span class="icon-light">☀️</span>
+  <span class="icon-dark">🌙</span>
+</button>
+
+<script>
+(function(){
+  const btn = document.getElementById('themeSwitch');
+  const html = document.documentElement;
+  
+  // 读取本地保存的主题
+  const saved = localStorage.getItem('iypt-theme');
+  if (saved) html.setAttribute('data-theme', saved);
+  
+  btn.addEventListener('click', () => {
+    const current = html.getAttribute('data-theme');
+    const next = current === 'dark' ? 'light' : 'dark';
+    html.setAttribute('data-theme', next);
+    localStorage.setItem('iypt-theme', next);
+  });
+})();
+</script>
+
+<div class="lang-switch">
+  <button data-lang="zh" class="active">中文</button>
+  <button data-lang="en">EN</button>
+</div>
+
+<nav class="top-bar container">
+  <a href="index.html" class="home-link" data-zh="&larr; 返回题目列表" data-en="&larr; Back to problem list">&larr; 返回题目列表</a>
+</nav>
+
+<main class="container">
+  <article>
+    <h1 data-zh="第15题　冷饮" data-en="Problem 15 · Cold Drink">第15题　冷饮</h1>
+    <p class="title-en">Cold drink</p>
+
+    <div class="summary-box">
+      <p data-zh="室温的饮料罐/瓶可在装有冰的冷藏箱中冷却。向冰中加入盐和酒精可提高冷却速率并影响饮料的最终温度。请研究相关参数如何影响可达的最低温度和最大冷却速率。" data-en="A beverage can/bottle at room temperature can be cooled in a cooler filled with ice. Adding salt and alcohol to the ice can increase the cooling rate and affect the final temperature of the beverage. Investigate how relevant parameters affect the minimum attainable temperature and the maximum cooling rate.">室温的饮料罐/瓶可在装有冰的冷藏箱中冷却。向冰中加入盐和酒精可提高冷却速率并影响饮料的最终温度。请研究相关参数如何影响可达的最低温度和最大冷却速率。</p>
+    </div>
+
+    <h2 data-zh="物理原理" data-en="Physical Principles">物理原理</h2>
+    
+    <details class="principle-accordion" open>
+      <summary><strong class="i18n-title" data-zh="凝固点降低与吸热" data-en="Freezing-point depression and heat absorption">凝固点降低与吸热</strong></summary>
+      <div class="accordion-body">
+        <p data-zh="冰水混合物在 0°C 附近共存。加入盐（如食盐 NaCl）通过凝固点降低（freezing-point depression，依赖溶液依数性）将冰盐共晶点降至约 -21°C。盐使冰熔化，熔化需吸收潜热，从而把混合物的温度拉低，加快对饮料的冷却。" data-en="Ice and water coexist near 0 °C. Adding salt (e.g. NaCl) lowers the freezing point via freezing-point depression (a colligative property) down to the ice–salt eutectic of about −21 °C. Salt melts the ice; melting absorbs latent heat, pulling the mixture temperature down and speeding the cooling of the drink.">冰水混合物在 0°C 附近共存。加入盐（如食盐 NaCl）通过凝固点降低（freezing-point depression，依赖溶液依数性）将冰盐共晶点降至约 -21°C。盐使冰熔化，熔化需吸收潜热，从而把混合物的温度拉低，加快对饮料的冷却。</p>
+      </div>
+    </details>
+    
+    <details class="principle-accordion" open>
+      <summary><strong class="i18n-title" data-zh="酒精的作用" data-en="Role of alcohol">酒精的作用</strong></summary>
+      <div class="accordion-body">
+        <p data-zh="酒精（乙醇）是强效的凝固点降低溶质，且与冰形成共晶体系，可进一步将最低温度降至更低的负温（乙醇-水共晶约 -114°C 附近，但实用上受浓度限制）。冰、盐、酒精的配比决定降温能力，即最低可达温度。" data-en="Ethanol is a strong freezing-point-depressing solute and forms a eutectic system with ice that can push the minimum temperature even lower (the ethanol–water eutectic lies near −114 °C in principle, practically limited by concentration). The ice : salt : alcohol ratio sets the cooling capacity, i.e. the minimum attainable temperature.">酒精（乙醇）是强效的凝固点降低溶质，且与冰形成共晶体系，可进一步将最低温度降至更低的负温（乙醇-水共晶约 -114°C 附近，但实用上受浓度限制）。冰、盐、酒精的配比决定降温能力，即最低可达温度。</p>
+      </div>
+    </details>
+    
+    <details class="principle-accordion" open>
+      <summary><strong class="i18n-title" data-zh="冷却速率与传热" data-en="Cooling rate and heat transfer">冷却速率与传热</strong></summary>
+      <div class="accordion-body">
+        <p data-zh="冷却速率由温差与传热系数决定（牛顿冷却定律）。盐/酒精提高了冰盐溶液与饮料的温差，从而增大热通量、加快冷却。但增大温差的同时会增加冰的熔化速度，需要平衡可用潜热与传热面。饮料的初始温度、接触面积、搅拌也影响速率。" data-en="The cooling rate is governed by the temperature difference and the heat-transfer coefficient (Newton&#39;s law of cooling). Salt/alcohol raise the temperature gap between the bath and the drink, increasing the heat flux and speeding up cooling; but a larger gap also melts the ice faster, so the available latent heat and transfer area must be balanced. The drink&#39;s initial temperature, contact area and stirring also matter.">冷却速率由温差与传热系数决定（牛顿冷却定律）。盐/酒精提高了冰盐溶液与饮料的温差，从而增大热通量、加快冷却。但增大温差的同时会增加冰的熔化速度，需要平衡可用潜热与传热面。饮料的初始温度、接触面积、搅拌也影响速率。</p>
+      </div>
+    </details>
+    
+    <details class="principle-accordion" open>
+      <summary><strong class="i18n-title" data-zh="可研究的参数" data-en="Tunable parameters">可研究的参数</strong></summary>
+      <div class="accordion-body">
+        <p data-zh="盐/酒精/冰的比例（决定最低温度）、饮料初始温度、热容、接触面积与传热系数、搅拌、冷藏箱隔热。需在&#34;最低温度&#34;与&#34;最大冷却速率&#34;两个目标之间权衡。" data-en="Salt/alcohol/ice ratios (setting the minimum temperature), initial drink temperature, heat capacity, contact area and heat-transfer coefficient, stirring, insulation of the cooler. One must trade off &#39;lowest temperature&#39; against &#39;maximum cooling rate&#39;.">盐/酒精/冰的比例（决定最低温度）、饮料初始温度、热容、接触面积与传热系数、搅拌、冷藏箱隔热。需在&#34;最低温度&#34;与&#34;最大冷却速率&#34;两个目标之间权衡。</p>
+      </div>
+    </details>
+    
+
+    <h2 data-zh="参考资料链接" data-en="Reference Links">参考资料链接</h2>
+    <div class="ref-links-box">
+      
+      <ul class="ref-links">
+        
+        <li>
+          <a href="https://youtu.be/6li7W0_ArQ0" target="_blank" rel="noopener noreferrer">Как замерзает антифриз? (youtube, GetAClass</a>
+          
+            <span class="link-tag" data-zh="&#9654; 视频" data-en="&#9654; Video">&#9654; 视频</span>
+          
+        </li>
+        
+        <li>
+          <a href="https://youtu.be/6cmqIt96afc" target="_blank" rel="noopener noreferrer">Законы Рауля (youtube, GetAClass</a>
+          
+            <span class="link-tag" data-zh="&#9654; 视频" data-en="&#9654; Video">&#9654; 视频</span>
+          
+        </li>
+        
+        <li>
+          <a href="https://www.youtube.com/shorts/f_QbIdPD7gY" target="_blank" rel="noopener noreferrer">Jeff &amp; Lauren Show, 26.08.2025)</a>
+          
+            <span class="link-tag" data-zh="&#9654; 视频" data-en="&#9654; Video">&#9654; 视频</span>
+          
+        </li>
+        
+        <li>
+          <a href="https://en.wikipedia.org/wiki/Freezing-point_depression" target="_blank" rel="noopener noreferrer">Wikipedia: Freezing-point depression</a>
+          
+            <span class="link-tag" data-zh="维基百科" data-en="Wikipedia">维基百科</span>
+          
+        </li>
+        
+        <li>
+          <a href="https://en.wikipedia.org/wiki/Eutectic_system" target="_blank" rel="noopener noreferrer">Wikipedia: Eutectic system</a>
+          
+            <span class="link-tag" data-zh="维基百科" data-en="Wikipedia">维基百科</span>
+          
+        </li>
+        
+        <li>
+          <a href="https://en.wikipedia.org/wiki/Newton%27s_law_of_cooling" target="_blank" rel="noopener noreferrer">Wikipedia: Newton&#39;s law of cooling</a>
+          
+            <span class="link-tag" data-zh="维基百科" data-en="Wikipedia">维基百科</span>
+          
+        </li>
+        
+        <li>
+          <a href="https://doi.org/10.5811/westjem.48490" target="_blank" rel="noopener noreferrer">West. J. Emerg. Med. 27, 2, 286-290 (2026)</a>
+          
+            <span class="link-tag" data-zh="论文" data-en="Paper">论文</span>
+          
+        </li>
+        
+        <li>
+          <a href="https://doi.org/10.1021/acs.jchemed.2c00626" target="_blank" rel="noopener noreferrer">common salts and ice cream. J. Chem. Educ. 99, 10, 3590-3594 (2022)</a>
+          
+            <span class="link-tag" data-zh="论文" data-en="Paper">论文</span>
+          
+        </li>
+        
+        <li>
+          <a href="https://doi.org/10.3866/PKU.DXHX201804041" target="_blank" rel="noopener noreferrer">verification of colligative equations of dilute strong electrolyte solution. University Chemistry 34, 1, 92-97 (2019)</a>
+          
+            <span class="link-tag" data-zh="论文" data-en="Paper">论文</span>
+          
+        </li>
+        
+        <li>
+          <a href="https://doi.org/10.1016/j.molliq.2018.03.126" target="_blank" rel="noopener noreferrer">of TIP4P/2005 water in solution with NaCl. J. Mol. Liq. 261, 513-519 (2018)</a>
+          
+            <span class="link-tag" data-zh="论文" data-en="Paper">论文</span>
+          
+        </li>
+        
+        <li>
+          <a href="https://doi.org/10.1080/00986440802484507" target="_blank" rel="noopener noreferrer">Chem. Eng. Commun. 196, 6, 715-728 (2009)</a>
+          
+            <span class="link-tag" data-zh="论文" data-en="Paper">论文</span>
+          
+        </li>
+        
+        <li>
+          <a href="https://blog.sintef.com/energy/efficient-way-to-cool-a-drink/" target="_blank" rel="noopener noreferrer">What’s the most efficient way to cool a drink? (Kristian Solheim Thinn, sintef.com, 19. Dec 2025)</a>
+          
+            <span class="link-tag" data-zh="网页" data-en="Web">网页</span>
+          
+        </li>
+        
+        <li>
+          <a href="https://www.wikihow.com/Supercool-Water" target="_blank" rel="noopener noreferrer">How to Supercool Water (Meredith Juncker, wikihow.com, July 19, 2025)</a>
+          
+            <span class="link-tag" data-zh="网页" data-en="Web">网页</span>
+          
+        </li>
+        
+      </ul>
+      
+    </div>
+
+    <h2 data-zh="参考资料" data-en="References">参考资料</h2>
+    <div class="ref-box">
+      <ul>
+        
+        <li data-zh="概念：Wikipedia 的 Freezing-point depression、Eutectic system、Newton’s law of cooling、Latent heat、Colligative properties、Heat transfer coefficient、Convection。" data-en="Concepts: Wikipedia entries on Freezing-point depression, Eutectic system, Newton&#39;s law of cooling, Latent heat, Colligative properties, Heat transfer coefficient, Convection.">概念：Wikipedia 的 Freezing-point depression、Eutectic system、Newton’s law of cooling、Latent heat、Colligative properties、Heat transfer coefficient、Convection。</li>
+        
+        <li data-zh="期刊：T. R. Johnson 等, &#34;A low-cost and simple demonstration of freezing point depression ... with common salts and ice cream&#34;, J. Chem. Educ. 99, 3590 (2022)——凝固点降低演示与原理。" data-en="T. R. Johnson et al., &#39;A low-cost and simple demonstration of freezing point depression ... with common salts and ice cream&#39;, J. Chem. Educ. 99, 3590 (2022).">期刊：T. R. Johnson 等, &#34;A low-cost and simple demonstration of freezing point depression ... with common salts and ice cream&#34;, J. Chem. Educ. 99, 3590 (2022)——凝固点降低演示与原理。</li>
+        
+        <li data-zh="期刊：P. Cézac 等, &#34;Description of ice slurry composition ... water-ethanol systems&#34;, Chem. Eng. Commun. 196, 715 (2009)——冰-乙醇体系的物性。" data-en="P. Cézac et al., &#39;Description of ice slurry composition ... water-ethanol systems&#39;, Chem. Eng. Commun. 196, 715 (2009) — properties of ice–ethanol systems.">期刊：P. Cézac 等, &#34;Description of ice slurry composition ... water-ethanol systems&#34;, Chem. Eng. Commun. 196, 715 (2009)——冰-乙醇体系的物性。</li>
+        
+        <li data-zh="期刊：A. J. Goldmann 等, &#34;Effect of ice consistency and sodium chloride additives on cooling speed and final temperature&#34;, West. J. Emerg. Med. 27, 286 (2026)——盐对冷却速度与终温的影响（面向热射病冷浸）。" data-en="A. J. Goldmann et al., &#39;Effect of ice consistency and sodium chloride additives on cooling speed and final temperature&#39;, West. J. Emerg. Med. 27, 286 (2026).">期刊：A. J. Goldmann 等, &#34;Effect of ice consistency and sodium chloride additives on cooling speed and final temperature&#34;, West. J. Emerg. Med. 27, 286 (2026)——盐对冷却速度与终温的影响（面向热射病冷浸）。</li>
+        
+        <li data-zh="视频：Lifehack Busters 及 GetAClass &#34;Заkony Рауля / 凝固点降低&#34; 视频，直观演示盐+冰冷却。" data-en="Videos: Lifehack Busters; GetAClass freezing-point-depression demos (salt + ice cooling).">视频：Lifehack Busters 及 GetAClass &#34;Заkony Рауля / 凝固点降低&#34; 视频，直观演示盐+冰冷却。</li>
+        
+      </ul>
+    </div>
+  </article>
+
+  <nav class="page-nav">
+    <div class="nav-prev">
+      
+        <a href="problem14.html" data-zh="&larr; 上一题（第14题）" data-en="&larr; Previous (Problem 14)">&larr; 上一题（第14题）</a>
+      
+    </div>
+    <div class="nav-next">
+      
+        <a href="problem16.html" data-zh="下一题（第16题）&rarr;" data-en="Next (Problem 16) &rarr;">下一题（第16题）&rarr;</a>
+      
+    </div>
+  </nav>
+</main>
+
+<footer>
+  <p data-zh="解析整理：基于 IYPT 2027 官方题目与参考工具手册（First Day Draft, July 16, 2026）" data-en="Compiled from the official IYPT 2027 problems and the Reference Kit (First Day Draft, July 16, 2026)">解析整理：基于 IYPT 2027 官方题目与参考工具手册（First Day Draft, July 16, 2026）</p>
+</footer>
+
+<script src="js/i18n.js"></script>
+</body>
+</html>

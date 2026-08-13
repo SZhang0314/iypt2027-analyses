@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title data-zh="第2题　光盘光谱仪" data-en="Problem 2 · Disc Spectrometer">第2题　光盘光谱仪</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="page-problem">
+<button class="theme-switch" id="themeSwitch" aria-label="切换暗色模式" title="切换暗色/亮色模式">
+  <span class="icon-light">☀️</span>
+  <span class="icon-dark">🌙</span>
+</button>
+
+<script>
+(function(){
+  const btn = document.getElementById('themeSwitch');
+  const html = document.documentElement;
+  
+  // 读取本地保存的主题
+  const saved = localStorage.getItem('iypt-theme');
+  if (saved) html.setAttribute('data-theme', saved);
+  
+  btn.addEventListener('click', () => {
+    const current = html.getAttribute('data-theme');
+    const next = current === 'dark' ? 'light' : 'dark';
+    html.setAttribute('data-theme', next);
+    localStorage.setItem('iypt-theme', next);
+  });
+})();
+</script>
+
+<div class="lang-switch">
+  <button data-lang="zh" class="active">中文</button>
+  <button data-lang="en">EN</button>
+</div>
+
+<nav class="top-bar container">
+  <a href="index.html" class="home-link" data-zh="&larr; 返回题目列表" data-en="&larr; Back to problem list">&larr; 返回题目列表</a>
+</nav>
+
+<main class="container">
+  <article>
+    <h1 data-zh="第2题　光盘光谱仪" data-en="Problem 2 · Disc Spectrometer">第2题　光盘光谱仪</h1>
+    <p class="title-en">Disc spectrometer</p>
+
+    <div class="summary-box">
+      <p data-zh="光盘（CD/蓝光碟）上的数据轨道是一种高质量的反射-衍射光栅。当被光照时，光盘能把光色散成光谱成分。请用数字光盘制作一台光谱仪，并优化设计以最大化分辨本领、同时最小化光学像差。" data-en="The data tracks of an optical disc (CD/Blu-ray) form a high-quality reflective diffraction grating. When illuminated, the disc disperses light into its spectral components. Build a spectrometer with a digital disc and optimize the design to maximize the resolving power while minimizing optical aberrations.">光盘（CD/蓝光碟）上的数据轨道是一种高质量的反射-衍射光栅。当被光照时，光盘能把光色散成光谱成分。请用数字光盘制作一台光谱仪，并优化设计以最大化分辨本领、同时最小化光学像差。</p>
+    </div>
+
+    <h2 data-zh="物理原理" data-en="Physical Principles">物理原理</h2>
+    
+    <details class="principle-accordion" open>
+      <summary><strong class="i18n-title" data-zh="光盘作为反射衍射光栅" data-en="Disc as a reflective diffraction grating">光盘作为反射衍射光栅</strong></summary>
+      <div class="accordion-body">
+        <p data-zh="CD 的轨道间距约 1.6 μm，DVD 约 0.74 μm，蓝光碟更小（约 0.32 μm），正与可见光波长（约 0.4–0.7 μm）同量级，因此可用作反射式衍射光栅。由光栅方程 d(sin θi + sin θm) = mλ 可知，不同波长 λ 被衍射到不同角度 θm，从而把白光色散成光谱。" data-en="CD track spacing is about 1.6 μm, DVD about 0.74 μm, and Blu-ray smaller (about 0.32 μm) — of the same order as visible wavelengths (about 0.4–0.7 μm), so the disc works as a reflective diffraction grating. From the grating equation d(sin θi + sin θm) = mλ, different wavelengths λ are diffracted into different angles θm, dispersing white light into a spectrum.">CD 的轨道间距约 1.6 μm，DVD 约 0.74 μm，蓝光碟更小（约 0.32 μm），正与可见光波长（约 0.4–0.7 μm）同量级，因此可用作反射式衍射光栅。由光栅方程 d(sin θi + sin θm) = mλ 可知，不同波长 λ 被衍射到不同角度 θm，从而把白光色散成光谱。</p>
+      </div>
+    </details>
+    
+    <details class="principle-accordion" open>
+      <summary><strong class="i18n-title" data-zh="分辨本领" data-en="Resolving power">分辨本领</strong></summary>
+      <div class="accordion-body">
+        <p data-zh="分辨本领 R = λ/Δλ = mN（m 为衍射级次，N 为被照明的轨道数）。要提高分辨本领，应增大有效照明宽度（更大的照射光斑、更宽的入射光束），并选用合适的衍射级次 m。这与“闪耀光栅”（blazed grating）、“瑞利判据”（Rayleigh criterion）相关。" data-en="Resolving power R = λ/Δλ = mN (m: diffraction order, N: number of illuminated tracks). To increase it, enlarge the effective illuminated width (larger spot / wider incident beam) and choose a suitable order m. Related concepts: blazed grating, Rayleigh criterion.">分辨本领 R = λ/Δλ = mN（m 为衍射级次，N 为被照明的轨道数）。要提高分辨本领，应增大有效照明宽度（更大的照射光斑、更宽的入射光束），并选用合适的衍射级次 m。这与“闪耀光栅”（blazed grating）、“瑞利判据”（Rayleigh criterion）相关。</p>
+      </div>
+    </details>
+    
+    <details class="principle-accordion" open>
+      <summary><strong class="i18n-title" data-zh="减小像差" data-en="Reducing aberrations">减小像差</strong></summary>
+      <div class="accordion-body">
+        <p data-zh="光盘的反射光栅并非平面等距的理想光栅，其数据轨道排列、曲率及入射几何会引起像散（astigmatism）、彗差等色散非线性像差。通过优化入射角以及光源-光盘-探测器三者的几何布置，可减小像差，使光谱线更锐利、谱线位置与波长的关系更线性。" data-en="The disc grating is not an ideal plane equally spaced grating: its track layout, curvature and incidence geometry cause astigmatism, coma and other nonlinear dispersion aberrations. Optimizing the incidence angle and the source–disc–detector geometry reduces aberrations, giving sharper spectral lines and a more linear wavelength–position relation.">光盘的反射光栅并非平面等距的理想光栅，其数据轨道排列、曲率及入射几何会引起像散（astigmatism）、彗差等色散非线性像差。通过优化入射角以及光源-光盘-探测器三者的几何布置，可减小像差，使光谱线更锐利、谱线位置与波长的关系更线性。</p>
+      </div>
+    </details>
+    
+    <details class="principle-accordion" open>
+      <summary><strong class="i18n-title" data-zh="可研究的参数" data-en="Tunable parameters">可研究的参数</strong></summary>
+      <div class="accordion-body">
+        <p data-zh="光盘类型（CD/DVD/Blu-ray 的轨道间距）、入射角、衍射级次、入射光束宽度/照明口径、光源类型（荧光灯、气体放电灯、太阳光狭缝等）、探测器（数码相机/手机、狭缝+传感器）等。用已知光谱线（如汞灯、氖灯的发射光谱）标定即可同时测定轨道间距。" data-en="Disc type (track spacing of CD/DVD/Blu-ray), incidence angle, diffraction order, beam width / illumination aperture, source type (fluorescent lamp, gas-discharge lamp, sunlight through a slit, ...), detector (digital camera/phone, slit + sensor). Calibrating with known spectral lines (e.g. mercury, neon emission) can simultaneously yield the track spacing.">光盘类型（CD/DVD/Blu-ray 的轨道间距）、入射角、衍射级次、入射光束宽度/照明口径、光源类型（荧光灯、气体放电灯、太阳光狭缝等）、探测器（数码相机/手机、狭缝+传感器）等。用已知光谱线（如汞灯、氖灯的发射光谱）标定即可同时测定轨道间距。</p>
+      </div>
+    </details>
+    
+
+    <h2 data-zh="参考资料链接" data-en="Reference Links">参考资料链接</h2>
+    <div class="ref-links-box">
+      
+      <ul class="ref-links">
+        
+        <li>
+          <a href="https://youtu.be/rzuemR2IJgg" target="_blank" rel="noopener noreferrer">Using CD/DVD as a Diffraction Grating (youtube, The Physics Playground, 15.05.2023)</a>
+          
+            <span class="link-tag" data-zh="&#9654; 视频" data-en="&#9654; Video">&#9654; 视频</span>
+          
+        </li>
+        
+        <li>
+          <a href="https://youtu.be/hCU_beywf7o" target="_blank" rel="noopener noreferrer">Дифракционная решетка (youtube, GetAClass Физика в опытах и экспериментах, 13.03.2015)</a>
+          
+            <span class="link-tag" data-zh="&#9654; 视频" data-en="&#9654; Video">&#9654; 视频</span>
+          
+        </li>
+        
+        <li>
+          <a href="https://youtu.be/fl42pnUbCCA" target="_blank" rel="noopener noreferrer">Lab 1: CD Spectrometer (youtube, MIT OpenCourseWare, 15.11.2013)</a>
+          
+            <span class="link-tag" data-zh="&#9654; 视频" data-en="&#9654; Video">&#9654; 视频</span>
+          
+        </li>
+        
+        <li>
+          <a href="https://en.wikipedia.org/wiki/Diffraction_grating" target="_blank" rel="noopener noreferrer">Wikipedia: Diffraction grating</a>
+          
+            <span class="link-tag" data-zh="维基百科" data-en="Wikipedia">维基百科</span>
+          
+        </li>
+        
+        <li>
+          <a href="https://en.wikipedia.org/wiki/Optical_spectrometer" target="_blank" rel="noopener noreferrer">Wikipedia: Optical spectrometer</a>
+          
+            <span class="link-tag" data-zh="维基百科" data-en="Wikipedia">维基百科</span>
+          
+        </li>
+        
+        <li>
+          <a href="https://en.wikipedia.org/wiki/Spectroscopy" target="_blank" rel="noopener noreferrer">Wikipedia: Spectroscopy</a>
+          
+            <span class="link-tag" data-zh="维基百科" data-en="Wikipedia">维基百科</span>
+          
+        </li>
+        
+        <li>
+          <a href="https://doi.org/10.1088/1361-6404/ad0aa0" target="_blank" rel="noopener noreferrer">rays. Eur. J. Phys. 45, 1, 015301 (2024)</a>
+          
+            <span class="link-tag" data-zh="论文" data-en="Paper">论文</span>
+          
+        </li>
+        
+        <li>
+          <a href="https://doi.org/10.1021/acs.jchemed.0c00404" target="_blank" rel="noopener noreferrer">instrumentation projects. J. Chem. Educ. 97, 8, 2185-2195 (2020)</a>
+          
+            <span class="link-tag" data-zh="论文" data-en="Paper">论文</span>
+          
+        </li>
+        
+        <li>
+          <a href="https://doi.org/10.1119/1.5021904" target="_blank" rel="noopener noreferrer">Am. J. Phys. 86, 3, 169-173 (2018)</a>
+          
+            <span class="link-tag" data-zh="论文" data-en="Paper">论文</span>
+          
+        </li>
+        
+        <li>
+          <a href="https://doi.org/10.1088/0031-9120/51/1/014002" target="_blank" rel="noopener noreferrer">with Tracker for teaching light spectra. Phys. Educ. 51, 1, 014002 (2016)</a>
+          
+            <span class="link-tag" data-zh="论文" data-en="Paper">论文</span>
+          
+        </li>
+        
+        <li>
+          <a href="https://doi.org/10.1088/0031-9120/46/3/014" target="_blank" rel="noopener noreferrer">spectrophotometer using common materials and a digital camera. Phys. Educ. 46, 3, 332-339 (2011)</a>
+          
+            <span class="link-tag" data-zh="论文" data-en="Paper">论文</span>
+          
+        </li>
+        
+        <li>
+          <a href="https://ok.ru/video/360466746091" target="_blank" rel="noopener noreferrer">Как сделать спектроскоп своими руками (ok.ru, Roman Ursu, 29 Sept 2017)</a>
+          
+            <span class="link-tag" data-zh="网页" data-en="Web">网页</span>
+          
+        </li>
+        
+        <li>
+          <a href="https://rutube.ru/video/9e1a549ab0aafa8db0d4b499a700d456/" target="_blank" rel="noopener noreferrer">СПЕКТРОМЕТР ИЗ СМАРТФОНА или ВЕБ КАМЕРЫ своими руками (rutube, Огненное ТВ, 25.05.2018)</a>
+          
+            <span class="link-tag" data-zh="网页" data-en="Web">网页</span>
+          
+        </li>
+        
+      </ul>
+      
+    </div>
+
+    <h2 data-zh="参考资料" data-en="References">参考资料</h2>
+    <div class="ref-box">
+      <ul>
+        
+        <li data-zh="期刊：R. De Luca 等, &#34;A compact disc under skimming light rays&#34;, Am. J. Phys. 86, 169 (2018)；M. Di Mauro 等, &#34;Low-cost measurements of the ‘resonant’ wavelengths reflected by a compact disc&#34;, Eur. J. Phys. 45, 015301 (2024)——专门研究光盘的反射共振波长，正对本题。" data-en="Papers: R. De Luca et al., &#39;A compact disc under skimming light rays&#39;, Am. J. Phys. 86, 169 (2018); M. Di Mauro et al., &#39;Low-cost measurements of the resonant wavelengths reflected by a compact disc&#39;, Eur. J. Phys. 45, 015301 (2024) — dedicated studies of the disc&#39;s resonant reflection wavelengths.">期刊：R. De Luca 等, &#34;A compact disc under skimming light rays&#34;, Am. J. Phys. 86, 169 (2018)；M. Di Mauro 等, &#34;Low-cost measurements of the ‘resonant’ wavelengths reflected by a compact disc&#34;, Eur. J. Phys. 45, 015301 (2024)——专门研究光盘的反射共振波长，正对本题。</li>
+        
+        <li data-zh="期刊/教程：F. Wakabayashi &amp; K. Hamada, &#34;A DVD spectroscope&#34;, J. Chem. Educ. 83, 56 (2006)；C. Palmer &amp; E. Loewen, Diffraction Grating Handbook——提供制作高分辨光谱仪的方案与光栅理论。" data-en="F. Wakabayashi &amp; K. Hamada, &#39;A DVD spectroscope&#39;, J. Chem. Educ. 83, 56 (2006); C. Palmer &amp; E. Loewen, Diffraction Grating Handbook — building high-resolution spectroscopes and grating theory.">期刊/教程：F. Wakabayashi &amp; K. Hamada, &#34;A DVD spectroscope&#34;, J. Chem. Educ. 83, 56 (2006)；C. Palmer &amp; E. Loewen, Diffraction Grating Handbook——提供制作高分辨光谱仪的方案与光栅理论。</li>
+        
+        <li data-zh="期刊：M. L. Kovarik 等, &#34;Review of student-built spectroscopy instrumentation projects&#34;, J. Chem. Educ. 97, 2185 (2020)——学生自建光谱仪综述。" data-en="M. L. Kovarik et al., &#39;Review of student-built spectroscopy instrumentation projects&#39;, J. Chem. Educ. 97, 2185 (2020) — review of student-built spectrometers.">期刊：M. L. Kovarik 等, &#34;Review of student-built spectroscopy instrumentation projects&#34;, J. Chem. Educ. 97, 2185 (2020)——学生自建光谱仪综述。</li>
+        
+        <li data-zh="视频：MIT OCW &#34;Lab 1: CD Spectrometer&#34; 及 YouTube 上多段 &#34;Using CD/DVD as a Diffraction Grating&#34; 视频，演示实验搭建。" data-en="Videos: MIT OCW &#39;Lab 1: CD Spectrometer&#39; and several YouTube clips &#39;Using CD/DVD as a Diffraction Grating&#39;.">视频：MIT OCW &#34;Lab 1: CD Spectrometer&#34; 及 YouTube 上多段 &#34;Using CD/DVD as a Diffraction Grating&#34; 视频，演示实验搭建。</li>
+        
+        <li data-zh="概念条目：Wikipedia 的 Diffraction grating、Optical spectrometer、Rayleigh criterion、Blazed grating、Astigmatism、Huygensï¼Fresnel principle、Monochromator。" data-en="Concepts: Wikipedia entries on Diffraction grating, Optical spectrometer, Rayleigh criterion, Blazed grating, Astigmatism, Huygens–Fresnel principle, Monochromator.">概念条目：Wikipedia 的 Diffraction grating、Optical spectrometer、Rayleigh criterion、Blazed grating、Astigmatism、Huygensï¼Fresnel principle、Monochromator。</li>
+        
+        <li data-zh="测量练习：Science Buddies &#34;Using a Laser Pointer to Measure the Data Track Spacing on CDs and DVDs&#34;，用已知激光波长反推轨道间距，可检验光栅方程。" data-en="Practice: Science Buddies &#39;Using a Laser Pointer to Measure the Data Track Spacing on CDs and DVDs&#39; — infer track spacing from a known laser wavelength.">测量练习：Science Buddies &#34;Using a Laser Pointer to Measure the Data Track Spacing on CDs and DVDs&#34;，用已知激光波长反推轨道间距，可检验光栅方程。</li>
+        
+      </ul>
+    </div>
+  </article>
+
+  <nav class="page-nav">
+    <div class="nav-prev">
+      
+        <a href="problem1.html" data-zh="&larr; 上一题（第1题）" data-en="&larr; Previous (Problem 1)">&larr; 上一题（第1题）</a>
+      
+    </div>
+    <div class="nav-next">
+      
+        <a href="problem3.html" data-zh="下一题（第3题）&rarr;" data-en="Next (Problem 3) &rarr;">下一题（第3题）&rarr;</a>
+      
+    </div>
+  </nav>
+</main>
+
+<footer>
+  <p data-zh="解析整理：基于 IYPT 2027 官方题目与参考工具手册（First Day Draft, July 16, 2026）" data-en="Compiled from the official IYPT 2027 problems and the Reference Kit (First Day Draft, July 16, 2026)">解析整理：基于 IYPT 2027 官方题目与参考工具手册（First Day Draft, July 16, 2026）</p>
+</footer>
+
+<script src="js/i18n.js"></script>
+</body>
+</html>

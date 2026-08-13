@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title data-zh="第14题　非牛顿流体&#34;蠕虫&#34;" data-en="Problem 14 · Non-Newtonian Worms">第14题　非牛顿流体&#34;蠕虫&#34;</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="page-problem">
+<button class="theme-switch" id="themeSwitch" aria-label="切换暗色模式" title="切换暗色/亮色模式">
+  <span class="icon-light">☀️</span>
+  <span class="icon-dark">🌙</span>
+</button>
+
+<script>
+(function(){
+  const btn = document.getElementById('themeSwitch');
+  const html = document.documentElement;
+  
+  // 读取本地保存的主题
+  const saved = localStorage.getItem('iypt-theme');
+  if (saved) html.setAttribute('data-theme', saved);
+  
+  btn.addEventListener('click', () => {
+    const current = html.getAttribute('data-theme');
+    const next = current === 'dark' ? 'light' : 'dark';
+    html.setAttribute('data-theme', next);
+    localStorage.setItem('iypt-theme', next);
+  });
+})();
+</script>
+
+<div class="lang-switch">
+  <button data-lang="zh" class="active">中文</button>
+  <button data-lang="en">EN</button>
+</div>
+
+<nav class="top-bar container">
+  <a href="index.html" class="home-link" data-zh="&larr; 返回题目列表" data-en="&larr; Back to problem list">&larr; 返回题目列表</a>
+</nav>
+
+<main class="container">
+  <article>
+    <h1 data-zh="第14题　非牛顿流体&#34;蠕虫&#34;" data-en="Problem 14 · Non-Newtonian Worms">第14题　非牛顿流体&#34;蠕虫&#34;</h1>
+    <p class="title-en">Non-Newtonian worms</p>
+
+    <div class="summary-box">
+      <p data-zh="若一种剪切增稠（dilatant，膨胀性）的非牛顿流体（如水和玉米淀粉的悬浮液）在容器中被垂直振动，在特定条件下其表面会形成并升起一些&#34;蠕虫状&#34;结构。请解释并研究该现象。" data-en="If a shear-thickening (dilatant) non-Newtonian fluid, such as a suspension of water and cornstarch, is vertically vibrated in a container, under certain conditions &#39;worm-like&#39; structures form and rise from its surface. Explain and investigate this phenomenon.">若一种剪切增稠（dilatant，膨胀性）的非牛顿流体（如水和玉米淀粉的悬浮液）在容器中被垂直振动，在特定条件下其表面会形成并升起一些&#34;蠕虫状&#34;结构。请解释并研究该现象。</p>
+    </div>
+
+    <h2 data-zh="物理原理" data-en="Physical Principles">物理原理</h2>
+    
+    <details class="principle-accordion" open>
+      <summary><strong class="i18n-title" data-zh="剪切增稠与撞击硬化" data-en="Shear thickening and impact hardening">剪切增稠与撞击硬化</strong></summary>
+      <div class="accordion-body">
+        <p data-zh="玉米淀粉悬浮液是剪切增稠流体：剪切速率越高，粘度越高，受到快速撞击时近乎固化。垂直振动在液体中产生大幅度速度与应变速率变化，使局部区域瞬间&#34;硬化&#34;，从而支撑并抬高流体，形成突起（&#34;蠕虫&#34;）。" data-en="Cornstarch suspensions are shear-thickening: the viscosity grows with shear rate, and they nearly solidify under fast impacts. Vertical vibration generates large velocity and strain-rate variations, locally &#39;hardening&#39; regions that support and lift the fluid into protrusions (the &#39;worms&#39;).">玉米淀粉悬浮液是剪切增稠流体：剪切速率越高，粘度越高，受到快速撞击时近乎固化。垂直振动在液体中产生大幅度速度与应变速率变化，使局部区域瞬间&#34;硬化&#34;，从而支撑并抬高流体，形成突起（&#34;蠕虫&#34;）。</p>
+      </div>
+    </details>
+    
+    <details class="principle-accordion" open>
+      <summary><strong class="i18n-title" data-zh="法拉第波与不稳定" data-en="Faraday waves and instability">法拉第波与不稳定</strong></summary>
+      <div class="accordion-body">
+        <p data-zh="垂直振动在液面上激发法拉第波（Faraday waves），表面产生周期性波纹。在剪切增稠流体中，波纹峰处受压缩/剪切而硬化，可能凝固成向上生长的持久凸起或&#34;蠕虫&#34;，而不是平整的波。振动频率、振幅决定波长与模式。" data-en="Vertical vibration excites Faraday waves on the surface, producing periodic ripples. In shear-thickening fluids the ripple crests are compressed/sheared and harden, potentially solidifying into upward-growing persistent protrusions or &#39;worms&#39; instead of flat waves. The vibration frequency and amplitude set the wavelength and modes.">垂直振动在液面上激发法拉第波（Faraday waves），表面产生周期性波纹。在剪切增稠流体中，波纹峰处受压缩/剪切而硬化，可能凝固成向上生长的持久凸起或&#34;蠕虫&#34;，而不是平整的波。振动频率、振幅决定波长与模式。</p>
+      </div>
+    </details>
+    
+    <details class="principle-accordion" open>
+      <summary><strong class="i18n-title" data-zh="堵塞（jamming）与形貌" data-en="Jamming and morphology">堵塞（jamming）与形貌</strong></summary>
+      <div class="accordion-body">
+        <p data-zh="颗粒悬浮液在强剪切下发生堵塞（jamming），形成类固相。垂直振动使底部与表面交替受到挤压，颗粒临时排列成致密结构（应力链），从而支撑出峰、洞或蠕虫等结构。液面可能出现持久的孔洞或柱状凸起。" data-en="Concentrated suspensions jam under strong shear, forming solid-like phases. Vertical vibration alternately compresses the bottom and the surface; particles temporarily arrange into dense structures (stress chains) that support peaks, holes or worms. Persistent holes or columnar protrusions may appear on the surface.">颗粒悬浮液在强剪切下发生堵塞（jamming），形成类固相。垂直振动使底部与表面交替受到挤压，颗粒临时排列成致密结构（应力链），从而支撑出峰、洞或蠕虫等结构。液面可能出现持久的孔洞或柱状凸起。</p>
+      </div>
+    </details>
+    
+    <details class="principle-accordion" open>
+      <summary><strong class="i18n-title" data-zh="可研究的参数" data-en="Tunable parameters">可研究的参数</strong></summary>
+      <div class="accordion-body">
+        <p data-zh="振动频率与振幅（加速度）、流体浓度/密度比、层深、粒径分布、贮槽几何。这些决定是否形成&#34;蠕虫&#34;、其数量、尺寸与稳定性。" data-en="Vibration frequency and amplitude (acceleration), suspension concentration/density ratio, layer depth, particle size distribution, container geometry — these determine whether &#39;worms&#39; form, and their number, size and stability.">振动频率与振幅（加速度）、流体浓度/密度比、层深、粒径分布、贮槽几何。这些决定是否形成&#34;蠕虫&#34;、其数量、尺寸与稳定性。</p>
+      </div>
+    </details>
+    
+
+    <h2 data-zh="参考资料链接" data-en="Reference Links">参考资料链接</h2>
+    <div class="ref-links-box">
+      
+      <ul class="ref-links">
+        
+        <li>
+          <a href="https://www.youtube.com/shorts/jxjd_vaoVFA" target="_blank" rel="noopener noreferrer">Неньютоновская жидкость плюс Колонка (youtube, Viviannru, 06.09.2021)</a>
+          
+            <span class="link-tag" data-zh="&#9654; 视频" data-en="&#9654; Video">&#9654; 视频</span>
+          
+        </li>
+        
+        <li>
+          <a href="https://www.youtube.com/shorts/zfGGGuHGDBQ" target="_blank" rel="noopener noreferrer">Неньютоновская жидкость под воздействием вибрации (youtube, Chemistry Lab, 26.11.2020)</a>
+          
+            <span class="link-tag" data-zh="&#9654; 视频" data-en="&#9654; Video">&#9654; 视频</span>
+          
+        </li>
+        
+        <li>
+          <a href="https://youtu.be/FHUQeX0zad4" target="_blank" rel="noopener noreferrer">Неньютоновская Жидкость в Мощной Колонке (youtube, Тимур Сидельников, 12.01.2020)</a>
+          
+            <span class="link-tag" data-zh="&#9654; 视频" data-en="&#9654; Video">&#9654; 视频</span>
+          
+        </li>
+        
+        <li>
+          <a href="https://en.wikipedia.org/wiki/Non-Newtonian_fluid" target="_blank" rel="noopener noreferrer">Wikipedia: Non-Newtonian fluid</a>
+          
+            <span class="link-tag" data-zh="维基百科" data-en="Wikipedia">维基百科</span>
+          
+        </li>
+        
+        <li>
+          <a href="https://en.wikipedia.org/wiki/Dilatant" target="_blank" rel="noopener noreferrer">Wikipedia: Dilatant</a>
+          
+            <span class="link-tag" data-zh="维基百科" data-en="Wikipedia">维基百科</span>
+          
+        </li>
+        
+        <li>
+          <a href="https://en.wikipedia.org/wiki/Shear_thickening" target="_blank" rel="noopener noreferrer">Wikipedia: Shear thickening</a>
+          
+            <span class="link-tag" data-zh="维基百科" data-en="Wikipedia">维基百科</span>
+          
+        </li>
+        
+        <li>
+          <a href="https://doi.org/10.3390/liquids5030018" target="_blank" rel="noopener noreferrer">colloidal silica suspensions: Dancing, bouncing, solidifying, and melting under vibration. Liquids 5, 3, 18 (2025)</a>
+          
+            <span class="link-tag" data-zh="论文" data-en="Paper">论文</span>
+          
+        </li>
+        
+        <li>
+          <a href="https://doi.org/10.3390/liquids3010004" target="_blank" rel="noopener noreferrer">M. Kobayashi, T. Sugimoto, S. Sato, and R. Ishibashi. Climbing colloidal suspension. Liquids 3, 1, 40-47 (2023)</a>
+          
+            <span class="link-tag" data-zh="论文" data-en="Paper">论文</span>
+          
+        </li>
+        
+        <li>
+          <a href="https://doi.org/10.1073/pnas.1908065116" target="_blank" rel="noopener noreferrer">suspensions validated in many geometries. Proc. Natl. Acad. Sci. U.S.A. 116, 42, 20828-20836 (2019)</a>
+          
+            <span class="link-tag" data-zh="论文" data-en="Paper">论文</span>
+          
+        </li>
+        
+        <li>
+          <a href="https://doi.org/10.1063/1.4934709" target="_blank" rel="noopener noreferrer">cornstarch. Phys. Fluids 27, 10, 103101 (2015)</a>
+          
+            <span class="link-tag" data-zh="论文" data-en="Paper">论文</span>
+          
+        </li>
+        
+        <li>
+          <a href="https://doi.org/10.1088/0034-4885/77/4/046602" target="_blank" rel="noopener noreferrer">mechanisms, and relations to jamming. Rep. Prog. Phys. 77, 4, 046602 (2014)</a>
+          
+            <span class="link-tag" data-zh="论文" data-en="Paper">论文</span>
+          
+        </li>
+        
+        <li>
+          <a href="https://crablab.gatech.edu/pages/publications/pdf/PhysRevLett.92.184501.pdf" target="_blank" rel="noopener noreferrer">fluid. Phys. Rev. Lett. 92, 18, 184501 (2004), https://doi.org/10.1103/PhysRevLett.92.184501</a>
+          
+            <span class="link-tag" data-zh="网页" data-en="Web">网页</span>
+          
+        </li>
+        
+        <li>
+          <a href="https://nik-show.ru/experiments/experience/nenyutonovskaya-zhidkost/" target="_blank" rel="noopener noreferrer">Неньютоновская жидкость (nik-show.ru)</a>
+          
+            <span class="link-tag" data-zh="网页" data-en="Web">网页</span>
+          
+        </li>
+        
+      </ul>
+      
+    </div>
+
+    <h2 data-zh="参考资料" data-en="References">参考资料</h2>
+    <div class="ref-box">
+      <ul>
+        
+        <li data-zh="期刊：S. von Kann, J. H. Snoeijer, D. van der Meer, &#34;Phase diagram of vertically vibrated dense suspensions&#34;, Phys. Fluids 26, 113302 (2014)——垂直振动浓悬浮液的相图。" data-en="S. von Kann, J. H. Snoeijer, D. van der Meer, &#39;Phase diagram of vertically vibrated dense suspensions&#39;, Phys. Fluids 26, 113302 (2014).">期刊：S. von Kann, J. H. Snoeijer, D. van der Meer, &#34;Phase diagram of vertically vibrated dense suspensions&#34;, Phys. Fluids 26, 113302 (2014)——垂直振动浓悬浮液的相图。</li>
+        
+        <li data-zh="期刊：H. Ebata &amp; M. Sano, &#34;Self-replicating holes in a vertically vibrated dense suspension&#34;, PRL 107, 088301 (2011)；F. S. Merkt 等, &#34;Persistent holes in a fluid&#34;, PRL 92, 184501 (2004)——被振动悬浮液中的孔洞/结构。" data-en="H. Ebata &amp; M. Sano, &#39;Self-replicating holes in a vertically vibrated dense suspension&#39;, PRL 107, 088301 (2011); F. S. Merkt et al., &#39;Persistent holes in a fluid&#39;, PRL 92, 184501 (2004).">期刊：H. Ebata &amp; M. Sano, &#34;Self-replicating holes in a vertically vibrated dense suspension&#34;, PRL 107, 088301 (2011)；F. S. Merkt 等, &#34;Persistent holes in a fluid&#34;, PRL 92, 184501 (2004)——被振动悬浮液中的孔洞/结构。</li>
+        
+        <li data-zh="期刊：E. Brown &amp; H. M. Jaeger, &#34;Shear thickening in concentrated suspensions: Phenomenology, mechanisms, and relations to jamming&#34;, Rep. Prog. Phys. 77, 046602 (2014)——剪切增稠与堵塞综述。" data-en="E. Brown &amp; H. M. Jaeger, &#39;Shear thickening in concentrated suspensions: Phenomenology, mechanisms, and relations to jamming&#39;, Rep. Prog. Phys. 77, 046602 (2014) — review of shear thickening and jamming.">期刊：E. Brown &amp; H. M. Jaeger, &#34;Shear thickening in concentrated suspensions: Phenomenology, mechanisms, and relations to jamming&#34;, Rep. Prog. Phys. 77, 046602 (2014)——剪切增稠与堵塞综述。</li>
+        
+        <li data-zh="概念条目：Wikipedia 的 Non-Newtonian fluid、Dilatant、Shear thickening、Faraday wave、Corn starch、Rheology。" data-en="Concepts: Wikipedia entries on Non-Newtonian fluid, Dilatant, Shear thickening, Faraday wave, Corn starch, Rheology.">概念条目：Wikipedia 的 Non-Newtonian fluid、Dilatant、Shear thickening、Faraday wave、Corn starch、Rheology。</li>
+        
+        <li data-zh="视频：Slow Mo Guys &#34;Non-Newtonian Fluid in Slow Motion&#34;；&#34;Неньютоновская жидкость на динамике&#34;（在扬声器上的非牛顿流体）等。" data-en="Videos: Slow Mo Guys &#39;Non-Newtonian Fluid in Slow Motion&#39;; non-Newtonian fluid on a loudspeaker demos.">视频：Slow Mo Guys &#34;Non-Newtonian Fluid in Slow Motion&#34;；&#34;Неньютоновская жидкость на динамике&#34;（在扬声器上的非牛顿流体）等。</li>
+        
+      </ul>
+    </div>
+  </article>
+
+  <nav class="page-nav">
+    <div class="nav-prev">
+      
+        <a href="problem13.html" data-zh="&larr; 上一题（第13题）" data-en="&larr; Previous (Problem 13)">&larr; 上一题（第13题）</a>
+      
+    </div>
+    <div class="nav-next">
+      
+        <a href="problem15.html" data-zh="下一题（第15题）&rarr;" data-en="Next (Problem 15) &rarr;">下一题（第15题）&rarr;</a>
+      
+    </div>
+  </nav>
+</main>
+
+<footer>
+  <p data-zh="解析整理：基于 IYPT 2027 官方题目与参考工具手册（First Day Draft, July 16, 2026）" data-en="Compiled from the official IYPT 2027 problems and the Reference Kit (First Day Draft, July 16, 2026)">解析整理：基于 IYPT 2027 官方题目与参考工具手册（First Day Draft, July 16, 2026）</p>
+</footer>
+
+<script src="js/i18n.js"></script>
+</body>
+</html>

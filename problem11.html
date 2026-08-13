@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title data-zh="第11题　声音隔离" data-en="Problem 11 · Sound Isolation">第11题　声音隔离</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="page-problem">
+<button class="theme-switch" id="themeSwitch" aria-label="切换暗色模式" title="切换暗色/亮色模式">
+  <span class="icon-light">☀️</span>
+  <span class="icon-dark">🌙</span>
+</button>
+
+<script>
+(function(){
+  const btn = document.getElementById('themeSwitch');
+  const html = document.documentElement;
+  
+  // 读取本地保存的主题
+  const saved = localStorage.getItem('iypt-theme');
+  if (saved) html.setAttribute('data-theme', saved);
+  
+  btn.addEventListener('click', () => {
+    const current = html.getAttribute('data-theme');
+    const next = current === 'dark' ? 'light' : 'dark';
+    html.setAttribute('data-theme', next);
+    localStorage.setItem('iypt-theme', next);
+  });
+})();
+</script>
+
+<div class="lang-switch">
+  <button data-lang="zh" class="active">中文</button>
+  <button data-lang="en">EN</button>
+</div>
+
+<nav class="top-bar container">
+  <a href="index.html" class="home-link" data-zh="&larr; 返回题目列表" data-en="&larr; Back to problem list">&larr; 返回题目列表</a>
+</nav>
+
+<main class="container">
+  <article>
+    <h1 data-zh="第11题　声音隔离" data-en="Problem 11 · Sound Isolation">第11题　声音隔离</h1>
+    <p class="title-en">Sound isolation</p>
+
+    <div class="summary-box">
+      <p data-zh="当门未关严时，即使缝隙微乎其微，房间的声音隔离也可能被突破。请研究小开口的形状与尺寸如何影响声音的传播。" data-en="When a door is not fully closed, the sound isolation of a room can be compromised even by a tiny gap. Investigate how the shape and size of small openings affect the transmission of sound.">当门未关严时，即使缝隙微乎其微，房间的声音隔离也可能被突破。请研究小开口的形状与尺寸如何影响声音的传播。</p>
+    </div>
+
+    <h2 data-zh="物理原理" data-en="Physical Principles">物理原理</h2>
+    
+    <details class="principle-accordion" open>
+      <summary><strong class="i18n-title" data-zh="声学传输损失与缝隙" data-en="Transmission loss and gaps">声学传输损失与缝隙</strong></summary>
+      <div class="accordion-body">
+        <p data-zh="声音隔离取决于声传输损失（sound reduction index / STC）。门缝是传声主要途径：缝隙能保留多少声能取决于缝隙尺寸与声波长的关系。当缝隙尺寸远小于声波长时，声波仍能衍射透过。" data-en="Sound isolation depends on the sound reduction index (STC). Door gaps are a major transmission path: how much sound energy passes depends on the gap size relative to the wavelength. Even gaps much smaller than the wavelength allow sound to diffract through.">声音隔离取决于声传输损失（sound reduction index / STC）。门缝是传声主要途径：缝隙能保留多少声能取决于缝隙尺寸与声波长的关系。当缝隙尺寸远小于声波长时，声波仍能衍射透过。</p>
+      </div>
+    </details>
+    
+    <details class="principle-accordion" open>
+      <summary><strong class="i18n-title" data-zh="波导/共振与异常传输" data-en="Waveguide / resonance and extraordinary transmission">波导/共振与异常传输</strong></summary>
+      <div class="accordion-body">
+        <p data-zh="开口（包括缝隙、圆孔）可视为声波导。当开口尺寸与波长相当或特定几何产生共振时，会出现&#34;异常声传输&#34;（extraordinary acoustic transmission）和亥姆霍兹共振，使小开口的传声量远高于几何预期。" data-en="Openings (slits, holes) act as acoustic waveguides. When the opening size is comparable with the wavelength, or specific geometries resonate, &#39;extraordinary acoustic transmission&#39; and Helmholtz resonance occur, transmitting far more sound than geometric estimates predict.">开口（包括缝隙、圆孔）可视为声波导。当开口尺寸与波长相当或特定几何产生共振时，会出现&#34;异常声传输&#34;（extraordinary acoustic transmission）和亥姆霍兹共振，使小开口的传声量远高于几何预期。</p>
+      </div>
+    </details>
+    
+    <details class="principle-accordion" open>
+      <summary><strong class="i18n-title" data-zh="缝隙形状与尺寸影响" data-en="Gap shape and size effects">缝隙形状与尺寸影响</strong></summary>
+      <div class="accordion-body">
+        <p data-zh="缝隙的形状（长而窄的缝形 vs 圆孔）、宽度、沿传播方向的长度、开口面积、边界条件（吸声材料）均影响传声量与频率响应。在相同面积下，狭长缝隙对低频传声比圆孔更有利。" data-en="The gap shape (long narrow slit vs circular hole), width, length along the propagation direction, opening area and boundary conditions (absorbing materials) all affect the transmitted amount and the frequency response. For equal area, long narrow slits favour low-frequency transmission more than circular holes.">缝隙的形状（长而窄的缝形 vs 圆孔）、宽度、沿传播方向的长度、开口面积、边界条件（吸声材料）均影响传声量与频率响应。在相同面积下，狭长缝隙对低频传声比圆孔更有利。</p>
+      </div>
+    </details>
+    
+    <details class="principle-accordion" open>
+      <summary><strong class="i18n-title" data-zh="可研究的参数" data-en="Tunable parameters">可研究的参数</strong></summary>
+      <div class="accordion-body">
+        <p data-zh="缝隙宽度、长度、形状（圆/缝/矩形）、开口面积、声频率/波长、边界吸声材料、开口处的声学阻抗。" data-en="Gap width, length, shape (circle/slit/rectangle), opening area, sound frequency/wavelength, absorbing boundary materials, acoustic impedance of the opening.">缝隙宽度、长度、形状（圆/缝/矩形）、开口面积、声频率/波长、边界吸声材料、开口处的声学阻抗。</p>
+      </div>
+    </details>
+    
+
+    <h2 data-zh="参考资料链接" data-en="Reference Links">参考资料链接</h2>
+    <div class="ref-links-box">
+      
+      <ul class="ref-links">
+        
+        <li>
+          <a href="https://youtu.be/MCeg08Ap1hM" target="_blank" rel="noopener noreferrer">DE) (youtube, INIVE, 17.03.2026)</a>
+          
+            <span class="link-tag" data-zh="&#9654; 视频" data-en="&#9654; Video">&#9654; 视频</span>
+          
+        </li>
+        
+        <li>
+          <a href="https://youtu.be/2MD8aDfWgck" target="_blank" rel="noopener noreferrer">How to Soundproof ANY Door (Budget DIY to Pro - 2025 Edition) (youtube, Soundproof Guide, 27.04.2025)</a>
+          
+            <span class="link-tag" data-zh="&#9654; 视频" data-en="&#9654; Video">&#9654; 视频</span>
+          
+        </li>
+        
+        <li>
+          <a href="https://en.wikipedia.org/wiki/Sound_transmission_class" target="_blank" rel="noopener noreferrer">Wikipedia: Sound transmission class</a>
+          
+            <span class="link-tag" data-zh="维基百科" data-en="Wikipedia">维基百科</span>
+          
+        </li>
+        
+        <li>
+          <a href="https://en.wikipedia.org/wiki/Sound_reduction_index" target="_blank" rel="noopener noreferrer">Wikipedia: Sound reduction index</a>
+          
+            <span class="link-tag" data-zh="维基百科" data-en="Wikipedia">维基百科</span>
+          
+        </li>
+        
+        <li>
+          <a href="https://en.wikipedia.org/wiki/Soundproofing" target="_blank" rel="noopener noreferrer">Wikipedia: Soundproofing</a>
+          
+            <span class="link-tag" data-zh="维基百科" data-en="Wikipedia">维基百科</span>
+          
+        </li>
+        
+        <li>
+          <a href="https://doi.org/10.3130/jaabe.11.205" target="_blank" rel="noopener noreferrer">Asian Archit. Build. Eng. 11, 1, 205-212 (2012)</a>
+          
+            <span class="link-tag" data-zh="论文" data-en="Paper">论文</span>
+          
+        </li>
+        
+        <li>
+          <a href="https://doi.org/10.1016/j.jsv.2012.09.044" target="_blank" rel="noopener noreferrer">slits and openings between rooms. J. Sound Vib. 332, 5, 1265-1287 (2013)</a>
+          
+            <span class="link-tag" data-zh="论文" data-en="Paper">论文</span>
+          
+        </li>
+        
+        <li>
+          <a href="https://doi.org/10.1250/ast.30.147" target="_blank" rel="noopener noreferrer">propagating sound. Acoust. Sci. Technol. 30, 2, 147-150 (2009)</a>
+          
+            <span class="link-tag" data-zh="论文" data-en="Paper">论文</span>
+          
+        </li>
+        
+        <li>
+          <a href="https://doi.org/10.3397/1.3197859" target="_blank" rel="noopener noreferrer">building elements. Noise Control Eng. J. 57, 5, 515 (2009)</a>
+          
+            <span class="link-tag" data-zh="论文" data-en="Paper">论文</span>
+          
+        </li>
+        
+        <li>
+          <a href="https://doi.org/10.1121/1.3003084" target="_blank" rel="noopener noreferrer">Am. 125, 1, 31-41 (2009)</a>
+          
+            <span class="link-tag" data-zh="论文" data-en="Paper">论文</span>
+          
+        </li>
+        
+        <li>
+          <a href="https://www.acoustics.asn.au/journal/2010/2010_38_3_Pereira.pdf" target="_blank" rel="noopener noreferrer">trimmed panels. Acoustics Australia 38, 3, 140-144 (2010)</a>
+          
+            <span class="link-tag" data-zh="网页" data-en="Web">网页</span>
+          
+        </li>
+        
+        <li>
+          <a href="https://www.wengercorp.com/Construct/docs/Acoustic%20Problems-Solutions.pdf" target="_blank" rel="noopener noreferrer">Acoustic Problems &amp; Solutions for Rehearsal and Practice Spaces (Wenger Corporation, 2000)</a>
+          
+            <span class="link-tag" data-zh="网页" data-en="Web">网页</span>
+          
+        </li>
+        
+      </ul>
+      
+    </div>
+
+    <h2 data-zh="参考资料" data-en="References">参考资料</h2>
+    <div class="ref-box">
+      <ul>
+        
+        <li data-zh="期刊：M.-J. Kim, &#34;In-situ sound insulation performance of interior doors with slit-shaped apertures&#34;, J. Asian Archit. Build. Eng. 11, 205 (2012)——门缝传声实测。" data-en="M.-J. Kim, &#39;In-situ sound insulation performance of interior doors with slit-shaped apertures&#39;, J. Asian Archit. Build. Eng. 11, 205 (2012) — measurements of door-gap transmission.">期刊：M.-J. Kim, &#34;In-situ sound insulation performance of interior doors with slit-shaped apertures&#34;, J. Asian Archit. Build. Eng. 11, 205 (2012)——门缝传声实测。</li>
+        
+        <li data-zh="期刊：J. Poblet-Puig &amp; A. Rodríguez-Ferran, &#34;Modal-based prediction of sound transmission through slits and openings&#34;, J. Sound Vib. 332, 1265 (2013)——模态模型，与本题直接相关。" data-en="J. Poblet-Puig &amp; A. Rodríguez-Ferran, &#39;Modal-based prediction of sound transmission through slits and openings&#39;, J. Sound Vib. 332, 1265 (2013) — modal model, directly relevant.">期刊：J. Poblet-Puig &amp; A. Rodríguez-Ferran, &#34;Modal-based prediction of sound transmission through slits and openings&#34;, J. Sound Vib. 332, 1265 (2013)——模态模型，与本题直接相关。</li>
+        
+        <li data-zh="期刊：N. Trompette 等, &#34;Sound transmission loss of rectangular and slit-shaped apertures&#34;, JASA 125, 31 (2009)。" data-en="N. Trompette et al., &#39;Sound transmission loss of rectangular and slit-shaped apertures&#39;, JASA 125, 31 (2009).">期刊：N. Trompette 等, &#34;Sound transmission loss of rectangular and slit-shaped apertures&#34;, JASA 125, 31 (2009)。</li>
+        
+        <li data-zh="期刊：J. Christensen, L. Martin-Moreno, F. J. Garcia-Vidal, &#34;Theory of resonant acoustic transmission through subwavelength apertures&#34;, PRL 101, 014301 (2008)——异常传输。" data-en="J. Christensen, L. Martin-Moreno, F. J. Garcia-Vidal, &#39;Theory of resonant acoustic transmission through subwavelength apertures&#39;, PRL 101, 014301 (2008) — extraordinary transmission.">期刊：J. Christensen, L. Martin-Moreno, F. J. Garcia-Vidal, &#34;Theory of resonant acoustic transmission through subwavelength apertures&#34;, PRL 101, 014301 (2008)——异常传输。</li>
+        
+        <li data-zh="概念条目：Wikipedia 的 Sound transmission class、Sound reduction index、Diffraction、Helmholtz resonance、Waveguide (acoustics)。" data-en="Concepts: Wikipedia entries on Sound transmission class, Sound reduction index, Diffraction, Helmholtz resonance, Waveguide (acoustics).">概念条目：Wikipedia 的 Sound transmission class、Sound reduction index、Diffraction、Helmholtz resonance、Waveguide (acoustics)。</li>
+        
+      </ul>
+    </div>
+  </article>
+
+  <nav class="page-nav">
+    <div class="nav-prev">
+      
+        <a href="problem10.html" data-zh="&larr; 上一题（第10题）" data-en="&larr; Previous (Problem 10)">&larr; 上一题（第10题）</a>
+      
+    </div>
+    <div class="nav-next">
+      
+        <a href="problem12.html" data-zh="下一题（第12题）&rarr;" data-en="Next (Problem 12) &rarr;">下一题（第12题）&rarr;</a>
+      
+    </div>
+  </nav>
+</main>
+
+<footer>
+  <p data-zh="解析整理：基于 IYPT 2027 官方题目与参考工具手册（First Day Draft, July 16, 2026）" data-en="Compiled from the official IYPT 2027 problems and the Reference Kit (First Day Draft, July 16, 2026)">解析整理：基于 IYPT 2027 官方题目与参考工具手册（First Day Draft, July 16, 2026）</p>
+</footer>
+
+<script src="js/i18n.js"></script>
+</body>
+</html>

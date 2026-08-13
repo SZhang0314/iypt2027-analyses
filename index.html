@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title data-zh="IYPT 2027 · 第40届国际青年物理学家锦标赛" data-en="IYPT 2027 · 40th International Young Physicists Tournament">IYPT 2027 · 第40届国际青年物理学家锦标赛</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="page-index">
+<button class="theme-switch" id="themeSwitch" aria-label="切换暗色模式" title="切换暗色/亮色模式">
+  <span class="icon-light">☀️</span>
+  <span class="icon-dark">🌙</span>
+</button>
+
+<script>
+(function(){
+  const btn = document.getElementById('themeSwitch');
+  const html = document.documentElement;
+  
+  // 读取本地保存的主题
+  const saved = localStorage.getItem('iypt-theme');
+  if (saved) html.setAttribute('data-theme', saved);
+  
+  btn.addEventListener('click', () => {
+    const current = html.getAttribute('data-theme');
+    const next = current === 'dark' ? 'light' : 'dark';
+    html.setAttribute('data-theme', next);
+    localStorage.setItem('iypt-theme', next);
+  });
+})();
+</script>
+
+<div class="lang-switch">
+  <button data-lang="zh" class="active">中文</button>
+  <button data-lang="en">EN</button>
+</div>
+
+<header class="hero">
+  <h1>IYPT 2027</h1>
+  <p class="subtitle" data-zh="第40届国际青年物理学家锦标赛 · 题目详细解析" data-en="40th International Young Physicists' Tournament · Detailed Problem Analyses">第40届国际青年物理学家锦标赛 · 题目详细解析</p>
+  <p class="note" data-zh="题目基于 IYPT2027.docx 官方文件 · 参考资料源自 FDD_2027_IYPT_Reference_kit.pdf" data-en="Problems based on the official IYPT2027.docx · References from FDD_2027_IYPT_Reference_kit.pdf">题目基于 IYPT2027.docx 官方文件 · 参考资料源自 FDD_2027_IYPT_Reference_kit.pdf</p>
+</header>
+
+<div class="search-bar container">
+  <input type="text" id="searchInput" data-zh="🔍  搜索题目（如：针孔、光谱仪、磁力…）" data-en="🔍  Search problems (e.g. pinhole, spectrometer, magnetic…)" placeholder="🔍  搜索题目（如：针孔、光谱仪、磁力…）" autocomplete="off">
+</div>
+
+<main class="container">
+  <ul class="problem-grid" id="problemGrid">
+    
+    <li class="problem-card" data-keywords="第1题　发明你自己：针孔太阳镜 Problem 1 · Invent Yourself: Pinhole Sunglasses 在一块不透明薄膜上设计针孔的最优排列，制成一副既能降低光强、又能帮助矫正近视的“针孔太阳镜”。（IOC于2026年7月14日批准） Investigate the optimal arrangement of pinholes in an opaque film to make a pair of &#39;pinhole sunglasses&#39; that both reduce light intensity and help correct short-sightedness. (Approved by the IOC on 14 July 2026)">
+      <a href="problem1.html">
+        <span class="card-id">1</span>
+        <span class="card-title" data-zh="第1题　发明你自己：针孔太阳镜" data-en="Problem 1 · Invent Yourself: Pinhole Sunglasses">第1题　发明你自己：针孔太阳镜</span>
+      </a>
+      <p class="card-summary" data-zh="在一块不透明薄膜上设计针孔的最优排列，制成一副既能降低光强、又能帮助矫正近视的“针孔太阳镜”。（IOC于2026年7月14日批准）" data-en="Investigate the optimal arrangement of pinholes in an opaque film to make a pair of &#39;pinhole sunglasses&#39; that both reduce light intensity and help correct short-sightedness. (Approved by the IOC on 14 July 2026)">在一块不透明薄膜上设计针孔的最优排列，制成一副既能降低光强、又能帮助矫正近视的“针孔太阳镜”。（IOC于2026年7月14日批准）</p>
+    </li>
+    
+    <li class="problem-card" data-keywords="第2题　光盘光谱仪 Problem 2 · Disc Spectrometer 光盘（CD/蓝光碟）上的数据轨道是一种高质量的反射-衍射光栅。当被光照时，光盘能把光色散成光谱成分。请用数字光盘制作一台光谱仪，并优化设计以最大化分辨本领、同时最小化光学像差。 The data tracks of an optical disc (CD/Blu-ray) form a high-quality reflective diffraction grating. When illuminated, the disc disperses light into its spectral components. Build a spectrometer with a digital disc and optimize the design to maximize the resolving power while minimizing optical aberrations.">
+      <a href="problem2.html">
+        <span class="card-id">2</span>
+        <span class="card-title" data-zh="第2题　光盘光谱仪" data-en="Problem 2 · Disc Spectrometer">第2题　光盘光谱仪</span>
+      </a>
+      <p class="card-summary" data-zh="光盘（CD/蓝光碟）上的数据轨道是一种高质量的反射-衍射光栅。当被光照时，光盘能把光色散成光谱成分。请用数字光盘制作一台光谱仪，并优化设计以最大化分辨本领、同时最小化光学像差。" data-en="The data tracks of an optical disc (CD/Blu-ray) form a high-quality reflective diffraction grating. When illuminated, the disc disperses light into its spectral components. Build a spectrometer with a digital disc and optimize the design to maximize the resolving power while minimizing optical aberrations.">光盘（CD/蓝光碟）上的数据轨道是一种高质量的反射-衍射光栅。当被光照时，光盘能把光色散成光谱成分。请用数字光盘制作一台光谱仪，并优化设计以最大化分辨本领、同时最小化光学像差。</p>
+    </li>
+    
+    <li class="problem-card" data-keywords="第3题　蜗牛球 Problem 3 · Snail Ball 一个中空球体内部装有一个重球和一些高粘度液体。这样球体沿斜面下滚时，运动是不均匀且出奇慢的。请解释并研究这一现象。 A hollow sphere contains a heavy ball and a highly viscous liquid, so its rolling down an inclined plane is non-uniform and surprisingly slow. Explain and investigate this phenomenon.">
+      <a href="problem3.html">
+        <span class="card-id">3</span>
+        <span class="card-title" data-zh="第3题　蜗牛球" data-en="Problem 3 · Snail Ball">第3题　蜗牛球</span>
+      </a>
+      <p class="card-summary" data-zh="一个中空球体内部装有一个重球和一些高粘度液体。这样球体沿斜面下滚时，运动是不均匀且出奇慢的。请解释并研究这一现象。" data-en="A hollow sphere contains a heavy ball and a highly viscous liquid, so its rolling down an inclined plane is non-uniform and surprisingly slow. Explain and investigate this phenomenon.">一个中空球体内部装有一个重球和一些高粘度液体。这样球体沿斜面下滚时，运动是不均匀且出奇慢的。请解释并研究这一现象。</p>
+    </li>
+    
+    <li class="problem-card" data-keywords="第4题　叮咛电容器 Problem 4 · Singing Capacitor 某些陶瓷电容器在施加交流电压时会发出可闻声音。请研究所产生声音的特征以及它们如何取决于相关参数（如电压、频率、电容器性质）。 Some ceramic capacitors emit an audible sound when an AC voltage is applied. Investigate the characteristics of the produced sound and how they depend on relevant parameters (such as voltage, frequency and capacitor properties).">
+      <a href="problem4.html">
+        <span class="card-id">4</span>
+        <span class="card-title" data-zh="第4题　叮咛电容器" data-en="Problem 4 · Singing Capacitor">第4题　叮咛电容器</span>
+      </a>
+      <p class="card-summary" data-zh="某些陶瓷电容器在施加交流电压时会发出可闻声音。请研究所产生声音的特征以及它们如何取决于相关参数（如电压、频率、电容器性质）。" data-en="Some ceramic capacitors emit an audible sound when an AC voltage is applied. Investigate the characteristics of the produced sound and how they depend on relevant parameters (such as voltage, frequency and capacitor properties).">某些陶瓷电容器在施加交流电压时会发出可闻声音。请研究所产生声音的特征以及它们如何取决于相关参数（如电压、频率、电容器性质）。</p>
+    </li>
+    
+    <li class="problem-card" data-keywords="第5题　Y形摆 Problem 5 · Y-Shaped Pendulum 构造一个鲍迪奇摆（Bowditch pendulum，绳子呈&#34;Y&#34;形的摆），研究摆锤产生的利萨如图形（Lissajous figures）如何取决于相关参数。 Construct a Bowditch pendulum (a pendulum whose string is split into a &#39;Y&#39; shape) and investigate how the Lissajous figures traced by the bob depend on relevant parameters.">
+      <a href="problem5.html">
+        <span class="card-id">5</span>
+        <span class="card-title" data-zh="第5题　Y形摆" data-en="Problem 5 · Y-Shaped Pendulum">第5题　Y形摆</span>
+      </a>
+      <p class="card-summary" data-zh="构造一个鲍迪奇摆（Bowditch pendulum，绳子呈&#34;Y&#34;形的摆），研究摆锤产生的利萨如图形（Lissajous figures）如何取决于相关参数。" data-en="Construct a Bowditch pendulum (a pendulum whose string is split into a &#39;Y&#39; shape) and investigate how the Lissajous figures traced by the bob depend on relevant parameters.">构造一个鲍迪奇摆（Bowditch pendulum，绳子呈&#34;Y&#34;形的摆），研究摆锤产生的利萨如图形（Lissajous figures）如何取决于相关参数。</p>
+    </li>
+    
+    <li class="problem-card" data-keywords="第6题　看见声音 Problem 6 · Seeing Sound 一张薄橡胶膜被拉伸在圆形框架上，由扬声器驱动振动。膜上粘一小镜子，激光束经镜子反射到远处屏幕。在某些条件下，光斑会划出复杂、稳定或演变的几何图形。请研究驱动参数、膜特性与光图模式之间的关系。 A thin rubber membrane is stretched on a circular frame and driven by a loudspeaker. A small mirror is glued to the membrane, and a laser beam reflected by the mirror traces patterns on a distant screen. Under certain conditions the spot draws complex, stable or evolving geometrical figures. Investigate the relationship between driving parameters, membrane properties and the light patterns.">
+      <a href="problem6.html">
+        <span class="card-id">6</span>
+        <span class="card-title" data-zh="第6题　看见声音" data-en="Problem 6 · Seeing Sound">第6题　看见声音</span>
+      </a>
+      <p class="card-summary" data-zh="一张薄橡胶膜被拉伸在圆形框架上，由扬声器驱动振动。膜上粘一小镜子，激光束经镜子反射到远处屏幕。在某些条件下，光斑会划出复杂、稳定或演变的几何图形。请研究驱动参数、膜特性与光图模式之间的关系。" data-en="A thin rubber membrane is stretched on a circular frame and driven by a loudspeaker. A small mirror is glued to the membrane, and a laser beam reflected by the mirror traces patterns on a distant screen. Under certain conditions the spot draws complex, stable or evolving geometrical figures. Investigate the relationship between driving parameters, membrane properties and the light patterns.">一张薄橡胶膜被拉伸在圆形框架上，由扬声器驱动振动。膜上粘一小镜子，激光束经镜子反射到远处屏幕。在某些条件下，光斑会划出复杂、稳定或演变的几何图形。请研究驱动参数、膜特性与光图模式之间的关系。</p>
+    </li>
+    
+    <li class="problem-card" data-keywords="第7题　下沉漏斗 Problem 7 · Sinking Funnel 将一个长柄且足够重的漏斗以柄朝下的方式释放进水中，它会经历一系列阻尼的竖直振动并渐渐下沉。请研究下沉漏斗的运动、稳定性以及漏斗翻倒的条件。 Release a long-handled, sufficiently heavy funnel into water with the handle pointing down; it undergoes a series of damped vertical oscillations and gradually sinks. Investigate the motion of the sinking funnel, its stability, and the conditions under which it falls over.">
+      <a href="problem7.html">
+        <span class="card-id">7</span>
+        <span class="card-title" data-zh="第7题　下沉漏斗" data-en="Problem 7 · Sinking Funnel">第7题　下沉漏斗</span>
+      </a>
+      <p class="card-summary" data-zh="将一个长柄且足够重的漏斗以柄朝下的方式释放进水中，它会经历一系列阻尼的竖直振动并渐渐下沉。请研究下沉漏斗的运动、稳定性以及漏斗翻倒的条件。" data-en="Release a long-handled, sufficiently heavy funnel into water with the handle pointing down; it undergoes a series of damped vertical oscillations and gradually sinks. Investigate the motion of the sinking funnel, its stability, and the conditions under which it falls over.">将一个长柄且足够重的漏斗以柄朝下的方式释放进水中，它会经历一系列阻尼的竖直振动并渐渐下沉。请研究下沉漏斗的运动、稳定性以及漏斗翻倒的条件。</p>
+    </li>
+    
+    <li class="problem-card" data-keywords="第8题　向上驱动的圆盘 Problem 8 · Upward-Driven Disc 一个圆盘被夹在两个车轮之间悬挂，可作摆振动。其中一个轮由电机驱动，对圆盘施加向上的驱动力。请研究圆盘的运动。 A disc is suspended between two wheels and can oscillate like a pendulum. One of the wheels is driven by a motor, providing an upward driving force to the disc. Investigate the motion of the disc.">
+      <a href="problem8.html">
+        <span class="card-id">8</span>
+        <span class="card-title" data-zh="第8题　向上驱动的圆盘" data-en="Problem 8 · Upward-Driven Disc">第8题　向上驱动的圆盘</span>
+      </a>
+      <p class="card-summary" data-zh="一个圆盘被夹在两个车轮之间悬挂，可作摆振动。其中一个轮由电机驱动，对圆盘施加向上的驱动力。请研究圆盘的运动。" data-en="A disc is suspended between two wheels and can oscillate like a pendulum. One of the wheels is driven by a motor, providing an upward driving force to the disc. Investigate the motion of the disc.">一个圆盘被夹在两个车轮之间悬挂，可作摆振动。其中一个轮由电机驱动，对圆盘施加向上的驱动力。请研究圆盘的运动。</p>
+    </li>
+    
+    <li class="problem-card" data-keywords="第9题　照相焦外虚化 Problem 9 · Photographic Bokeh 照片中对不同距离的物体有清晰与模糊之分（即景深与&#34;焦外虚化&#34; bokeh）。若在镜头前置一缝隙，模糊区域会出现各向异性的晕开变形，而焦点区域保持清晰。请研究图像性质与清晰度如何取决于相关参数。 In photographs, objects at different distances appear sharp or blurred (depth of field and &#39;bokeh&#39;). If a slit is placed in front of the lens, the blurred region shows anisotropic smearing deformation while the focus region stays sharp. Investigate how the image properties and sharpness depend on relevant parameters.">
+      <a href="problem9.html">
+        <span class="card-id">9</span>
+        <span class="card-title" data-zh="第9题　照相焦外虚化" data-en="Problem 9 · Photographic Bokeh">第9题　照相焦外虚化</span>
+      </a>
+      <p class="card-summary" data-zh="照片中对不同距离的物体有清晰与模糊之分（即景深与&#34;焦外虚化&#34; bokeh）。若在镜头前置一缝隙，模糊区域会出现各向异性的晕开变形，而焦点区域保持清晰。请研究图像性质与清晰度如何取决于相关参数。" data-en="In photographs, objects at different distances appear sharp or blurred (depth of field and &#39;bokeh&#39;). If a slit is placed in front of the lens, the blurred region shows anisotropic smearing deformation while the focus region stays sharp. Investigate how the image properties and sharpness depend on relevant parameters.">照片中对不同距离的物体有清晰与模糊之分（即景深与&#34;焦外虚化&#34; bokeh）。若在镜头前置一缝隙，模糊区域会出现各向异性的晕开变形，而焦点区域保持清晰。请研究图像性质与清晰度如何取决于相关参数。</p>
+    </li>
+    
+    <li class="problem-card" data-keywords="第10题　空气漩涡 Problem 10 · Air Vortex 在一个盛有液体的容器底部放一根小棒状磁铁，用磁力搅拌器使它旋转。超过某一旋转速度后，从液面延伸到旋转磁铁附近会形成一条细的空气通道。请研究并解释这一现象。 A small rod-shaped magnet is placed at the bottom of a container with liquid and rotated with a magnetic stirrer. Above a certain rotation speed, a thin air channel forms from the free surface down to the rotating magnet. Investigate and explain this phenomenon.">
+      <a href="problem10.html">
+        <span class="card-id">10</span>
+        <span class="card-title" data-zh="第10题　空气漩涡" data-en="Problem 10 · Air Vortex">第10题　空气漩涡</span>
+      </a>
+      <p class="card-summary" data-zh="在一个盛有液体的容器底部放一根小棒状磁铁，用磁力搅拌器使它旋转。超过某一旋转速度后，从液面延伸到旋转磁铁附近会形成一条细的空气通道。请研究并解释这一现象。" data-en="A small rod-shaped magnet is placed at the bottom of a container with liquid and rotated with a magnetic stirrer. Above a certain rotation speed, a thin air channel forms from the free surface down to the rotating magnet. Investigate and explain this phenomenon.">在一个盛有液体的容器底部放一根小棒状磁铁，用磁力搅拌器使它旋转。超过某一旋转速度后，从液面延伸到旋转磁铁附近会形成一条细的空气通道。请研究并解释这一现象。</p>
+    </li>
+    
+    <li class="problem-card" data-keywords="第11题　声音隔离 Problem 11 · Sound Isolation 当门未关严时，即使缝隙微乎其微，房间的声音隔离也可能被突破。请研究小开口的形状与尺寸如何影响声音的传播。 When a door is not fully closed, the sound isolation of a room can be compromised even by a tiny gap. Investigate how the shape and size of small openings affect the transmission of sound.">
+      <a href="problem11.html">
+        <span class="card-id">11</span>
+        <span class="card-title" data-zh="第11题　声音隔离" data-en="Problem 11 · Sound Isolation">第11题　声音隔离</span>
+      </a>
+      <p class="card-summary" data-zh="当门未关严时，即使缝隙微乎其微，房间的声音隔离也可能被突破。请研究小开口的形状与尺寸如何影响声音的传播。" data-en="When a door is not fully closed, the sound isolation of a room can be compromised even by a tiny gap. Investigate how the shape and size of small openings affect the transmission of sound.">当门未关严时，即使缝隙微乎其微，房间的声音隔离也可能被突破。请研究小开口的形状与尺寸如何影响声音的传播。</p>
+    </li>
+    
+    <li class="problem-card" data-keywords="第12题　虚线妙笔 Problem 12 · Dotted Line Trick 在某些条件下，用粉笔在黑板上拖动时，即便手的运动连续不断，画出的却不是连续的线，而是一系列有规律的墨点。其他书写材料和表面也可能如此。请研究支配这一现象的物理参数。 Under certain conditions, dragging chalk across a blackboard produces not a continuous line but a series of regular dots, even though the hand moves continuously. Other writing materials and surfaces may behave similarly. Investigate the physics governing this phenomenon.">
+      <a href="problem12.html">
+        <span class="card-id">12</span>
+        <span class="card-title" data-zh="第12题　虚线妙笔" data-en="Problem 12 · Dotted Line Trick">第12题　虚线妙笔</span>
+      </a>
+      <p class="card-summary" data-zh="在某些条件下，用粉笔在黑板上拖动时，即便手的运动连续不断，画出的却不是连续的线，而是一系列有规律的墨点。其他书写材料和表面也可能如此。请研究支配这一现象的物理参数。" data-en="Under certain conditions, dragging chalk across a blackboard produces not a continuous line but a series of regular dots, even though the hand moves continuously. Other writing materials and surfaces may behave similarly. Investigate the physics governing this phenomenon.">在某些条件下，用粉笔在黑板上拖动时，即便手的运动连续不断，画出的却不是连续的线，而是一系列有规律的墨点。其他书写材料和表面也可能如此。请研究支配这一现象的物理参数。</p>
+    </li>
+    
+    <li class="problem-card" data-keywords="第13题　涡街摆 Problem 13 · Vortex Pendulum 一个竖直圆柱形摆锤的摆悬挂在流水槽上方。当摆锤部分浸入水中时，水流可能使摆沿垂直于水流的方向摆动。请解释该现象并确定其如何取决于相关参数。 A pendulum with a vertical cylindrical bob is suspended above a water flume. When the bob is partly immersed, the water flow can cause the pendulum to oscillate perpendicular to the flow. Explain the phenomenon and determine how it depends on relevant parameters.">
+      <a href="problem13.html">
+        <span class="card-id">13</span>
+        <span class="card-title" data-zh="第13题　涡街摆" data-en="Problem 13 · Vortex Pendulum">第13题　涡街摆</span>
+      </a>
+      <p class="card-summary" data-zh="一个竖直圆柱形摆锤的摆悬挂在流水槽上方。当摆锤部分浸入水中时，水流可能使摆沿垂直于水流的方向摆动。请解释该现象并确定其如何取决于相关参数。" data-en="A pendulum with a vertical cylindrical bob is suspended above a water flume. When the bob is partly immersed, the water flow can cause the pendulum to oscillate perpendicular to the flow. Explain the phenomenon and determine how it depends on relevant parameters.">一个竖直圆柱形摆锤的摆悬挂在流水槽上方。当摆锤部分浸入水中时，水流可能使摆沿垂直于水流的方向摆动。请解释该现象并确定其如何取决于相关参数。</p>
+    </li>
+    
+    <li class="problem-card" data-keywords="第14题　非牛顿流体&#34;蠕虫&#34; Problem 14 · Non-Newtonian Worms 若一种剪切增稠（dilatant，膨胀性）的非牛顿流体（如水和玉米淀粉的悬浮液）在容器中被垂直振动，在特定条件下其表面会形成并升起一些&#34;蠕虫状&#34;结构。请解释并研究该现象。 If a shear-thickening (dilatant) non-Newtonian fluid, such as a suspension of water and cornstarch, is vertically vibrated in a container, under certain conditions &#39;worm-like&#39; structures form and rise from its surface. Explain and investigate this phenomenon.">
+      <a href="problem14.html">
+        <span class="card-id">14</span>
+        <span class="card-title" data-zh="第14题　非牛顿流体&#34;蠕虫&#34;" data-en="Problem 14 · Non-Newtonian Worms">第14题　非牛顿流体&#34;蠕虫&#34;</span>
+      </a>
+      <p class="card-summary" data-zh="若一种剪切增稠（dilatant，膨胀性）的非牛顿流体（如水和玉米淀粉的悬浮液）在容器中被垂直振动，在特定条件下其表面会形成并升起一些&#34;蠕虫状&#34;结构。请解释并研究该现象。" data-en="If a shear-thickening (dilatant) non-Newtonian fluid, such as a suspension of water and cornstarch, is vertically vibrated in a container, under certain conditions &#39;worm-like&#39; structures form and rise from its surface. Explain and investigate this phenomenon.">若一种剪切增稠（dilatant，膨胀性）的非牛顿流体（如水和玉米淀粉的悬浮液）在容器中被垂直振动，在特定条件下其表面会形成并升起一些&#34;蠕虫状&#34;结构。请解释并研究该现象。</p>
+    </li>
+    
+    <li class="problem-card" data-keywords="第15题　冷饮 Problem 15 · Cold Drink 室温的饮料罐/瓶可在装有冰的冷藏箱中冷却。向冰中加入盐和酒精可提高冷却速率并影响饮料的最终温度。请研究相关参数如何影响可达的最低温度和最大冷却速率。 A beverage can/bottle at room temperature can be cooled in a cooler filled with ice. Adding salt and alcohol to the ice can increase the cooling rate and affect the final temperature of the beverage. Investigate how relevant parameters affect the minimum attainable temperature and the maximum cooling rate.">
+      <a href="problem15.html">
+        <span class="card-id">15</span>
+        <span class="card-title" data-zh="第15题　冷饮" data-en="Problem 15 · Cold Drink">第15题　冷饮</span>
+      </a>
+      <p class="card-summary" data-zh="室温的饮料罐/瓶可在装有冰的冷藏箱中冷却。向冰中加入盐和酒精可提高冷却速率并影响饮料的最终温度。请研究相关参数如何影响可达的最低温度和最大冷却速率。" data-en="A beverage can/bottle at room temperature can be cooled in a cooler filled with ice. Adding salt and alcohol to the ice can increase the cooling rate and affect the final temperature of the beverage. Investigate how relevant parameters affect the minimum attainable temperature and the maximum cooling rate.">室温的饮料罐/瓶可在装有冰的冷藏箱中冷却。向冰中加入盐和酒精可提高冷却速率并影响饮料的最终温度。请研究相关参数如何影响可达的最低温度和最大冷却速率。</p>
+    </li>
+    
+    <li class="problem-card" data-keywords="第16题　磁力旋转木马 Problem 16 · Magnetic Carousel 把几块钕磁铁固定在水平圆盘上，相邻磁铁取向相反。在圆盘上方水平放置一块固定的非磁性平板。当圆盘绕竖直轴旋转、把一个钢球放在平板上时，钢球可能朝圆盘旋转的相同方向或相反方向运动。请研究该现象并确定运动如何取决于相关参数。 Several neodymium magnets are fixed on a horizontal disc with alternating orientations. A fixed non-magnetic plate is placed horizontally above the disc. When the disc rotates about a vertical axis and a steel ball is placed on the plate, the ball may move in the same or in the opposite direction as the disc rotation. Investigate the phenomenon and determine how the motion depends on relevant parameters.">
+      <a href="problem16.html">
+        <span class="card-id">16</span>
+        <span class="card-title" data-zh="第16题　磁力旋转木马" data-en="Problem 16 · Magnetic Carousel">第16题　磁力旋转木马</span>
+      </a>
+      <p class="card-summary" data-zh="把几块钕磁铁固定在水平圆盘上，相邻磁铁取向相反。在圆盘上方水平放置一块固定的非磁性平板。当圆盘绕竖直轴旋转、把一个钢球放在平板上时，钢球可能朝圆盘旋转的相同方向或相反方向运动。请研究该现象并确定运动如何取决于相关参数。" data-en="Several neodymium magnets are fixed on a horizontal disc with alternating orientations. A fixed non-magnetic plate is placed horizontally above the disc. When the disc rotates about a vertical axis and a steel ball is placed on the plate, the ball may move in the same or in the opposite direction as the disc rotation. Investigate the phenomenon and determine how the motion depends on relevant parameters.">把几块钕磁铁固定在水平圆盘上，相邻磁铁取向相反。在圆盘上方水平放置一块固定的非磁性平板。当圆盘绕竖直轴旋转、把一个钢球放在平板上时，钢球可能朝圆盘旋转的相同方向或相反方向运动。请研究该现象并确定运动如何取决于相关参数。</p>
+    </li>
+    
+    <li class="problem-card" data-keywords="第17题　落下的书皮 Problem 17 · Falling Book Cover 把一本书平放，让部分张开的封面落下。请研究封面下落的运动。 Place a book flat and let a partially open cover fall. Investigate the motion of the falling cover.">
+      <a href="problem17.html">
+        <span class="card-id">17</span>
+        <span class="card-title" data-zh="第17题　落下的书皮" data-en="Problem 17 · Falling Book Cover">第17题　落下的书皮</span>
+      </a>
+      <p class="card-summary" data-zh="把一本书平放，让部分张开的封面落下。请研究封面下落的运动。" data-en="Place a book flat and let a partially open cover fall. Investigate the motion of the falling cover.">把一本书平放，让部分张开的封面落下。请研究封面下落的运动。</p>
+    </li>
+    
+  </ul>
+</main>
+
+<footer>
+  <p data-zh="解析整理：基于 IYPT 2027 官方题目与参考工具手册（First Day Draft, July 16, 2026） | 每道题含题目总结、物理原理剖析及精选参考资料" data-en="Compiled from the official IYPT 2027 problems and the Reference Kit (First Day Draft, July 16, 2026) | Each problem: summary, physical principles and curated references">解析整理：基于 IYPT 2027 官方题目与参考工具手册（First Day Draft, July 16, 2026） | 每道题含题目总结、物理原理剖析及精选参考资料</p>
+</footer>
+
+<script src="js/i18n.js"></script>
+<script>
+// 实时搜索过滤（中英文均可）
+(function(){
+  const input = document.getElementById('searchInput');
+  const grid  = document.getElementById('problemGrid');
+  let cards = [...grid.querySelectorAll('.problem-card')];
+
+  // 语言切换后同步搜索框占位符
+  document.querySelectorAll('.lang-switch button').forEach(b => {
+    b.addEventListener('click', () => {
+      const lang = b.dataset.lang;
+      input.placeholder = lang === 'en'
+        ? '🔍  Search problems (e.g. pinhole, spectrometer, magnetic…)'
+        : '🔍  搜索题目（如：针孔、光谱仪、磁力…）';
+      input.dispatchEvent(new Event('input'));
+    });
+  });
+
+  input.addEventListener('input', function(){
+    const query = this.value.toLowerCase().trim();
+    cards.forEach(c => {
+      const kw = c.dataset.keywords.toLowerCase();
+      c.style.display = query === '' || kw.includes(query) ? '' : 'none';
+    });
+  });
+})();
+</script>
+</body>
+</html>

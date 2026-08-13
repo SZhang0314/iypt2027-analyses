@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title data-zh="第6题　看见声音" data-en="Problem 6 · Seeing Sound">第6题　看见声音</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="page-problem">
+<button class="theme-switch" id="themeSwitch" aria-label="切换暗色模式" title="切换暗色/亮色模式">
+  <span class="icon-light">☀️</span>
+  <span class="icon-dark">🌙</span>
+</button>
+
+<script>
+(function(){
+  const btn = document.getElementById('themeSwitch');
+  const html = document.documentElement;
+  
+  // 读取本地保存的主题
+  const saved = localStorage.getItem('iypt-theme');
+  if (saved) html.setAttribute('data-theme', saved);
+  
+  btn.addEventListener('click', () => {
+    const current = html.getAttribute('data-theme');
+    const next = current === 'dark' ? 'light' : 'dark';
+    html.setAttribute('data-theme', next);
+    localStorage.setItem('iypt-theme', next);
+  });
+})();
+</script>
+
+<div class="lang-switch">
+  <button data-lang="zh" class="active">中文</button>
+  <button data-lang="en">EN</button>
+</div>
+
+<nav class="top-bar container">
+  <a href="index.html" class="home-link" data-zh="&larr; 返回题目列表" data-en="&larr; Back to problem list">&larr; 返回题目列表</a>
+</nav>
+
+<main class="container">
+  <article>
+    <h1 data-zh="第6题　看见声音" data-en="Problem 6 · Seeing Sound">第6题　看见声音</h1>
+    <p class="title-en">Seeing sound</p>
+
+    <div class="summary-box">
+      <p data-zh="一张薄橡胶膜被拉伸在圆形框架上，由扬声器驱动振动。膜上粘一小镜子，激光束经镜子反射到远处屏幕。在某些条件下，光斑会划出复杂、稳定或演变的几何图形。请研究驱动参数、膜特性与光图模式之间的关系。" data-en="A thin rubber membrane is stretched on a circular frame and driven by a loudspeaker. A small mirror is glued to the membrane, and a laser beam reflected by the mirror traces patterns on a distant screen. Under certain conditions the spot draws complex, stable or evolving geometrical figures. Investigate the relationship between driving parameters, membrane properties and the light patterns.">一张薄橡胶膜被拉伸在圆形框架上，由扬声器驱动振动。膜上粘一小镜子，激光束经镜子反射到远处屏幕。在某些条件下，光斑会划出复杂、稳定或演变的几何图形。请研究驱动参数、膜特性与光图模式之间的关系。</p>
+    </div>
+
+    <h2 data-zh="物理原理" data-en="Physical Principles">物理原理</h2>
+    
+    <details class="principle-accordion" open>
+      <summary><strong class="i18n-title" data-zh="膜振动与反射变化" data-en="Membrane vibration and beam deflection">膜振动与反射变化</strong></summary>
+      <div class="accordion-body">
+        <p data-zh="薄膜在圆形边界条件下具有多个固有振动模式，驱动频率与模式共振能激发特定模式（圆膜振动的节线数与其频率相关）。小镜子粘在膜上某点，膜的法线随振动向两个正交方向倾斜，使反射光线在屏幕上扫出二维轨迹。" data-en="The membrane has many natural modes for circular boundary conditions; driving near a mode frequency excites that mode (nodal-line patterns like Chladni figures). The mirror tilts the membrane normal in two orthogonal directions, sweeping the reflected ray into a two-dimensional trajectory on the screen.">薄膜在圆形边界条件下具有多个固有振动模式，驱动频率与模式共振能激发特定模式（圆膜振动的节线数与其频率相关）。小镜子粘在膜上某点，膜的法线随振动向两个正交方向倾斜，使反射光线在屏幕上扫出二维轨迹。</p>
+      </div>
+    </details>
+    
+    <details class="principle-accordion" open>
+      <summary><strong class="i18n-title" data-zh="利萨如图形的形成" data-en="Formation of Lissajous figures">利萨如图形的形成</strong></summary>
+      <div class="accordion-body">
+        <p data-zh="膜的两个正交振动分量合成形成利萨如曲线。两个模式的频率比和相位差决定轨迹形状：频率比为有理数时轨迹闭合，为无理数时遍历。驱动信号的频率、幅值与频谱内容会影响被激发的模式组合，从而改变图样。" data-en="The two orthogonal vibration components superpose into Lissajous curves. Their frequency ratio and phase difference determine the shape: a rational ratio gives a closed curve, an irrational ratio a space-filling one. The driving frequency, amplitude and spectral content set which mode combination is excited and hence the pattern.">膜的两个正交振动分量合成形成利萨如曲线。两个模式的频率比和相位差决定轨迹形状：频率比为有理数时轨迹闭合，为无理数时遍历。驱动信号的频率、幅值与频谱内容会影响被激发的模式组合，从而改变图样。</p>
+      </div>
+    </details>
+    
+    <details class="principle-accordion" open>
+      <summary><strong class="i18n-title" data-zh="演变与衰减" data-en="Evolution and decay">演变与衰减</strong></summary>
+      <div class="accordion-body">
+        <p data-zh="当驱动频率、幅值随时间变化（如唤句、音乐节奏），图形会呈现&#34;演变&#34;。膜的张力、厚度、半径决定其固有振动频率与阻尼，影响图形的稳定性与时间衍化。" data-en="When the driving frequency or amplitude changes in time (e.g. speech, music), the pattern &#39;evolves&#39;. Membrane tension, thickness and radius set the natural frequencies and damping, controlling the stability and time evolution of the pattern.">当驱动频率、幅值随时间变化（如唤句、音乐节奏），图形会呈现&#34;演变&#34;。膜的张力、厚度、半径决定其固有振动频率与阻尼，影响图形的稳定性与时间衍化。</p>
+      </div>
+    </details>
+    
+    <details class="principle-accordion" open>
+      <summary><strong class="i18n-title" data-zh="可研究的参数" data-en="Tunable parameters">可研究的参数</strong></summary>
+      <div class="accordion-body">
+        <p data-zh="驱动频率 f、幅值（声压）、信号波形/频谱、膜的张力与参数、膜上镜子位置、激光反射几何。" data-en="Driving frequency f, amplitude (sound pressure), signal waveform/spectrum, membrane tension and properties, mirror position on the membrane, laser reflection geometry.">驱动频率 f、幅值（声压）、信号波形/频谱、膜的张力与参数、膜上镜子位置、激光反射几何。</p>
+      </div>
+    </details>
+    
+
+    <h2 data-zh="参考资料链接" data-en="Reference Links">参考资料链接</h2>
+    <div class="ref-links-box">
+      
+      <ul class="ref-links">
+        
+        <li>
+          <a href="https://youtu.be/rYrdiQckGhw" target="_blank" rel="noopener noreferrer">8 CRAZY experiments with SOUND! (youtube, Go Experimental, 25.04.2020)</a>
+          
+            <span class="link-tag" data-zh="&#9654; 视频" data-en="&#9654; Video">&#9654; 视频</span>
+          
+        </li>
+        
+        <li>
+          <a href="https://youtu.be/tnzbHtYYLV0" target="_blank" rel="noopener noreferrer">Turn Your Notes into Geometric Art [LASER CYMATICS] (youtube, Signals Music Studio, 09.03.2018)</a>
+          
+            <span class="link-tag" data-zh="&#9654; 视频" data-en="&#9654; Video">&#9654; 视频</span>
+          
+        </li>
+        
+        <li>
+          <a href="https://youtu.be/C-V1uXeyGmg" target="_blank" rel="noopener noreferrer">Laser + mirror + sound (youtube, Steve Mould, 28.09.2017)</a>
+          
+            <span class="link-tag" data-zh="&#9654; 视频" data-en="&#9654; Video">&#9654; 视频</span>
+          
+        </li>
+        
+        <li>
+          <a href="https://en.wikipedia.org/wiki/Lissajous_curve" target="_blank" rel="noopener noreferrer">Wikipedia: Lissajous curve</a>
+          
+            <span class="link-tag" data-zh="维基百科" data-en="Wikipedia">维基百科</span>
+          
+        </li>
+        
+        <li>
+          <a href="https://en.wikipedia.org/wiki/Vibrations_of_a_circular_membrane" target="_blank" rel="noopener noreferrer">Wikipedia: Vibrations of a circular membrane</a>
+          
+            <span class="link-tag" data-zh="维基百科" data-en="Wikipedia">维基百科</span>
+          
+        </li>
+        
+        <li>
+          <a href="https://doi.org/10.1088/1361-6552/ab248f" target="_blank" rel="noopener noreferrer">demonstration of Lissajous figures. Phys. Educ. 54, 5, 055002 (2019)</a>
+          
+            <span class="link-tag" data-zh="论文" data-en="Paper">论文</span>
+          
+        </li>
+        
+        <li>
+          <a href="https://doi.org/10.1119/1.3546095" target="_blank" rel="noopener noreferrer">frequency of tuning forks by means of Lissajous figures. Am. J. Phys. 79, 5, 517-520 (2011)</a>
+          
+            <span class="link-tag" data-zh="论文" data-en="Paper">论文</span>
+          
+        </li>
+        
+        <li>
+          <a href="https://doi.org/10.1119/1.1814329" target="_blank" rel="noopener noreferrer">–</a>
+          
+            <span class="link-tag" data-zh="论文" data-en="Paper">论文</span>
+          
+        </li>
+        
+        <li>
+          <a href="https://doi.org/10.1119/1.2343177" target="_blank" rel="noopener noreferrer">C. Chiaverina. A laser spirograph for under $3 (laser not included). Phys. Teach. 28, 9, 606 (1990)</a>
+          
+            <span class="link-tag" data-zh="论文" data-en="Paper">论文</span>
+          
+        </li>
+        
+        <li>
+          <a href="https://doi.org/10.1119/1.2342678" target="_blank" rel="noopener noreferrer">J. M. D&#39;Mura. Three-dimensional Lissajous figures. Phys. Teach. 27, 2, 98-101 (1989)</a>
+          
+            <span class="link-tag" data-zh="论文" data-en="Paper">论文</span>
+          
+        </li>
+        
+        <li>
+          <a href="https://rutube.ru/video/d71ca2a1cb10f7b806a759d66e34400e/" target="_blank" rel="noopener noreferrer">Ремонтный мастер герой волшебник, 18.06.2026)</a>
+          
+            <span class="link-tag" data-zh="网页" data-en="Web">网页</span>
+          
+        </li>
+        
+        <li>
+          <a href="https://kvant.mccme.ru/1972/07/figury_lissazhu.htm" target="_blank" rel="noopener noreferrer">Н. А. Силаева. Фигуры Лиссажу // Квант, №7, 23</a>
+          
+            <span class="link-tag" data-zh="网页" data-en="Web">网页</span>
+          
+        </li>
+        
+      </ul>
+      
+    </div>
+
+    <h2 data-zh="参考资料" data-en="References">参考资料</h2>
+    <div class="ref-box">
+      <ul>
+        
+        <li data-zh="期刊：J. Quereda 等, &#34;Calibrating the frequency of tuning forks by means of Lissajous figures&#34;, Am. J. Phys. 79, 517 (2011)——利用Lissajous图校准频率。" data-en="J. Quereda et al., &#39;Calibrating the frequency of tuning forks by means of Lissajous figures&#39;, Am. J. Phys. 79, 517 (2011).">期刊：J. Quereda 等, &#34;Calibrating the frequency of tuning forks by means of Lissajous figures&#34;, Am. J. Phys. 79, 517 (2011)——利用Lissajous图校准频率。</li>
+        
+        <li data-zh="期刊：L. Poláček 等, &#34;Laser galvo mirrors... Lissajous figures&#34;, Phys. Educ. 54, 055002 (2019)。" data-en="L. Poláček et al., &#39;Laser galvo mirrors ... Lissajous figures&#39;, Phys. Educ. 54, 055002 (2019).">期刊：L. Poláček 等, &#34;Laser galvo mirrors... Lissajous figures&#34;, Phys. Educ. 54, 055002 (2019)。</li>
+        
+        <li data-zh="视频：Steve Mould &#34;Laser + mirror + sound&#34;（本题同名演示）及 Exploratorium &#34;Visualize Lissajous patterns with a pocket laser and your own voice&#34;——直接演示。" data-en="Videos: Steve Mould &#39;Laser + mirror + sound&#39;; Exploratorium &#39;Visualize Lissajous patterns with a pocket laser and your own voice&#39;.">视频：Steve Mould &#34;Laser + mirror + sound&#34;（本题同名演示）及 Exploratorium &#34;Visualize Lissajous patterns with a pocket laser and your own voice&#34;——直接演示。</li>
+        
+        <li data-zh="概念条目：Wikipedia 的 Lissajous curve、Vibrations of a circular membrane。" data-en="Concepts: Wikipedia entries on Lissajous curve, Vibrations of a circular membrane.">概念条目：Wikipedia 的 Lissajous curve、Vibrations of a circular membrane。</li>
+        
+      </ul>
+    </div>
+  </article>
+
+  <nav class="page-nav">
+    <div class="nav-prev">
+      
+        <a href="problem5.html" data-zh="&larr; 上一题（第5题）" data-en="&larr; Previous (Problem 5)">&larr; 上一题（第5题）</a>
+      
+    </div>
+    <div class="nav-next">
+      
+        <a href="problem7.html" data-zh="下一题（第7题）&rarr;" data-en="Next (Problem 7) &rarr;">下一题（第7题）&rarr;</a>
+      
+    </div>
+  </nav>
+</main>
+
+<footer>
+  <p data-zh="解析整理：基于 IYPT 2027 官方题目与参考工具手册（First Day Draft, July 16, 2026）" data-en="Compiled from the official IYPT 2027 problems and the Reference Kit (First Day Draft, July 16, 2026)">解析整理：基于 IYPT 2027 官方题目与参考工具手册（First Day Draft, July 16, 2026）</p>
+</footer>
+
+<script src="js/i18n.js"></script>
+</body>
+</html>

@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title data-zh="第12题　虚线妙笔" data-en="Problem 12 · Dotted Line Trick">第12题　虚线妙笔</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="page-problem">
+<button class="theme-switch" id="themeSwitch" aria-label="切换暗色模式" title="切换暗色/亮色模式">
+  <span class="icon-light">☀️</span>
+  <span class="icon-dark">🌙</span>
+</button>
+
+<script>
+(function(){
+  const btn = document.getElementById('themeSwitch');
+  const html = document.documentElement;
+  
+  // 读取本地保存的主题
+  const saved = localStorage.getItem('iypt-theme');
+  if (saved) html.setAttribute('data-theme', saved);
+  
+  btn.addEventListener('click', () => {
+    const current = html.getAttribute('data-theme');
+    const next = current === 'dark' ? 'light' : 'dark';
+    html.setAttribute('data-theme', next);
+    localStorage.setItem('iypt-theme', next);
+  });
+})();
+</script>
+
+<div class="lang-switch">
+  <button data-lang="zh" class="active">中文</button>
+  <button data-lang="en">EN</button>
+</div>
+
+<nav class="top-bar container">
+  <a href="index.html" class="home-link" data-zh="&larr; 返回题目列表" data-en="&larr; Back to problem list">&larr; 返回题目列表</a>
+</nav>
+
+<main class="container">
+  <article>
+    <h1 data-zh="第12题　虚线妙笔" data-en="Problem 12 · Dotted Line Trick">第12题　虚线妙笔</h1>
+    <p class="title-en">Dotted line trick</p>
+
+    <div class="summary-box">
+      <p data-zh="在某些条件下，用粉笔在黑板上拖动时，即便手的运动连续不断，画出的却不是连续的线，而是一系列有规律的墨点。其他书写材料和表面也可能如此。请研究支配这一现象的物理参数。" data-en="Under certain conditions, dragging chalk across a blackboard produces not a continuous line but a series of regular dots, even though the hand moves continuously. Other writing materials and surfaces may behave similarly. Investigate the physics governing this phenomenon.">在某些条件下，用粉笔在黑板上拖动时，即便手的运动连续不断，画出的却不是连续的线，而是一系列有规律的墨点。其他书写材料和表面也可能如此。请研究支配这一现象的物理参数。</p>
+    </div>
+
+    <h2 data-zh="物理原理" data-en="Physical Principles">物理原理</h2>
+    
+    <details class="principle-accordion" open>
+      <summary><strong class="i18n-title" data-zh="黏滑振动（stick-slip）为核心机制" data-en="Stick–slip vibration as the key mechanism">黏滑振动（stick-slip）为核心机制</strong></summary>
+      <div class="accordion-body">
+        <p data-zh="粉笔与黑板之间静与动摩擦的切换可产生黏滑（stick-slip）自激振动：当粉笔&#34;黏附&#34;（stick）不动时，弹性积累能量；一旦超过静摩擦阈值便&#34;滑动&#34;（slip），然后再次黏附，形成周期性跳跃。若粉笔在滑动阶段离板（跳起），便只在一系列黏附点留下墨点，形成虚线。" data-en="Switching between static and kinetic friction can trigger stick–slip self-excited vibration: while &#39;stuck&#39;, elasticity stores energy; once the static threshold is exceeded the chalk &#39;slips&#39;, then sticks again — a periodic jumping. If the chalk lifts off the board during the slip phase, pigment is left only at the sticking points, producing a dotted line.">粉笔与黑板之间静与动摩擦的切换可产生黏滑（stick-slip）自激振动：当粉笔&#34;黏附&#34;（stick）不动时，弹性积累能量；一旦超过静摩擦阈值便&#34;滑动&#34;（slip），然后再次黏附，形成周期性跳跃。若粉笔在滑动阶段离板（跳起），便只在一系列黏附点留下墨点，形成虚线。</p>
+      </div>
+    </details>
+    
+    <details class="principle-accordion" open>
+      <summary><strong class="i18n-title" data-zh="摩擦-速度特性与松弛振荡" data-en="Friction–velocity characteristic and relaxation oscillation">摩擦-速度特性与松弛振荡</strong></summary>
+      <div class="accordion-body">
+        <p data-zh="黏滑源于动摩擦低于静摩擦、且摩擦随速度下降（负阻尼）。在较低拖动速度下，系统更易进入松弛振荡（relaxation oscillator），产生周期性&#34;滑移-黏附&#34;循环。拖动速度、法向力、接触几何决定墨点周期与间距。" data-en="Stick–slip arises because kinetic friction is lower than static friction and friction drops with speed (negative damping). At low dragging speeds the system tends to a relaxation oscillator with periodic slip–stick cycles. Dragging speed, normal force and contact geometry set the dot period and spacing.">黏滑源于动摩擦低于静摩擦、且摩擦随速度下降（负阻尼）。在较低拖动速度下，系统更易进入松弛振荡（relaxation oscillator），产生周期性&#34;滑移-黏附&#34;循环。拖动速度、法向力、接触几何决定墨点周期与间距。</p>
+      </div>
+    </details>
+    
+    <details class="principle-accordion" open>
+      <summary><strong class="i18n-title" data-zh="涌然效应（Painlevé paradox）等" data-en="Painlevé paradox and related effects">涌然效应（Painlevé paradox）等</strong></summary>
+      <div class="accordion-body">
+        <p data-zh="在接触动力学中，某些情况下法向接触力的求解无解或出现多解（Painlevé paradox），可诱发粉笔&#34;跳起&#34;或振动，形成点状痕迹。这也是反颤振（chatter）现象的一种体现。" data-en="In contact dynamics, certain configurations have no unique solution for the normal contact force (the Painlevé paradox), which can make the chalk jump or chatter, leaving dotted marks — one manifestation of reverse chatter.">在接触动力学中，某些情况下法向接触力的求解无解或出现多解（Painlevé paradox），可诱发粉笔&#34;跳起&#34;或振动，形成点状痕迹。这也是反颤振（chatter）现象的一种体现。</p>
+      </div>
+    </details>
+    
+    <details class="principle-accordion" open>
+      <summary><strong class="i18n-title" data-zh="可研究的参数" data-en="Tunable parameters">可研究的参数</strong></summary>
+      <div class="accordion-body">
+        <p data-zh="拖动速度 v、法向力/持握角度、粉笔-黑板摩擦系数（与材料、湿度、表面粗糙度相关）、接触硬度/刚度、粉笔阻尼。控制这些参数可改变墨点频率与间距。" data-en="Dragging speed v, normal force / grip angle, chalk–board friction coefficient (material, humidity, roughness), contact hardness/stiffness, chalk damping. Tuning these changes the dot frequency and spacing.">拖动速度 v、法向力/持握角度、粉笔-黑板摩擦系数（与材料、湿度、表面粗糙度相关）、接触硬度/刚度、粉笔阻尼。控制这些参数可改变墨点频率与间距。</p>
+      </div>
+    </details>
+    
+
+    <h2 data-zh="参考资料链接" data-en="Reference Links">参考资料链接</h2>
+    <div class="ref-links-box">
+      
+      <ul class="ref-links">
+        
+        <li>
+          <a href="https://www.youtube.com/shorts/0jnKTdxtkK8" target="_blank" rel="noopener noreferrer">Как нарисовать идеальную пунктирную линию мелом за 10 минут (youtube, Истории</a>
+          
+            <span class="link-tag" data-zh="&#9654; 视频" data-en="&#9654; Video">&#9654; 视频</span>
+          
+        </li>
+        
+        <li>
+          <a href="https://www.youtube.com/shorts/kWJ0XpCt60I" target="_blank" rel="noopener noreferrer">Как нарисовать идеальную пунктирную линию мелом? (youtube, Алёна Почемучка, 13.03.2025)</a>
+          
+            <span class="link-tag" data-zh="&#9654; 视频" data-en="&#9654; Video">&#9654; 视频</span>
+          
+        </li>
+        
+        <li>
+          <a href="https://youtu.be/_2efn5QDzAE" target="_blank" rel="noopener noreferrer">Chalk Trick IPT 2022-2023 (youtube, Piotr Jakuc, 24.01.2023)</a>
+          
+            <span class="link-tag" data-zh="&#9654; 视频" data-en="&#9654; Video">&#9654; 视频</span>
+          
+        </li>
+        
+        <li>
+          <a href="https://en.wikipedia.org/wiki/Stick-slip_phenomenon" target="_blank" rel="noopener noreferrer">Wikipedia: Stick-slip phenomenon</a>
+          
+            <span class="link-tag" data-zh="维基百科" data-en="Wikipedia">维基百科</span>
+          
+        </li>
+        
+        <li>
+          <a href="https://en.wikipedia.org/wiki/Painlev%C3%A9_paradox" target="_blank" rel="noopener noreferrer">Wikipedia: Painlevé paradox</a>
+          
+            <span class="link-tag" data-zh="维基百科" data-en="Wikipedia">维基百科</span>
+          
+        </li>
+        
+        <li>
+          <a href="https://en.wikipedia.org/wiki/Friction" target="_blank" rel="noopener noreferrer">Wikipedia: Friction</a>
+          
+            <span class="link-tag" data-zh="维基百科" data-en="Wikipedia">维基百科</span>
+          
+        </li>
+        
+        <li>
+          <a href="https://doi.org/10.1007/s11071-024-10844-z" target="_blank" rel="noopener noreferrer">forced 2-DOF system. Nonlinear Dyn. 113, 11, 12793-12816 (2025)</a>
+          
+            <span class="link-tag" data-zh="论文" data-en="Paper">论文</span>
+          
+        </li>
+        
+        <li>
+          <a href="https://doi.org/10.1007/s11071-024-10162-4" target="_blank" rel="noopener noreferrer">in the appearance of periodic oscillations in mechanical systems. Nonlinear Dyn. 112, 24, 21587-21603 (2024)</a>
+          
+            <span class="link-tag" data-zh="论文" data-en="Paper">论文</span>
+          
+        </li>
+        
+        <li>
+          <a href="https://doi.org/10.3390/civileng5020021" target="_blank" rel="noopener noreferrer">–</a>
+          
+            <span class="link-tag" data-zh="论文" data-en="Paper">论文</span>
+          
+        </li>
+        
+        <li>
+          <a href="https://doi.org/10.1007/s11071-020-05983-y" target="_blank" rel="noopener noreferrer">experimental analysis of the bi-stable state for frictional continuous system. Nonlinear Dyn. 102, 3, 1361-1374 (2020)</a>
+          
+            <span class="link-tag" data-zh="论文" data-en="Paper">论文</span>
+          
+        </li>
+        
+        <li>
+          <a href="https://doi.org/10.1115/DSCC2018-8906" target="_blank" rel="noopener noreferrer">–</a>
+          
+            <span class="link-tag" data-zh="论文" data-en="Paper">论文</span>
+          
+        </li>
+        
+        <li>
+          <a href="https://www.scientificamerican.com/article/stick-and-slip/" target="_blank" rel="noopener noreferrer">https://doi.org/10.1038/scientificamerican0556-109</a>
+          
+            <span class="link-tag" data-zh="网页" data-en="Web">网页</span>
+          
+        </li>
+        
+        <li>
+          <a href="http://www3.geosc.psu.edu/Courses/Geosc508/Rabinowicz1956SciAm.pdf" target="_blank" rel="noopener noreferrer">https://www.scientificamerican.com/article/stick-and-slip/</a>
+          
+            <span class="link-tag" data-zh="网页" data-en="Web">网页</span>
+          
+        </li>
+        
+      </ul>
+      
+    </div>
+
+    <h2 data-zh="参考资料" data-en="References">参考资料</h2>
+    <div class="ref-box">
+      <ul>
+        
+        <li data-zh="概念：Wikipedia 的 Stick-slip phenomenon、Friction、Dry friction、Relaxation oscillator、Painlevé paradox、Hertzian contact mechanics。" data-en="Concepts: Wikipedia entries on Stick-slip phenomenon, Friction, Dry friction, Relaxation oscillator, Painlevé paradox, Hertzian contact mechanics.">概念：Wikipedia 的 Stick-slip phenomenon、Friction、Dry friction、Relaxation oscillator、Painlevé paradox、Hertzian contact mechanics。</li>
+        
+        <li data-zh="期刊：R. Leine, B. Brogliato, H. Nijmeijer, &#34;Periodic motion induced by the Painlevé paradox&#34;, Eur. J. Mech. A/Solids 21, 869 (2002)——涌然悖论诱发周期运动。" data-en="R. Leine, B. Brogliato, H. Nijmeijer, &#39;Periodic motion induced by the Painlevé paradox&#39;, Eur. J. Mech. A/Solids 21, 869 (2002).">期刊：R. Leine, B. Brogliato, H. Nijmeijer, &#34;Periodic motion induced by the Painlevé paradox&#34;, Eur. J. Mech. A/Solids 21, 869 (2002)——涌然悖论诱发周期运动。</li>
+        
+        <li data-zh="期刊：J. W. Sanders, &#34;Could chalk hopping be caused by reverse chatter?&#34;, Proc. ASME DSCC 2018——粉笔跳起的反颤振解释。" data-en="J. W. Sanders, &#39;Could chalk hopping be caused by reverse chatter?&#39;, Proc. ASME DSCC 2018.">期刊：J. W. Sanders, &#34;Could chalk hopping be caused by reverse chatter?&#34;, Proc. ASME DSCC 2018——粉笔跳起的反颤振解释。</li>
+        
+        <li data-zh="期刊：E. Rabinowicz, &#34;Stick and slip&#34;, Sci. Am. (1956)——黏滑现象经典文献。" data-en="E. Rabinowicz, &#39;Stick and slip&#39;, Sci. Am. (1956) — classic stick–slip paper.">期刊：E. Rabinowicz, &#34;Stick and slip&#34;, Sci. Am. (1956)——黏滑现象经典文献。</li>
+        
+        <li data-zh="报告：IPT &#34;The Chalk Trick Pre-selection Report&#34; (2024)——针对本题的专门预选报告。" data-en="Report: IPT &#39;The Chalk Trick Pre-selection Report&#39; (2024).">报告：IPT &#34;The Chalk Trick Pre-selection Report&#34; (2024)——针对本题的专门预选报告。</li>
+        
+        <li data-zh="视频：Walter Lewin 画虚线的视频及多种&#34;How to draw dotted lines&#34;演示。" data-en="Videos: Walter Lewin&#39;s dotted-line demo and various &#39;How to draw dotted lines&#39; clips.">视频：Walter Lewin 画虚线的视频及多种&#34;How to draw dotted lines&#34;演示。</li>
+        
+      </ul>
+    </div>
+  </article>
+
+  <nav class="page-nav">
+    <div class="nav-prev">
+      
+        <a href="problem11.html" data-zh="&larr; 上一题（第11题）" data-en="&larr; Previous (Problem 11)">&larr; 上一题（第11题）</a>
+      
+    </div>
+    <div class="nav-next">
+      
+        <a href="problem13.html" data-zh="下一题（第13题）&rarr;" data-en="Next (Problem 13) &rarr;">下一题（第13题）&rarr;</a>
+      
+    </div>
+  </nav>
+</main>
+
+<footer>
+  <p data-zh="解析整理：基于 IYPT 2027 官方题目与参考工具手册（First Day Draft, July 16, 2026）" data-en="Compiled from the official IYPT 2027 problems and the Reference Kit (First Day Draft, July 16, 2026)">解析整理：基于 IYPT 2027 官方题目与参考工具手册（First Day Draft, July 16, 2026）</p>
+</footer>
+
+<script src="js/i18n.js"></script>
+</body>
+</html>

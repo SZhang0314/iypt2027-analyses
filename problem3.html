@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title data-zh="第3题　蜗牛球" data-en="Problem 3 · Snail Ball">第3题　蜗牛球</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="page-problem">
+<button class="theme-switch" id="themeSwitch" aria-label="切换暗色模式" title="切换暗色/亮色模式">
+  <span class="icon-light">☀️</span>
+  <span class="icon-dark">🌙</span>
+</button>
+
+<script>
+(function(){
+  const btn = document.getElementById('themeSwitch');
+  const html = document.documentElement;
+  
+  // 读取本地保存的主题
+  const saved = localStorage.getItem('iypt-theme');
+  if (saved) html.setAttribute('data-theme', saved);
+  
+  btn.addEventListener('click', () => {
+    const current = html.getAttribute('data-theme');
+    const next = current === 'dark' ? 'light' : 'dark';
+    html.setAttribute('data-theme', next);
+    localStorage.setItem('iypt-theme', next);
+  });
+})();
+</script>
+
+<div class="lang-switch">
+  <button data-lang="zh" class="active">中文</button>
+  <button data-lang="en">EN</button>
+</div>
+
+<nav class="top-bar container">
+  <a href="index.html" class="home-link" data-zh="&larr; 返回题目列表" data-en="&larr; Back to problem list">&larr; 返回题目列表</a>
+</nav>
+
+<main class="container">
+  <article>
+    <h1 data-zh="第3题　蜗牛球" data-en="Problem 3 · Snail Ball">第3题　蜗牛球</h1>
+    <p class="title-en">Snail ball</p>
+
+    <div class="summary-box">
+      <p data-zh="一个中空球体内部装有一个重球和一些高粘度液体。这样球体沿斜面下滚时，运动是不均匀且出奇慢的。请解释并研究这一现象。" data-en="A hollow sphere contains a heavy ball and a highly viscous liquid, so its rolling down an inclined plane is non-uniform and surprisingly slow. Explain and investigate this phenomenon.">一个中空球体内部装有一个重球和一些高粘度液体。这样球体沿斜面下滚时，运动是不均匀且出奇慢的。请解释并研究这一现象。</p>
+    </div>
+
+    <h2 data-zh="物理原理" data-en="Physical Principles">物理原理</h2>
+    
+    <details class="principle-accordion" open>
+      <summary><strong class="i18n-title" data-zh="系统结构与轨迹" data-en="Structure and trajectory">系统结构与轨迹</strong></summary>
+      <div class="accordion-body">
+        <p data-zh="外壳为透明中空球，内部有一重球和高粘度液体。通常重球和液体的质量分布不对称，使整个球体质心（center of mass）偏移形心，引起特殊的轨迹和涡旋——同时存在转动与晃动（rocking and rolling）。重球与液体的粘滞拖滑使运动大量耗散能量，成为&#34;慢&#34;的根源。" data-en="The shell is transparent and hollow; inside are a heavy ball and a highly viscous liquid. The asymmetric mass distribution shifts the centre of mass away from the geometric centre, producing peculiar trajectories with simultaneous rocking and rolling (spinning). The viscous drag of the ball and the liquid dissipates energy heavily — the origin of the slow motion.">外壳为透明中空球，内部有一重球和高粘度液体。通常重球和液体的质量分布不对称，使整个球体质心（center of mass）偏移形心，引起特殊的轨迹和涡旋——同时存在转动与晃动（rocking and rolling）。重球与液体的粘滞拖滑使运动大量耗散能量，成为&#34;慢&#34;的根源。</p>
+      </div>
+    </details>
+    
+    <details class="principle-accordion" open>
+      <summary><strong class="i18n-title" data-zh="粘滞散能与缓慢下滚" data-en="Viscous dissipation and slow rolling">粘滞散能与缓慢下滚</strong></summary>
+      <div class="accordion-body">
+        <p data-zh="在球内部，重球和液体相对外壳转动，粘滞力拖滑并耗散机械能。粘滞力越大（粘度 η 越高），能量散逸越快，但同时外壳与斜面的接触摩擦力变小，导致球体不能简单地&#34;纯滚动&#34;。这种粘滞与滚动的耦合造成非均匀、缓慢的运动，甚至出现停顿与急速交替。" data-en="Inside the sphere, the heavy ball and the liquid rotate relative to the shell; viscous stresses drag and dissipate mechanical energy. Higher viscosity η dissipates faster, yet the contact friction with the incline becomes insufficient for pure rolling. This coupling of viscosity and rolling produces non-uniform, slow motion, even alternating pauses and spurts.">在球内部，重球和液体相对外壳转动，粘滞力拖滑并耗散机械能。粘滞力越大（粘度 η 越高），能量散逸越快，但同时外壳与斜面的接触摩擦力变小，导致球体不能简单地&#34;纯滚动&#34;。这种粘滞与滚动的耦合造成非均匀、缓慢的运动，甚至出现停顿与急速交替。</p>
+      </div>
+    </details>
+    
+    <details class="principle-accordion" open>
+      <summary><strong class="i18n-title" data-zh="过低质心与稳定性" data-en="Low centre of mass and stability">过低质心与稳定性</strong></summary>
+      <div class="accordion-body">
+        <p data-zh="重球和液体使球体质心偏低。当质心与形心不重合时，重力加速度方向与支点法线不再对齐，产生驱动力矩，使运动更加复杂。质心偏移越大，&#34;缓慢&#34;和&#34;不均匀&#34;效应越明显。" data-en="The heavy ball and liquid lower the centre of mass. When it does not coincide with the geometric centre, gravity is no longer aligned with the contact normal, creating driving torques that complicate the motion. The larger the offset, the stronger the &#39;slow and non-uniform&#39; effects.">重球和液体使球体质心偏低。当质心与形心不重合时，重力加速度方向与支点法线不再对齐，产生驱动力矩，使运动更加复杂。质心偏移越大，&#34;缓慢&#34;和&#34;不均匀&#34;效应越明显。</p>
+      </div>
+    </details>
+    
+    <details class="principle-accordion" open>
+      <summary><strong class="i18n-title" data-zh="可研究的参数" data-en="Tunable parameters">可研究的参数</strong></summary>
+      <div class="accordion-body">
+        <p data-zh="重球质量、直径、液体粘度 η、液体填充量（分数）、斜面角度及面的摩擦系数。这些参数控制了粘滞散能、质心偏移与转动惯量，从而决定下滚速度与轨迹。" data-en="Heavy ball mass and diameter, liquid viscosity η, filling fraction, incline angle, and the friction coefficient of the surface. These control viscous dissipation, centre-of-mass offset and moment of inertia, hence the rolling speed and trajectory.">重球质量、直径、液体粘度 η、液体填充量（分数）、斜面角度及面的摩擦系数。这些参数控制了粘滞散能、质心偏移与转动惯量，从而决定下滚速度与轨迹。</p>
+      </div>
+    </details>
+    
+
+    <h2 data-zh="参考资料链接" data-en="Reference Links">参考资料链接</h2>
+    <div class="ref-links-box">
+      
+      <ul class="ref-links">
+        
+        <li>
+          <a href="https://youtu.be/ry-vQZD4E1U" target="_blank" rel="noopener noreferrer">The World&#39;s Slowest Ball (youtube, The Action Lab, 19.08.2022)</a>
+          
+            <span class="link-tag" data-zh="&#9654; 视频" data-en="&#9654; Video">&#9654; 视频</span>
+          
+        </li>
+        
+        <li>
+          <a href="https://youtu.be/N3JqvrEJcNs" target="_blank" rel="noopener noreferrer">[How to] Медленный шарик (youtube, Алексей Якушечкин, 29.10.2015)</a>
+          
+            <span class="link-tag" data-zh="&#9654; 视频" data-en="&#9654; Video">&#9654; 视频</span>
+          
+        </li>
+        
+        <li>
+          <a href="https://youtu.be/p-7n-Yb8f_Y" target="_blank" rel="noopener noreferrer">Snail Ball (youtube, Grand Illusions, 26.04.2013)</a>
+          
+            <span class="link-tag" data-zh="&#9654; 视频" data-en="&#9654; Video">&#9654; 视频</span>
+          
+        </li>
+        
+        <li>
+          <a href="https://en.wikipedia.org/wiki/Center_of_mass" target="_blank" rel="noopener noreferrer">Wikipedia: Center of mass</a>
+          
+            <span class="link-tag" data-zh="维基百科" data-en="Wikipedia">维基百科</span>
+          
+        </li>
+        
+        <li>
+          <a href="https://en.wikipedia.org/wiki/Viscosity" target="_blank" rel="noopener noreferrer">Wikipedia: Viscosity</a>
+          
+            <span class="link-tag" data-zh="维基百科" data-en="Wikipedia">维基百科</span>
+          
+        </li>
+        
+        <li>
+          <a href="https://en.wikipedia.org/wiki/Moment_of_inertia" target="_blank" rel="noopener noreferrer">Wikipedia: Moment of inertia</a>
+          
+            <span class="link-tag" data-zh="维基百科" data-en="Wikipedia">维基百科</span>
+          
+        </li>
+        
+        <li>
+          <a href="https://doi.org/10.1017/jfm.2023.250" target="_blank" rel="noopener noreferrer">structure interaction of a sphere rolling along an inclined plane. J. Fluid Mech. 962, A43 (2023)</a>
+          
+            <span class="link-tag" data-zh="论文" data-en="Paper">论文</span>
+          
+        </li>
+        
+        <li>
+          <a href="https://doi.org/10.1017/jfm.2021.1144" target="_blank" rel="noopener noreferrer">and sliding motion of rotating spheres inside a cylinder. J. Fluid Mech. 935, A9 (2022)</a>
+          
+            <span class="link-tag" data-zh="论文" data-en="Paper">论文</span>
+          
+        </li>
+        
+        <li>
+          <a href="https://doi.org/10.3390/mca23040077" target="_blank" rel="noopener noreferrer">two concentric rigid spheres. Math. Comput. Appl. 23, 4, 77 (2018)</a>
+          
+            <span class="link-tag" data-zh="论文" data-en="Paper">论文</span>
+          
+        </li>
+        
+        <li>
+          <a href="https://doi.org/10.1016/j.apt.2010.03.011" target="_blank" rel="noopener noreferrer">incompressible Newtonian fluids. Adv. Powder Technol. 22, 1, 58-67 (2011)</a>
+          
+            <span class="link-tag" data-zh="论文" data-en="Paper">论文</span>
+          
+        </li>
+        
+        <li>
+          <a href="https://doi.org/10.4169/002557010X521804" target="_blank" rel="noopener noreferrer">S. Wagon. The geometry of the snail ball. Math. Mag. 83, 4, 276-279 (2010)</a>
+          
+            <span class="link-tag" data-zh="论文" data-en="Paper">论文</span>
+          
+        </li>
+        
+        <li>
+          <a href="https://www.jstage.jst.go.jp/article/jsdd/5/2/5_2_372/_pdf" target="_blank" rel="noopener noreferrer">Syst. Des. Dyn. 5, 2, 372-387 (2011)</a>
+          
+            <span class="link-tag" data-zh="网页" data-en="Web">网页</span>
+          
+        </li>
+        
+        <li>
+          <a href="https://personal.math.ubc.ca/~njb/Research/sbx1.pdf" target="_blank" rel="noopener noreferrer">https://doi.org/10.1017/S0022112007008051</a>
+          
+            <span class="link-tag" data-zh="网页" data-en="Web">网页</span>
+          
+        </li>
+        
+      </ul>
+      
+    </div>
+
+    <h2 data-zh="参考资料" data-en="References">参考资料</h2>
+    <div class="ref-box">
+      <ul>
+        
+        <li data-zh="期刊：N. J. Balmforth 等, &#34;Dissipative descent: Rocking and rolling down an incline&#34;, J. Fluid Mech. 590, 295 (2007)——系统研究&#34;晃动+滚动&#34;的散能下滚。" data-en="N. J. Balmforth et al., &#39;Dissipative descent: Rocking and rolling down an incline&#39;, J. Fluid Mech. 590, 295 (2007) — systematic study of dissipative rocking-and-rolling descent.">期刊：N. J. Balmforth 等, &#34;Dissipative descent: Rocking and rolling down an incline&#34;, J. Fluid Mech. 590, 295 (2007)——系统研究&#34;晃动+滚动&#34;的散能下滚。</li>
+        
+        <li data-zh="期刊：M. Srinivasan &amp; A. Ruina, &#34;Rocking and rolling: A can that appears to rock might actually roll&#34;, Phys. Rev. E 78, 066609 (2008)——说明类似球体的轨迹与自旋。" data-en="M. Srinivasan &amp; A. Ruina, &#39;Rocking and rolling: A can that appears to rock might actually roll&#39;, Phys. Rev. E 78, 066609 (2008) — similar trajectories and spins.">期刊：M. Srinivasan &amp; A. Ruina, &#34;Rocking and rolling: A can that appears to rock might actually roll&#34;, Phys. Rev. E 78, 066609 (2008)——说明类似球体的轨迹与自旋。</li>
+        
+        <li data-zh="期刊：F. Y. Houdroge 等, &#34;Fluid–structure interaction of a sphere rolling along an inclined plane&#34;, J. Fluid Mech. 962, A43 (2023)——球体滚动的流体结构交互。" data-en="F. Y. Houdroge et al., &#39;Fluid–structure interaction of a sphere rolling along an inclined plane&#39;, J. Fluid Mech. 962, A43 (2023) — fluid–structure interaction of a rolling sphere.">期刊：F. Y. Houdroge 等, &#34;Fluid–structure interaction of a sphere rolling along an inclined plane&#34;, J. Fluid Mech. 962, A43 (2023)——球体滚动的流体结构交互。</li>
+        
+        <li data-zh="奥赛同题：APhO 2007 &#34;Back-and-Forth Rolling of a Liquid-Filled Sphere&#34;（含解析）。" data-en="Olympiad problem: APhO 2007 &#39;Back-and-Forth Rolling of a Liquid-Filled Sphere&#39; (with solutions).">奥赛同题：APhO 2007 &#34;Back-and-Forth Rolling of a Liquid-Filled Sphere&#34;（含解析）。</li>
+        
+        <li data-zh="视频：YouTube &#34;The World’s Slowest Ball&#34;（The Action Lab）、&#34;Snail Ball&#34;（Grand Illusions）等，直观演示现象。" data-en="Videos: YouTube &#39;The World&#39;s Slowest Ball&#39; (The Action Lab), &#39;Snail Ball&#39; (Grand Illusions).">视频：YouTube &#34;The World’s Slowest Ball&#34;（The Action Lab）、&#34;Snail Ball&#34;（Grand Illusions）等，直观演示现象。</li>
+        
+        <li data-zh="概念条目：Wikipedia 的 Center of mass、Viscosity、Moment of inertia。" data-en="Concepts: Wikipedia entries on Center of mass, Viscosity, Moment of inertia.">概念条目：Wikipedia 的 Center of mass、Viscosity、Moment of inertia。</li>
+        
+      </ul>
+    </div>
+  </article>
+
+  <nav class="page-nav">
+    <div class="nav-prev">
+      
+        <a href="problem2.html" data-zh="&larr; 上一题（第2题）" data-en="&larr; Previous (Problem 2)">&larr; 上一题（第2题）</a>
+      
+    </div>
+    <div class="nav-next">
+      
+        <a href="problem4.html" data-zh="下一题（第4题）&rarr;" data-en="Next (Problem 4) &rarr;">下一题（第4题）&rarr;</a>
+      
+    </div>
+  </nav>
+</main>
+
+<footer>
+  <p data-zh="解析整理：基于 IYPT 2027 官方题目与参考工具手册（First Day Draft, July 16, 2026）" data-en="Compiled from the official IYPT 2027 problems and the Reference Kit (First Day Draft, July 16, 2026)">解析整理：基于 IYPT 2027 官方题目与参考工具手册（First Day Draft, July 16, 2026）</p>
+</footer>
+
+<script src="js/i18n.js"></script>
+</body>
+</html>

@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title data-zh="第17题　落下的书皮" data-en="Problem 17 · Falling Book Cover">第17题　落下的书皮</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="page-problem">
+<button class="theme-switch" id="themeSwitch" aria-label="切换暗色模式" title="切换暗色/亮色模式">
+  <span class="icon-light">☀️</span>
+  <span class="icon-dark">🌙</span>
+</button>
+
+<script>
+(function(){
+  const btn = document.getElementById('themeSwitch');
+  const html = document.documentElement;
+  
+  // 读取本地保存的主题
+  const saved = localStorage.getItem('iypt-theme');
+  if (saved) html.setAttribute('data-theme', saved);
+  
+  btn.addEventListener('click', () => {
+    const current = html.getAttribute('data-theme');
+    const next = current === 'dark' ? 'light' : 'dark';
+    html.setAttribute('data-theme', next);
+    localStorage.setItem('iypt-theme', next);
+  });
+})();
+</script>
+
+<div class="lang-switch">
+  <button data-lang="zh" class="active">中文</button>
+  <button data-lang="en">EN</button>
+</div>
+
+<nav class="top-bar container">
+  <a href="index.html" class="home-link" data-zh="&larr; 返回题目列表" data-en="&larr; Back to problem list">&larr; 返回题目列表</a>
+</nav>
+
+<main class="container">
+  <article>
+    <h1 data-zh="第17题　落下的书皮" data-en="Problem 17 · Falling Book Cover">第17题　落下的书皮</h1>
+    <p class="title-en">Falling book cover</p>
+
+    <div class="summary-box">
+      <p data-zh="把一本书平放，让部分张开的封面落下。请研究封面下落的运动。" data-en="Place a book flat and let a partially open cover fall. Investigate the motion of the falling cover.">把一本书平放，让部分张开的封面落下。请研究封面下落的运动。</p>
+    </div>
+
+    <h2 data-zh="物理原理" data-en="Physical Principles">物理原理</h2>
+    
+    <details class="principle-accordion" open>
+      <summary><strong class="i18n-title" data-zh="空气阻尼的&#34;挤压膜&#34;效应" data-en="Squeeze-film damping of air">空气阻尼的&#34;挤压膜&#34;效应</strong></summary>
+      <div class="accordion-body">
+        <p data-zh="封面下落时，封面与书页间的空气被迅速挤压排出，产生&#34;挤压膜阻尼&#34;（squeeze-film damping）：空气粘度与薄的空气膜产生强烈的黏性阻力，显著减缓封面下落。空气被夹挤并需要从缝隙排出，这正是&#34;空气使闭合的书变慢&#34;的原因。" data-en="As the cover falls, the air between the cover and the pages is rapidly squeezed out — &#39;squeeze-film damping&#39;: the viscosity of the thin air film produces strong viscous resistance that considerably slows the fall. The air is trapped and must escape through the gap; this is why air makes a closing book slow.">封面下落时，封面与书页间的空气被迅速挤压排出，产生&#34;挤压膜阻尼&#34;（squeeze-film damping）：空气粘度与薄的空气膜产生强烈的黏性阻力，显著减缓封面下落。空气被夹挤并需要从缝隙排出，这正是&#34;空气使闭合的书变慢&#34;的原因。</p>
+      </div>
+    </details>
+    
+    <details class="principle-accordion" open>
+      <summary><strong class="i18n-title" data-zh="潜入流与喷流" data-en="Squeeze flow and jetting">潜入流与喷流</strong></summary>
+      <div class="accordion-body">
+        <p data-zh="当封面急速合拢，间隙中的空气被高速挤出，形成&#34;喷射&#34;气流（类似挤压流动），甚至可产生喷流效应。这一瞬态挤压流动可用雷诺方程描述，其阻力与封面角速度、间隙厚度相关。" data-en="When the cover slams shut, the trapped air is ejected at high speed, forming a jet (squeeze flow), possibly even producing a jet-propulsion effect. This transient squeeze flow is described by the Reynolds equation; its resistance depends on the cover&#39;s angular velocity and the gap thickness.">当封面急速合拢，间隙中的空气被高速挤出，形成&#34;喷射&#34;气流（类似挤压流动），甚至可产生喷流效应。这一瞬态挤压流动可用雷诺方程描述，其阻力与封面角速度、间隙厚度相关。</p>
+      </div>
+    </details>
+    
+    <details class="principle-accordion" open>
+      <summary><strong class="i18n-title" data-zh="附加质量与传动" data-en="Added mass and driving">附加质量与传动</strong></summary>
+      <div class="accordion-body">
+        <p data-zh="封面运动会带动周围空气（附加质量 added mass），并且在封面与书页间薄空气膜的黏性阻力主导下落动力学。封面下落主要由重力矩驱动，而空气阻力（随间隙减小而骤增）提供强非线性阻尼，最终使封面减速趋近于缓慢合拢。" data-en="The cover drags ambient air along (added mass), while the viscous resistance of the thin air film between the cover and the pages dominates the falling dynamics. The fall is driven by the gravitational torque, while the air resistance (rising sharply as the gap shrinks) provides strong nonlinear damping that eventually decelerates the cover into a slow closure.">封面运动会带动周围空气（附加质量 added mass），并且在封面与书页间薄空气膜的黏性阻力主导下落动力学。封面下落主要由重力矩驱动，而空气阻力（随间隙减小而骤增）提供强非线性阻尼，最终使封面减速趋近于缓慢合拢。</p>
+      </div>
+    </details>
+    
+    <details class="principle-accordion" open>
+      <summary><strong class="i18n-title" data-zh="可研究的参数" data-en="Tunable parameters">可研究的参数</strong></summary>
+      <div class="accordion-body">
+        <p data-zh="封面尺寸（长、宽）、初始张开角、封面质量与转动惯量、书页间隙的几何、空气粘度与压强、封面速度。可用手机传感器（如 phyphox）测量角速度曲线。" data-en="Cover size (length, width), initial opening angle, cover mass and moment of inertia, page-gap geometry, air viscosity and pressure, cover speed. Smartphone sensors (e.g. phyphox) can record the angular-velocity curve.">封面尺寸（长、宽）、初始张开角、封面质量与转动惯量、书页间隙的几何、空气粘度与压强、封面速度。可用手机传感器（如 phyphox）测量角速度曲线。</p>
+      </div>
+    </details>
+    
+
+    <h2 data-zh="参考资料链接" data-en="Reference Links">参考资料链接</h2>
+    <div class="ref-links-box">
+      
+      <ul class="ref-links">
+        
+        <li>
+          <a href="https://youtu.be/px3oVGXr4mo" target="_blank" rel="noopener noreferrer">What Does Sound Look Like? | SKUNK BEAR (youtube, NPR&#39;s Skunk Bear, 09.04.2014)</a>
+          
+            <span class="link-tag" data-zh="&#9654; 视频" data-en="&#9654; Video">&#9654; 视频</span>
+          
+        </li>
+        
+        <li>
+          <a href="https://en.wikipedia.org/wiki/Added_mass" target="_blank" rel="noopener noreferrer">Wikipedia: Added mass</a>
+          
+            <span class="link-tag" data-zh="维基百科" data-en="Wikipedia">维基百科</span>
+          
+        </li>
+        
+        <li>
+          <a href="https://en.wikipedia.org/wiki/Stefan_adhesion" target="_blank" rel="noopener noreferrer">Wikipedia: Stefan adhesion</a>
+          
+            <span class="link-tag" data-zh="维基百科" data-en="Wikipedia">维基百科</span>
+          
+        </li>
+        
+        <li>
+          <a href="https://doi.org/10.1119/5.0106926" target="_blank" rel="noopener noreferrer">J. Pantaleone. How the air slows a closing book. Am. J. Phys. 92, 1, 7-13 (2024)</a>
+          
+            <span class="link-tag" data-zh="论文" data-en="Paper">论文</span>
+          
+        </li>
+        
+        <li>
+          <a href="https://doi.org/10.1088/1361-6404/ad3ca3" target="_blank" rel="noopener noreferrer">J. Pantaleone. Jet propulsion from a closing book. Eur. J. Phys. 45, 3, 035006 (2024)</a>
+          
+            <span class="link-tag" data-zh="论文" data-en="Paper">论文</span>
+          
+        </li>
+        
+        <li>
+          <a href="https://doi.org/10.1063/10.0021191" target="_blank" rel="noopener noreferrer">K. De Lange. Fluid forces on a closing book. Scilight 2023, 51, 511103 (2023)</a>
+          
+            <span class="link-tag" data-zh="论文" data-en="Paper">论文</span>
+          
+        </li>
+        
+        <li>
+          <a href="https://doi.org/10.1088/1361-6552/aac05e" target="_blank" rel="noopener noreferrer">experiments: phyphox. Phys. Educ. 53, 4, 045009 (2018)</a>
+          
+            <span class="link-tag" data-zh="论文" data-en="Paper">论文</span>
+          
+        </li>
+        
+        <li>
+          <a href="https://doi.org/10.1063/1.4999071" target="_blank" rel="noopener noreferrer">flow. Phys. Fluids 29, 10, 103606 (2017)</a>
+          
+            <span class="link-tag" data-zh="论文" data-en="Paper">论文</span>
+          
+        </li>
+        
+      </ul>
+      
+    </div>
+
+    <h2 data-zh="参考资料" data-en="References">参考资料</h2>
+    <div class="ref-box">
+      <ul>
+        
+        <li data-zh="期刊：J. Pantaleone, &#34;How the air slows a closing book&#34;, Am. J. Phys. 92, 7 (2024)——与本题同名、直接相关。" data-en="J. Pantaleone, &#39;How the air slows a closing book&#39;, Am. J. Phys. 92, 7 (2024) — the namesake, directly relevant.">期刊：J. Pantaleone, &#34;How the air slows a closing book&#34;, Am. J. Phys. 92, 7 (2024)——与本题同名、直接相关。</li>
+        
+        <li data-zh="期刊：J. Pantaleone, &#34;Jet propulsion from a closing book&#34;, Eur. J. Phys. 45, 035006 (2024)——封面闭合的喷流。" data-en="J. Pantaleone, &#39;Jet propulsion from a closing book&#39;, Eur. J. Phys. 45, 035006 (2024).">期刊：J. Pantaleone, &#34;Jet propulsion from a closing book&#34;, Eur. J. Phys. 45, 035006 (2024)——封面闭合的喷流。</li>
+        
+        <li data-zh="期刊：E. A. Moss 等, &#34;Highly transient squeeze-film flows&#34;, J. Fluid Mech. 671, 384 (2011)；J. Lang 等, &#34;Exact and approximate solutions for transient squeezing flow&#34;, Phys. Fluids 29, 103606 (2017)——瞬态挤压流理论。" data-en="E. A. Moss et al., &#39;Highly transient squeeze-film flows&#39;, J. Fluid Mech. 671, 384 (2011); J. Lang et al., &#39;Exact and approximate solutions for transient squeezing flow&#39;, Phys. Fluids 29, 103606 (2017) — transient squeeze-flow theory.">期刊：E. A. Moss 等, &#34;Highly transient squeeze-film flows&#34;, J. Fluid Mech. 671, 384 (2011)；J. Lang 等, &#34;Exact and approximate solutions for transient squeezing flow&#34;, Phys. Fluids 29, 103606 (2017)——瞬态挤压流理论。</li>
+        
+        <li data-zh="概念：Wikipedia 的 Added mass、Stefan adhesion（黏性流体挤压流动的吸附力）。" data-en="Concepts: Wikipedia entries on Added mass, Stefan adhesion (adhesive force of viscous squeeze flow).">概念：Wikipedia 的 Added mass、Stefan adhesion（黏性流体挤压流动的吸附力）。</li>
+        
+        <li data-zh="期刊：S. Staacks 等, &#34;Advanced tools for smartphone-based experiments: phyphox&#34;, Phys. Educ. 53, 045009 (2018)——用手机测量运动。" data-en="S. Staacks et al., &#39;Advanced tools for smartphone-based experiments: phyphox&#39;, Phys. Educ. 53, 045009 (2018) — measuring motion with a smartphone.">期刊：S. Staacks 等, &#34;Advanced tools for smartphone-based experiments: phyphox&#34;, Phys. Educ. 53, 045009 (2018)——用手机测量运动。</li>
+        
+      </ul>
+    </div>
+  </article>
+
+  <nav class="page-nav">
+    <div class="nav-prev">
+      
+        <a href="problem16.html" data-zh="&larr; 上一题（第16题）" data-en="&larr; Previous (Problem 16)">&larr; 上一题（第16题）</a>
+      
+    </div>
+    <div class="nav-next">
+      
+    </div>
+  </nav>
+</main>
+
+<footer>
+  <p data-zh="解析整理：基于 IYPT 2027 官方题目与参考工具手册（First Day Draft, July 16, 2026）" data-en="Compiled from the official IYPT 2027 problems and the Reference Kit (First Day Draft, July 16, 2026)">解析整理：基于 IYPT 2027 官方题目与参考工具手册（First Day Draft, July 16, 2026）</p>
+</footer>
+
+<script src="js/i18n.js"></script>
+</body>
+</html>

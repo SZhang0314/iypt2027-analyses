@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title data-zh="第9题　照相焦外虚化" data-en="Problem 9 · Photographic Bokeh">第9题　照相焦外虚化</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="page-problem">
+<button class="theme-switch" id="themeSwitch" aria-label="切换暗色模式" title="切换暗色/亮色模式">
+  <span class="icon-light">☀️</span>
+  <span class="icon-dark">🌙</span>
+</button>
+
+<script>
+(function(){
+  const btn = document.getElementById('themeSwitch');
+  const html = document.documentElement;
+  
+  // 读取本地保存的主题
+  const saved = localStorage.getItem('iypt-theme');
+  if (saved) html.setAttribute('data-theme', saved);
+  
+  btn.addEventListener('click', () => {
+    const current = html.getAttribute('data-theme');
+    const next = current === 'dark' ? 'light' : 'dark';
+    html.setAttribute('data-theme', next);
+    localStorage.setItem('iypt-theme', next);
+  });
+})();
+</script>
+
+<div class="lang-switch">
+  <button data-lang="zh" class="active">中文</button>
+  <button data-lang="en">EN</button>
+</div>
+
+<nav class="top-bar container">
+  <a href="index.html" class="home-link" data-zh="&larr; 返回题目列表" data-en="&larr; Back to problem list">&larr; 返回题目列表</a>
+</nav>
+
+<main class="container">
+  <article>
+    <h1 data-zh="第9题　照相焦外虚化" data-en="Problem 9 · Photographic Bokeh">第9题　照相焦外虚化</h1>
+    <p class="title-en">Photographic bokeh</p>
+
+    <div class="summary-box">
+      <p data-zh="照片中对不同距离的物体有清晰与模糊之分（即景深与&#34;焦外虚化&#34; bokeh）。若在镜头前置一缝隙，模糊区域会出现各向异性的晕开变形，而焦点区域保持清晰。请研究图像性质与清晰度如何取决于相关参数。" data-en="In photographs, objects at different distances appear sharp or blurred (depth of field and &#39;bokeh&#39;). If a slit is placed in front of the lens, the blurred region shows anisotropic smearing deformation while the focus region stays sharp. Investigate how the image properties and sharpness depend on relevant parameters.">照片中对不同距离的物体有清晰与模糊之分（即景深与&#34;焦外虚化&#34; bokeh）。若在镜头前置一缝隙，模糊区域会出现各向异性的晕开变形，而焦点区域保持清晰。请研究图像性质与清晰度如何取决于相关参数。</p>
+    </div>
+
+    <h2 data-zh="物理原理" data-en="Physical Principles">物理原理</h2>
+    
+    <details class="principle-accordion" open>
+      <summary><strong class="i18n-title" data-zh="孔径形状决定散景" data-en="Aperture shape sets the bokeh">孔径形状决定散景</strong></summary>
+      <div class="accordion-body">
+        <p data-zh="真实镜头的开口（光圈，即 diaphragm / aperture stop）决定了离焦点光源在感光元件上的&#34;点扩散函数&#34;（point spread function, PSF）形状。在焦外，点光源模糊成与光圈形状相同的轮廓（多边形或圆形 bokeh）。若前置缝隙，光圈变成缝形，模糊点的轮廓变成狭缝状，并且不同深度的光点拉伸方向与长度不同，从而引起各向异性拉伸变形。" data-en="The lens opening (diaphragm / aperture stop) determines the point spread function (PSF) of out-of-focus sources on the sensor. Out of focus, a point source blurs into a patch shaped like the aperture (polygonal or circular bokeh). With a front slit the effective aperture becomes slit-shaped: out-of-focus patches become slit-like and are stretched along different directions and lengths with depth — the anisotropic smearing.">真实镜头的开口（光圈，即 diaphragm / aperture stop）决定了离焦点光源在感光元件上的&#34;点扩散函数&#34;（point spread function, PSF）形状。在焦外，点光源模糊成与光圈形状相同的轮廓（多边形或圆形 bokeh）。若前置缝隙，光圈变成缝形，模糊点的轮廓变成狭缝状，并且不同深度的光点拉伸方向与长度不同，从而引起各向异性拉伸变形。</p>
+      </div>
+    </details>
+    
+    <details class="principle-accordion" open>
+      <summary><strong class="i18n-title" data-zh="弥散圆与对焦" data-en="Circle of confusion and focus">弥散圆与对焦</strong></summary>
+      <div class="accordion-body">
+        <p data-zh="在焦点平面内，光点收敛为小亮斑（弥散圆受衍射与像差限制），故焦点区域不受缝隙形状影响、保持清晰。而不同物距的光点在感光元件上成为大小、形状、朝向各异的弥散斑，互相叠加合成图像。图像清晰度取决于离焦量、缝隙形状/朝向及光圈大小。缝隙将离焦光斑由圆形变成窄长缝，导致不同方向的清晰度不一致（各向异性）。" data-en="At the focal plane, light collapses to a small bright spot (circle of confusion limited by diffraction and aberrations), so the focus region is unaffected by the slit and stays sharp. Points at different object distances become defocus patches of different size, shape and orientation that superpose into the image. Sharpness depends on the defocus amount, slit shape/orientation and aperture size — the slit turns round patches into long narrow ones, making sharpness anisotropic.">在焦点平面内，光点收敛为小亮斑（弥散圆受衍射与像差限制），故焦点区域不受缝隙形状影响、保持清晰。而不同物距的光点在感光元件上成为大小、形状、朝向各异的弥散斑，互相叠加合成图像。图像清晰度取决于离焦量、缝隙形状/朝向及光圈大小。缝隙将离焦光斑由圆形变成窄长缝，导致不同方向的清晰度不一致（各向异性）。</p>
+      </div>
+    </details>
+    
+    <details class="principle-accordion" open>
+      <summary><strong class="i18n-title" data-zh="从编码光圈到焦外变化" data-en="From coded apertures to bokeh variation">从编码光圈到焦外变化</strong></summary>
+      <div class="accordion-body">
+        <p data-zh="缝隙可视为&#34;编码光圈&#34;（coded aperture）的一种特例，其形状决定了光学传递函数与点扩散函数的形貌。这与深度估计、去模糊等图像处理应用相关。缝隙的宽度、长度、方向、距镜头的距离都会影响图像的畸变与清晰度分布。" data-en="A slit is a special &#39;coded aperture&#39;; its shape sets the optical transfer function and the PSF. This connects to depth estimation, deblurring and other image-processing applications. Slit width, length, direction and distance from the lens all affect the distortion and the sharpness distribution.">缝隙可视为&#34;编码光圈&#34;（coded aperture）的一种特例，其形状决定了光学传递函数与点扩散函数的形貌。这与深度估计、去模糊等图像处理应用相关。缝隙的宽度、长度、方向、距镜头的距离都会影响图像的畸变与清晰度分布。</p>
+      </div>
+    </details>
+    
+    <details class="principle-accordion" open>
+      <summary><strong class="i18n-title" data-zh="可研究的参数" data-en="Tunable parameters">可研究的参数</strong></summary>
+      <div class="accordion-body">
+        <p data-zh="缝隙宽度/长度/朝向、缝隙与镜头的距离、镜头焦距/光圈直径、被摄物深度分布、光源强度等。焦点区域的锐度不受缝隙影响，而离焦区域的拉伸方向和程度可由缝隙参数控制。" data-en="Slit width/length/orientation, slit–lens distance, focal length/aperture diameter, depth distribution of the scene, source intensity. The in-focus region remains sharp regardless of the slit, while the stretching direction and degree of out-of-focus regions are controlled by the slit parameters.">缝隙宽度/长度/朝向、缝隙与镜头的距离、镜头焦距/光圈直径、被摄物深度分布、光源强度等。焦点区域的锐度不受缝隙影响，而离焦区域的拉伸方向和程度可由缝隙参数控制。</p>
+      </div>
+    </details>
+    
+
+    <h2 data-zh="参考资料链接" data-en="Reference Links">参考资料链接</h2>
+    <div class="ref-links-box">
+      
+      <ul class="ref-links">
+        
+        <li>
+          <a href="https://youtu.be/rn-qeN2Jpw4" target="_blank" rel="noopener noreferrer">Focus is Overrated (youtube, Boris FX, 21.05.2026)</a>
+          
+            <span class="link-tag" data-zh="&#9654; 视频" data-en="&#9654; Video">&#9654; 视频</span>
+          
+        </li>
+        
+        <li>
+          <a href="https://www.youtube.com/shorts/hgjK57kYGks" target="_blank" rel="noopener noreferrer">I Built a Spinning Camera Filter and This Happened! (youtube, Lensevision, 09.11.2025)</a>
+          
+            <span class="link-tag" data-zh="&#9654; 视频" data-en="&#9654; Video">&#9654; 视频</span>
+          
+        </li>
+        
+        <li>
+          <a href="https://youtu.be/vNG3ZAd8wCc" target="_blank" rel="noopener noreferrer">Video Game &amp; Complex Bokeh Blurs - Computerphile (youtube, Computerphile, 13.02.2019)</a>
+          
+            <span class="link-tag" data-zh="&#9654; 视频" data-en="&#9654; Video">&#9654; 视频</span>
+          
+        </li>
+        
+        <li>
+          <a href="https://en.wikipedia.org/wiki/Bokeh" target="_blank" rel="noopener noreferrer">Wikipedia: Bokeh</a>
+          
+            <span class="link-tag" data-zh="维基百科" data-en="Wikipedia">维基百科</span>
+          
+        </li>
+        
+        <li>
+          <a href="https://en.wikipedia.org/wiki/Waterhouse_stop" target="_blank" rel="noopener noreferrer">Wikipedia: Waterhouse stop</a>
+          
+            <span class="link-tag" data-zh="维基百科" data-en="Wikipedia">维基百科</span>
+          
+        </li>
+        
+        <li>
+          <a href="https://en.wikipedia.org/wiki/Circle_of_confusion" target="_blank" rel="noopener noreferrer">Wikipedia: Circle of confusion</a>
+          
+            <span class="link-tag" data-zh="维基百科" data-en="Wikipedia">维基百科</span>
+          
+        </li>
+        
+        <li>
+          <a href="https://doi.org/10.1109/ICCV51701.2025.00833" target="_blank" rel="noopener noreferrer">(ICCV) 8908-8917 (2025)</a>
+          
+            <span class="link-tag" data-zh="论文" data-en="Paper">论文</span>
+          
+        </li>
+        
+        <li>
+          <a href="https://doi.org/10.1145/3757377.3763906" target="_blank" rel="noopener noreferrer">diffusion models. SA Conf. Papers &#39;25: Proceedings of the SIGGRAPH Asia 2025 Conf. Papers 160, 1-11 (2025)</a>
+          
+            <span class="link-tag" data-zh="论文" data-en="Paper">论文</span>
+          
+        </li>
+        
+        <li>
+          <a href="https://doi.org/10.1109/LSP.2018.2885213" target="_blank" rel="noopener noreferrer">using bokeh rendering and superresolution. IEEE Signal Processing Lett. 26, 1, 204-208 (2019)</a>
+          
+            <span class="link-tag" data-zh="论文" data-en="Paper">论文</span>
+          
+        </li>
+        
+        <li>
+          <a href="https://doi.org/10.18287/JBPE16.02.030302" target="_blank" rel="noopener noreferrer">optical imaging systems with slit apertures. J. Biomed. Photonics Eng. 2, 3, 030302 (2016)</a>
+          
+            <span class="link-tag" data-zh="论文" data-en="Paper">论文</span>
+          
+        </li>
+        
+        <li>
+          <a href="https://doi.org/10.1007/s00371-014-0986-6" target="_blank" rel="noopener noreferrer">T. McGraw. Fast bokeh effects using low-rank linear filters. Vis. Comput. 31, 5, 601-611 (2015)</a>
+          
+            <span class="link-tag" data-zh="论文" data-en="Paper">论文</span>
+          
+        </li>
+        
+        <li>
+          <a href="https://web.archive.org/web/20140602171407/https://ivizlab.sfu.ca/media/DiPaolaMcIntoshRiec" target="_blank" rel="noopener noreferrer">(2012), https://doi.org/10.1111/j.1467-8659.2012.02097.x</a>
+          
+            <span class="link-tag" data-zh="网页" data-en="Web">网页</span>
+          
+        </li>
+        
+        <li>
+          <a href="https://groups.csail.mit.edu/graphics/CodedAperture/CodedAperture-LevinEtAl-SIGGRAPH07.pdf" target="_blank" rel="noopener noreferrer">https://doi.org/10.1145/1239451.1239521</a>
+          
+            <span class="link-tag" data-zh="网页" data-en="Web">网页</span>
+          
+        </li>
+        
+      </ul>
+      
+    </div>
+
+    <h2 data-zh="参考资料" data-en="References">参考资料</h2>
+    <div class="ref-box">
+      <ul>
+        
+        <li data-zh="期刊：A. Levin, R. Fergus, F. Durand, W. T. Freeman, &#34;Image and depth from a conventional camera with a coded aperture&#34;, ACM Trans. Graph. 26, 70 (2007)——编码光圈理论基础。" data-en="A. Levin, R. Fergus, F. Durand, W. T. Freeman, &#39;Image and depth from a conventional camera with a coded aperture&#39;, ACM Trans. Graph. 26, 70 (2007) — theoretical basis of coded apertures.">期刊：A. Levin, R. Fergus, F. Durand, W. T. Freeman, &#34;Image and depth from a conventional camera with a coded aperture&#34;, ACM Trans. Graph. 26, 70 (2007)——编码光圈理论基础。</li>
+        
+        <li data-zh="期刊：L. McIntosh, B. E. Riecke, S. DiPaola, &#34;Efficiently simulating the bokeh of polygonal apertures&#34;, Comput. Graph. Forum 31, 1810 (2012)——多边形光圈的 bokeh 模拟。" data-en="L. McIntosh, B. E. Riecke, S. DiPaola, &#39;Efficiently simulating the bokeh of polygonal apertures&#39;, Comput. Graph. Forum 31, 1810 (2012).">期刊：L. McIntosh, B. E. Riecke, S. DiPaola, &#34;Efficiently simulating the bokeh of polygonal apertures&#34;, Comput. Graph. Forum 31, 1810 (2012)——多边形光圈的 bokeh 模拟。</li>
+        
+        <li data-zh="期刊：A. N. K. Reddy &amp; D. K. Sagar, &#34;Defocused point spread function of asymmetrically apodized ... with slit apertures&#34;, J. Biomed. Photonics Eng. (2016)——缝隙形光圈的离焦点扩散函数，与本题直接相关。" data-en="A. N. K. Reddy &amp; D. K. Sagar, &#39;Defocused point spread function of asymmetrically apodized ... with slit apertures&#39;, J. Biomed. Photonics Eng. (2016) — defocused PSF for slit apertures, directly relevant.">期刊：A. N. K. Reddy &amp; D. K. Sagar, &#34;Defocused point spread function of asymmetrically apodized ... with slit apertures&#34;, J. Biomed. Photonics Eng. (2016)——缝隙形光圈的离焦点扩散函数，与本题直接相关。</li>
+        
+        <li data-zh="视频：Computerphile &#34;Video Game &amp; Complex Bokeh Blurs&#34;；reddit &#34;Experimental aperture creating wild in-camera bokeh effects&#34;——原汁演示。" data-en="Videos: Computerphile &#39;Video Game &amp; Complex Bokeh Blurs&#39;; reddit &#39;Experimental aperture creating wild in-camera bokeh effects&#39;.">视频：Computerphile &#34;Video Game &amp; Complex Bokeh Blurs&#34;；reddit &#34;Experimental aperture creating wild in-camera bokeh effects&#34;——原汁演示。</li>
+        
+        <li data-zh="概念条目：Wikipedia 的 Bokeh、Waterhouse stop、Circle of confusion、Depth of field、Thin lens。" data-en="Concepts: Wikipedia entries on Bokeh, Waterhouse stop, Circle of confusion, Depth of field, Thin lens.">概念条目：Wikipedia 的 Bokeh、Waterhouse stop、Circle of confusion、Depth of field、Thin lens。</li>
+        
+      </ul>
+    </div>
+  </article>
+
+  <nav class="page-nav">
+    <div class="nav-prev">
+      
+        <a href="problem8.html" data-zh="&larr; 上一题（第8题）" data-en="&larr; Previous (Problem 8)">&larr; 上一题（第8题）</a>
+      
+    </div>
+    <div class="nav-next">
+      
+        <a href="problem10.html" data-zh="下一题（第10题）&rarr;" data-en="Next (Problem 10) &rarr;">下一题（第10题）&rarr;</a>
+      
+    </div>
+  </nav>
+</main>
+
+<footer>
+  <p data-zh="解析整理：基于 IYPT 2027 官方题目与参考工具手册（First Day Draft, July 16, 2026）" data-en="Compiled from the official IYPT 2027 problems and the Reference Kit (First Day Draft, July 16, 2026)">解析整理：基于 IYPT 2027 官方题目与参考工具手册（First Day Draft, July 16, 2026）</p>
+</footer>
+
+<script src="js/i18n.js"></script>
+</body>
+</html>

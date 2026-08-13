@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title data-zh="第1题　发明你自己：针孔太阳镜" data-en="Problem 1 · Invent Yourself: Pinhole Sunglasses">第1题　发明你自己：针孔太阳镜</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="page-problem">
+<button class="theme-switch" id="themeSwitch" aria-label="切换暗色模式" title="切换暗色/亮色模式">
+  <span class="icon-light">☀️</span>
+  <span class="icon-dark">🌙</span>
+</button>
+
+<script>
+(function(){
+  const btn = document.getElementById('themeSwitch');
+  const html = document.documentElement;
+  
+  // 读取本地保存的主题
+  const saved = localStorage.getItem('iypt-theme');
+  if (saved) html.setAttribute('data-theme', saved);
+  
+  btn.addEventListener('click', () => {
+    const current = html.getAttribute('data-theme');
+    const next = current === 'dark' ? 'light' : 'dark';
+    html.setAttribute('data-theme', next);
+    localStorage.setItem('iypt-theme', next);
+  });
+})();
+</script>
+
+<div class="lang-switch">
+  <button data-lang="zh" class="active">中文</button>
+  <button data-lang="en">EN</button>
+</div>
+
+<nav class="top-bar container">
+  <a href="index.html" class="home-link" data-zh="&larr; 返回题目列表" data-en="&larr; Back to problem list">&larr; 返回题目列表</a>
+</nav>
+
+<main class="container">
+  <article>
+    <h1 data-zh="第1题　发明你自己：针孔太阳镜" data-en="Problem 1 · Invent Yourself: Pinhole Sunglasses">第1题　发明你自己：针孔太阳镜</h1>
+    <p class="title-en">Pinhole sunglasses</p>
+
+    <div class="summary-box">
+      <p data-zh="在一块不透明薄膜上设计针孔的最优排列，制成一副既能降低光强、又能帮助矫正近视的“针孔太阳镜”。（IOC于2026年7月14日批准）" data-en="Investigate the optimal arrangement of pinholes in an opaque film to make a pair of &#39;pinhole sunglasses&#39; that both reduce light intensity and help correct short-sightedness. (Approved by the IOC on 14 July 2026)">在一块不透明薄膜上设计针孔的最优排列，制成一副既能降低光强、又能帮助矫正近视的“针孔太阳镜”。（IOC于2026年7月14日批准）</p>
+    </div>
+
+    <h2 data-zh="物理原理" data-en="Physical Principles">物理原理</h2>
+    
+    <details class="principle-accordion" open>
+      <summary><strong class="i18n-title" data-zh="针孔成像与景深" data-en="Pinhole imaging and depth of field">针孔成像与景深</strong></summary>
+      <div class="accordion-body">
+        <p data-zh="针孔的实质是“小孔光圈”。对近视眼而言，成像在视网膜之前；而光圈（瞳孔）越小，容许的模糊范围越大，从而等效增大“景深/容许弥散圆”，使图像变清晰。这正是针孔遮光片（pinhole occluder）能改善视力（近视、散光、老花）的原因。核心概念：弥散圆（circle of confusion）、景深（depth of field）、Airy圆盘（衍射极限）。" data-en="A pinhole acts as a small aperture stop. For a near-sighted eye, the image forms in front of the retina; the smaller the aperture (pupil), the larger the tolerable blur, effectively increasing the depth of field / circle of confusion and sharpening the image. This is why a pinhole occluder can improve vision (myopia, astigmatism, presbyopia). Key concepts: circle of confusion, depth of field, Airy disk (diffraction limit).">针孔的实质是“小孔光圈”。对近视眼而言，成像在视网膜之前；而光圈（瞳孔）越小，容许的模糊范围越大，从而等效增大“景深/容许弥散圆”，使图像变清晰。这正是针孔遮光片（pinhole occluder）能改善视力（近视、散光、老花）的原因。核心概念：弥散圆（circle of confusion）、景深（depth of field）、Airy圆盘（衍射极限）。</p>
+      </div>
+    </details>
+    
+    <details class="principle-accordion" open>
+      <summary><strong class="i18n-title" data-zh="光强随孔径的减小" data-en="Light intensity vs aperture size">光强随孔径的减小</strong></summary>
+      <div class="accordion-body">
+        <p data-zh="光通量由针孔面积决定。若针孔直径为 d，则透光面积与 d² 成正比，因此缩小孔径可大幅降低进入眼睛的光强，起到“太阳镜”的减光作用。但孔径越小，衍射（Airy盘角半径 θ≈1.22λ/d）越显著、清晰度下降，因此在清晰度与减光之间存在一个最优孔径。" data-en="The luminous flux is set by the pinhole area. If the pinhole diameter is d, the transmitting area scales as d², so reducing the aperture strongly decreases the light reaching the eye, providing the dimming action of &#39;sunglasses&#39;. However, smaller apertures increase diffraction (Airy-disk angular radius θ ≈ 1.22λ/d) and reduce sharpness, so there is an optimal aperture balancing sharpness and dimming.">光通量由针孔面积决定。若针孔直径为 d，则透光面积与 d² 成正比，因此缩小孔径可大幅降低进入眼睛的光强，起到“太阳镜”的减光作用。但孔径越小，衍射（Airy盘角半径 θ≈1.22λ/d）越显著、清晰度下降，因此在清晰度与减光之间存在一个最优孔径。</p>
+      </div>
+    </details>
+    
+    <details class="principle-accordion" open>
+      <summary><strong class="i18n-title" data-zh="多针孔阵列的原因" data-en="Why a multi-pinhole array">多针孔阵列的原因</strong></summary>
+      <div class="accordion-body">
+        <p data-zh="单针孔虽能清晰成像但透光太少（视场暗）。采用规则排列的多针孔阵列可在整体上提高通光量，同时保留小孔径的清晰度优点；但阵列间距过大时会出现多个重叠像（“针孔相机阵列”的重像效应），因此需在孔径大小、个数、排列间距之间优化。可参考“针孔相机”（camera obscura）与多针孔成像的讨论。" data-en="A single pinhole images sharply but transmits too little light (dull field of view). A regular multi-pinhole array raises the total throughput while keeping the sharpness of small apertures; but if the pitch is too large, multiple overlapping images appear (ghosting of a &#39;pinhole-camera array&#39;). One must therefore optimize pinhole size, number and pitch. See also the pinhole camera (camera obscura) and multi-pinhole imaging discussions.">单针孔虽能清晰成像但透光太少（视场暗）。采用规则排列的多针孔阵列可在整体上提高通光量，同时保留小孔径的清晰度优点；但阵列间距过大时会出现多个重叠像（“针孔相机阵列”的重像效应），因此需在孔径大小、个数、排列间距之间优化。可参考“针孔相机”（camera obscura）与多针孔成像的讨论。</p>
+      </div>
+    </details>
+    
+    <details class="principle-accordion" open>
+      <summary><strong class="i18n-title" data-zh="可研究的参数" data-en="Tunable parameters">可研究的参数</strong></summary>
+      <div class="accordion-body">
+        <p data-zh="针孔直径 d、数目 N、排列周期/间距、薄膜厚度（孔深）、入射光波长 λ、以及被矫正的屈光不正程度（近视度数）。最优设计需在视觉锐度（visual acuity）与透光量之间折中。" data-en="Pinhole diameter d, number N, array period/pitch, film thickness (hole depth), incident wavelength λ, and the degree of refractive error (myopia power) to be corrected. The optimal design trades off visual acuity against transmitted light.">针孔直径 d、数目 N、排列周期/间距、薄膜厚度（孔深）、入射光波长 λ、以及被矫正的屈光不正程度（近视度数）。最优设计需在视觉锐度（visual acuity）与透光量之间折中。</p>
+      </div>
+    </details>
+    
+
+    <h2 data-zh="参考资料链接" data-en="Reference Links">参考资料链接</h2>
+    <div class="ref-links-box">
+      
+      <ul class="ref-links">
+        
+        <li>
+          <a href="https://youtu.be/7Quf6epEjr8" target="_blank" rel="noopener noreferrer">Do Pinhole Glasses Really Work? I Tried Them So You Don’t Have To (youtube, Amer Chaaban, 09.05.2025)</a>
+          
+            <span class="link-tag" data-zh="&#9654; 视频" data-en="&#9654; Video">&#9654; 视频</span>
+          
+        </li>
+        
+        <li>
+          <a href="https://youtu.be/WMv2g3F2F7U" target="_blank" rel="noopener noreferrer">Can Pinhole Glasses Improve Your Vision? (youtube, Fraser Eye Care Center, 20.02.2025)</a>
+          
+            <span class="link-tag" data-zh="&#9654; 视频" data-en="&#9654; Video">&#9654; 视频</span>
+          
+        </li>
+        
+        <li>
+          <a href="https://youtu.be/60WvgqPzLVY" target="_blank" rel="noopener noreferrer">Pinhole Glasses Improve Vision? (youtube, Fraser Eye Care Center, 20.02.2025)</a>
+          
+            <span class="link-tag" data-zh="&#9654; 视频" data-en="&#9654; Video">&#9654; 视频</span>
+          
+        </li>
+        
+        <li>
+          <a href="https://en.wikipedia.org/wiki/Pinhole_glasses" target="_blank" rel="noopener noreferrer">Wikipedia: Pinhole glasses</a>
+          
+            <span class="link-tag" data-zh="维基百科" data-en="Wikipedia">维基百科</span>
+          
+        </li>
+        
+        <li>
+          <a href="https://en.wikipedia.org/wiki/Pinhole_occluder" target="_blank" rel="noopener noreferrer">Wikipedia: Pinhole occluder</a>
+          
+            <span class="link-tag" data-zh="维基百科" data-en="Wikipedia">维基百科</span>
+          
+        </li>
+        
+        <li>
+          <a href="https://en.wikipedia.org/wiki/Diffraction-limited_system" target="_blank" rel="noopener noreferrer">Wikipedia: Diffraction-limited system</a>
+          
+            <span class="link-tag" data-zh="维基百科" data-en="Wikipedia">维基百科</span>
+          
+        </li>
+        
+        <li>
+          <a href="https://doi.org/10.1097/j.jcrs.0000000000001318" target="_blank" rel="noopener noreferrer">science. J. Cataract Refract. Surg. 50, 1, 84-94 (2024)</a>
+          
+            <span class="link-tag" data-zh="论文" data-en="Paper">论文</span>
+          
+        </li>
+        
+        <li>
+          <a href="https://doi.org/10.15562/ism.v15i1.2000" target="_blank" rel="noopener noreferrer">vision syndrome. Intisari Sains Medis 15, 1, 489-498 (2024)</a>
+          
+            <span class="link-tag" data-zh="论文" data-en="Paper">论文</span>
+          
+        </li>
+        
+        <li>
+          <a href="https://doi.org/10.4103/tjo.tjo_45_21" target="_blank" rel="noopener noreferrer">optics. Taiwan J. Ophthalmol. 12, 3, 282-294 (2022)</a>
+          
+            <span class="link-tag" data-zh="论文" data-en="Paper">论文</span>
+          
+        </li>
+        
+        <li>
+          <a href="https://doi.org/10.1111/opo.12594" target="_blank" rel="noopener noreferrer">W. N. Charman. Pinholes and presbyopia: Solution or sideshow? Ophthalmic Physiol. Opt. 39, 1, 1-10 (2019)</a>
+          
+            <span class="link-tag" data-zh="论文" data-en="Paper">论文</span>
+          
+        </li>
+        
+        <li>
+          <a href="https://doi.org/10.3346/jkms.2017.32.5.850" target="_blank" rel="noopener noreferrer">induced by multiple-pinhole glasses and single-pinhole glasses. J. Korean Med. Sci. 32, 5, 850- 857 (2017)</a>
+          
+            <span class="link-tag" data-zh="论文" data-en="Paper">论文</span>
+          
+        </li>
+        
+        <li>
+          <a href="https://archive.org/details/jresv104n5p479" target="_blank" rel="noopener noreferrer">K. D. Mielenz. On the diffraction limit for lensless imaging. J. Res. Natl. Inst. Stand. Technol. 104, 479 485 (1999)</a>
+          
+            <span class="link-tag" data-zh="网页" data-en="Web">网页</span>
+          
+        </li>
+        
+        <li>
+          <a href="https://kvant.mccme.ru/1972/08/otverstie_-_linza.htm" target="_blank" rel="noopener noreferrer">В. Майер. Отверстие линза // Квант, №8, 50</a>
+          
+            <span class="link-tag" data-zh="网页" data-en="Web">网页</span>
+          
+        </li>
+        
+      </ul>
+      
+    </div>
+
+    <h2 data-zh="参考资料" data-en="References">参考资料</h2>
+    <div class="ref-box">
+      <ul>
+        
+        <li data-zh="期刊：W. N. Charman, &#34;Pinholes and presbyopia&#34;, Ophthalmic Physiol. Opt. 39 (2019)；M. Young, &#34;Pinhole imagery&#34;, Am. J. Phys. 40, 715 (1972)——两者系统讨论针孔成像与视力改善的机理。" data-en="Papers: W. N. Charman, &#39;Pinholes and presbyopia&#39;, Ophthalmic Physiol. Opt. 39 (2019); M. Young, &#39;Pinhole imagery&#39;, Am. J. Phys. 40, 715 (1972) — systematic discussions of pinhole imaging and vision improvement.">期刊：W. N. Charman, &#34;Pinholes and presbyopia&#34;, Ophthalmic Physiol. Opt. 39 (2019)；M. Young, &#34;Pinhole imagery&#34;, Am. J. Phys. 40, 715 (1972)——两者系统讨论针孔成像与视力改善的机理。</li>
+        
+        <li data-zh="期刊：R. E. Swing &amp; D. P. Rooney, &#34;General transfer function for the pinhole camera&#34;, J. Opt. Soc. Am. 58, 629 (1968)；M. Abolhassani &amp; A. Akbari, &#34;OTF analysis of single pinhole glasses&#34;, Eur. J. Phys. 36, 065015 (2015)——提供光学传递函数/衍射的定量分析工具。" data-en="Papers: R. E. Swing &amp; D. P. Rooney, &#39;General transfer function for the pinhole camera&#39;, J. Opt. Soc. Am. 58, 629 (1968); M. Abolhassani &amp; A. Akbari, &#39;OTF analysis of single pinhole glasses&#39;, Eur. J. Phys. 36, 065015 (2015) — quantitative tools (optical transfer function / diffraction).">期刊：R. E. Swing &amp; D. P. Rooney, &#34;General transfer function for the pinhole camera&#34;, J. Opt. Soc. Am. 58, 629 (1968)；M. Abolhassani &amp; A. Akbari, &#34;OTF analysis of single pinhole glasses&#34;, Eur. J. Phys. 36, 065015 (2015)——提供光学传递函数/衍射的定量分析工具。</li>
+        
+        <li data-zh="期刊：W. S. Kim, I. K. Park, Y. K. Park, Y. S. Chun, &#34;Comparison of objective and subjective changes induced by multiple-pinhole glasses and single-pinhole glasses&#34;, J. Korean Med. Sci. 32, 850 (2017)——多针孔与单针孔的效果比较。" data-en="Paper: W. S. Kim, I. K. Park, Y. K. Park, Y. S. Chun, &#39;Comparison of objective and subjective changes induced by multiple-pinhole glasses and single-pinhole glasses&#39;, J. Korean Med. Sci. 32, 850 (2017) — comparison of multi- vs single-pinhole glasses.">期刊：W. S. Kim, I. K. Park, Y. K. Park, Y. S. Chun, &#34;Comparison of objective and subjective changes induced by multiple-pinhole glasses and single-pinhole glasses&#34;, J. Korean Med. Sci. 32, 850 (2017)——多针孔与单针孔的效果比较。</li>
+        
+        <li data-zh="视频：YouTube &#34;Pinhole Glasses: The Vision Improvement Miracle? (Dr. EyeGuy)&#34; 等，直观了解针孔镜的工作原理与实验演示。" data-en="Videos: YouTube &#39;Pinhole Glasses: The Vision Improvement Miracle? (Dr. EyeGuy)&#39; etc. — intuitive demonstrations of the working principle.">视频：YouTube &#34;Pinhole Glasses: The Vision Improvement Miracle? (Dr. EyeGuy)&#34; 等，直观了解针孔镜的工作原理与实验演示。</li>
+        
+        <li data-zh="概念条目：Wikipedia 的 Pinhole glasses、Pinhole occluder、Pinhole camera、Diffraction-limited system、Visual acuity、Airy disk、F-number。" data-en="Concepts: Wikipedia entries on Pinhole glasses, Pinhole occluder, Pinhole camera, Diffraction-limited system, Visual acuity, Airy disk, F-number.">概念条目：Wikipedia 的 Pinhole glasses、Pinhole occluder、Pinhole camera、Diffraction-limited system、Visual acuity、Airy disk、F-number。</li>
+        
+      </ul>
+    </div>
+  </article>
+
+  <nav class="page-nav">
+    <div class="nav-prev">
+      
+    </div>
+    <div class="nav-next">
+      
+        <a href="problem2.html" data-zh="下一题（第2题）&rarr;" data-en="Next (Problem 2) &rarr;">下一题（第2题）&rarr;</a>
+      
+    </div>
+  </nav>
+</main>
+
+<footer>
+  <p data-zh="解析整理：基于 IYPT 2027 官方题目与参考工具手册（First Day Draft, July 16, 2026）" data-en="Compiled from the official IYPT 2027 problems and the Reference Kit (First Day Draft, July 16, 2026)">解析整理：基于 IYPT 2027 官方题目与参考工具手册（First Day Draft, July 16, 2026）</p>
+</footer>
+
+<script src="js/i18n.js"></script>
+</body>
+</html>

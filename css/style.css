@@ -1,0 +1,289 @@
+/* === 基础变量 (亮色) === */
+:root, [data-theme="light"] {
+  --bg: #f4f6f9;
+  --card-bg: #ffffff;
+  --card-shadow: 0 2px 12px rgba(0,0,0,.06);
+  --text: #222;
+  --text-secondary: #555;
+  --accent: #005599;
+  --accent-hover: #003d6b;
+  --border: #ddd;
+  --summary-bg: #e8f0fe;
+  --ref-bg: #fafafa;
+  --footer-text: #999;
+  --hero-bg: linear-gradient(135deg, #003366 0%, #005599 100%);
+  --hero-text: #fff;
+  --input-bg: #fff;
+  --input-border: #ccc;
+  --card-hover-bg: #eaf3ff;
+}
+
+/* === 暗色变量 === */
+[data-theme="dark"] {
+  --bg: #1a1d2e;
+  --card-bg: #252840;
+  --card-shadow: 0 2px 12px rgba(0,0,0,.25);
+  --text: #e0e0e0;
+  --text-secondary: #aaa;
+  --accent: #66a8d4;
+  --accent-hover: #88c0f0;
+  --border: #3a3d56;
+  --summary-bg: #2a2f48;
+  --ref-bg: #252840;
+  --footer-text: #777;
+  --hero-bg: linear-gradient(135deg, #1a1d2e 0%, #2a3050 100%);
+  --hero-text: #e0e0e0;
+  --input-bg: #2a2f48;
+  --input-border: #555;
+  --card-hover-bg: #32365a;
+  --card-shadow: 0 2px 12px rgba(0,0,0,.35);
+}
+
+/* === 基础样式 === */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Microsoft YaHei', 'Noto Sans SC', 'Segoe UI', system-ui, sans-serif;
+  font-size: 14pt; /* 四号字 */
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.7;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  transition: background .3s, color .3s;
+}
+
+.container { max-width: 960px; margin: 0 auto; padding: 16px 20px; }
+
+a { color: var(--accent); text-decoration: none; transition: color .2s; }
+a:hover { color: var(--accent-hover); text-decoration: underline; }
+
+/* === 语言切换按钮 (右上角) === */
+.lang-switch {
+  position: fixed;
+  top: 16px;
+  right: 20px;
+  z-index: 999;
+  display: flex;
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  overflow: hidden;
+  box-shadow: 0 2px 10px rgba(0,0,0,.12);
+  font-size: .85em;
+}
+.lang-switch button {
+  border: none;
+  background: transparent;
+  color: var(--text-secondary);
+  padding: 7px 15px;
+  cursor: pointer;
+  transition: background .2s, color .2s;
+}
+.lang-switch button.active {
+  background: var(--accent);
+  color: #fff;
+  font-weight: bold;
+}
+
+/* === 主题切换按钮 (固定右下角) === */
+.theme-switch {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 999;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: none;
+  background: var(--card-bg);
+  box-shadow: 0 2px 12px rgba(0,0,0,.15);
+  cursor: pointer;
+  font-size: 1.3em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background .3s, box-shadow .3s, transform .2s;
+}
+.theme-switch:hover { transform: scale(1.1); }
+.theme-switch:active { transform: scale(.95); }
+
+[data-theme="light"] .theme-switch .icon-dark { display: none; }
+[data-theme="dark"]  .theme-switch .icon-light { display: none; }
+
+/* === Header === */
+.hero {
+  background: var(--hero-bg);
+  color: var(--hero-text);
+  text-align: center;
+  padding: 40px 20px 36px;
+}
+.hero h1 { font-size: 2.4em; letter-spacing: 2px; margin-bottom: 6px; }
+.hero .subtitle { font-size: 1.15em; opacity: .92; margin-bottom: 4px; }
+.hero .note { font-size: .85em; opacity: .7; }
+
+/* === 搜索栏 === */
+.search-bar { padding-top: 24px; padding-bottom: 8px; }
+.search-bar input {
+  width: 100%;
+  padding: 12px 18px;
+  font-size: 1.05em;
+  border: 2px solid var(--input-border);
+  border-radius: 8px;
+  background: var(--input-bg);
+  color: var(--text);
+  transition: border .3s;
+  outline: none;
+}
+.search-bar input:focus { border-color: var(--accent); }
+
+/* === 题目卡片网格 === */
+.problem-grid { list-style: none; display: grid; gap: 14px; padding: 0; }
+.problem-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 16px 20px;
+  box-shadow: var(--card-shadow);
+  transition: background .2s, transform .15s, box-shadow .15s;
+}
+.problem-card:hover { transform: translateY(-2px); box-shadow: var(--card-shadow); background: var(--card-hover-bg); }
+.problem-card a { display: flex; align-items: center; gap: 12px; font-weight: bold; font-size: 1.05em; }
+.card-id {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 32px; height: 32px; border-radius: 50%;
+  background: var(--accent); color: #fff; font-weight: bold; font-size: .9em;
+  flex-shrink: 0;
+}
+.card-summary { margin-top: 8px; color: var(--text-secondary); font-size: .92em; }
+
+/* === 问题详情页 === */
+.top-bar { padding-top: 12px; padding-bottom: 8px; }
+.home-link { font-weight: bold; font-size: .95em; }
+.title-en { color: var(--text-secondary); font-size: .95em; margin-top: -6px; margin-bottom: 16px; }
+
+.summary-box {
+  background: var(--summary-bg);
+  border-radius: 8px;
+  padding: 14px 18px;
+  margin-bottom: 28px;
+  font-size: 1.02em;
+  border-left: 4px solid var(--accent);
+}
+
+/* === 折叠式原理面板 === */
+.principle-accordion {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  margin-bottom: 10px;
+  box-shadow: var(--card-shadow);
+  transition: background .2s;
+}
+.principle-accordion summary {
+  padding: 12px 18px;
+  cursor: pointer;
+  color: var(--accent);
+  font-size: 1.02em;
+  user-select: none;
+  list-style: none;
+}
+.principle-accordion summary::-webkit-details-marker { display: none; }
+.principle-accordion summary::before {
+  content: '▸';
+  display: inline-block;
+  margin-right: 8px;
+  transition: transform .2s;
+  font-size: .85em;
+}
+.principle-accordion[open] > summary::before { transform: rotate(90deg); }
+.principle-accordion .accordion-body {
+  padding: 0 18px 14px 38px;
+  color: var(--text-secondary);
+  line-height: 1.75;
+}
+
+/* === 参考资料链接 === */
+.ref-links-box {
+  background: var(--ref-bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 14px 18px;
+  margin-top: 8px;
+}
+.ref-links { list-style: none; padding: 0; margin: 0; }
+.ref-links li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 0;
+  border-bottom: 1px dashed var(--border);
+}
+.ref-links li:last-child { border-bottom: none; }
+.ref-links a {
+  color: var(--accent);
+  text-decoration: none;
+  word-break: break-all;
+  line-height: 1.5;
+}
+.ref-links a:hover { text-decoration: underline; }
+.link-tag {
+  flex-shrink: 0;
+  font-size: .72em;
+  color: var(--text-secondary);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 2px 10px;
+  white-space: nowrap;
+}
+
+/* === 参考资料 === */
+.ref-box {
+  background: var(--ref-bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 14px 18px;
+  margin-top: 8px;
+}
+.ref-box ul { padding-left: 22px; }
+.ref-box li { margin: 8px 0; color: var(--text-secondary); line-height: 1.65; }
+
+/* === 页面内导航 === */
+.page-nav {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 36px;
+  padding-top: 18px;
+  border-top: 1px solid var(--border);
+  font-weight: bold;
+}
+
+/* === Footer === */
+footer {
+  margin-top: auto;
+  padding: 20px;
+  text-align: center;
+  font-size: .85em;
+  color: var(--footer-text);
+  border-top: 1px solid var(--border);
+}
+
+/* === 按钮 === */
+.btn {
+  display: inline-block;
+  background: var(--accent);
+  color: #fff;
+  padding: 10px 24px;
+  border-radius: 6px;
+  font-weight: bold;
+  transition: background .2s;
+}
+.btn:hover { background: var(--accent-hover); color: #fff; text-decoration: none; }
+
+/* === 响应式 === */
+@media (max-width: 600px) {
+  .hero h1 { font-size: 1.6em; }
+  .problem-card a { flex-direction: column; align-items: flex-start; }
+  .page-nav { flex-direction: column; gap: 10px; text-align: center; }
+}

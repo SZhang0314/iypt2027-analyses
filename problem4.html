@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title data-zh="第4题　叮咛电容器" data-en="Problem 4 · Singing Capacitor">第4题　叮咛电容器</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="page-problem">
+<button class="theme-switch" id="themeSwitch" aria-label="切换暗色模式" title="切换暗色/亮色模式">
+  <span class="icon-light">☀️</span>
+  <span class="icon-dark">🌙</span>
+</button>
+
+<script>
+(function(){
+  const btn = document.getElementById('themeSwitch');
+  const html = document.documentElement;
+  
+  // 读取本地保存的主题
+  const saved = localStorage.getItem('iypt-theme');
+  if (saved) html.setAttribute('data-theme', saved);
+  
+  btn.addEventListener('click', () => {
+    const current = html.getAttribute('data-theme');
+    const next = current === 'dark' ? 'light' : 'dark';
+    html.setAttribute('data-theme', next);
+    localStorage.setItem('iypt-theme', next);
+  });
+})();
+</script>
+
+<div class="lang-switch">
+  <button data-lang="zh" class="active">中文</button>
+  <button data-lang="en">EN</button>
+</div>
+
+<nav class="top-bar container">
+  <a href="index.html" class="home-link" data-zh="&larr; 返回题目列表" data-en="&larr; Back to problem list">&larr; 返回题目列表</a>
+</nav>
+
+<main class="container">
+  <article>
+    <h1 data-zh="第4题　叮咛电容器" data-en="Problem 4 · Singing Capacitor">第4题　叮咛电容器</h1>
+    <p class="title-en">Singing capacitor</p>
+
+    <div class="summary-box">
+      <p data-zh="某些陶瓷电容器在施加交流电压时会发出可闻声音。请研究所产生声音的特征以及它们如何取决于相关参数（如电压、频率、电容器性质）。" data-en="Some ceramic capacitors emit an audible sound when an AC voltage is applied. Investigate the characteristics of the produced sound and how they depend on relevant parameters (such as voltage, frequency and capacitor properties).">某些陶瓷电容器在施加交流电压时会发出可闻声音。请研究所产生声音的特征以及它们如何取决于相关参数（如电压、频率、电容器性质）。</p>
+    </div>
+
+    <h2 data-zh="物理原理" data-en="Physical Principles">物理原理</h2>
+    
+    <details class="principle-accordion" open>
+      <summary><strong class="i18n-title" data-zh="压电效应为主要机制" data-en="Piezoelectric effect as the main mechanism">压电效应为主要机制</strong></summary>
+      <div class="accordion-body">
+        <p data-zh="多层陶瓷电容器（MLCC）介质多为钛酸钡（BaTiO3）等铁电/压电功能陶瓷料。当施加交流电压时，电场下介质发生周期性形变，把电信号转换成机械振动，进而引起周围空气压强波动，产生可闻声——这正是压电逆效应的表现。" data-en="Multilayer ceramic capacitors (MLCCs) use ferroelectric/piezoelectric ceramics such as barium titanate (BaTiO₃) as the dielectric. Under AC voltage, the dielectric undergoes periodic deformation in the applied field, converting the electrical signal into mechanical vibration that perturbs the surrounding air and produces audible sound — the inverse piezoelectric effect.">多层陶瓷电容器（MLCC）介质多为钛酸钡（BaTiO3）等铁电/压电功能陶瓷料。当施加交流电压时，电场下介质发生周期性形变，把电信号转换成机械振动，进而引起周围空气压强波动，产生可闻声——这正是压电逆效应的表现。</p>
+      </div>
+    </details>
+    
+    <details class="principle-accordion" open>
+      <summary><strong class="i18n-title" data-zh="频率依赖性与音调" data-en="Frequency dependence and pitch">频率依赖性与音调</strong></summary>
+      <div class="accordion-body">
+        <p data-zh="由于压电形变与瞬时电场强度相关，声音的基频等于交流电压的某一倍（取决于电致伸缩平方依赖关系）。当交流频率落在人耳可闻范围（16Hz–20kHz）时就会被听到。频率、电压振幅和形变量的关系是核心研究内容。这与微音效应（microphonics）相关。" data-en="Because the piezoelectric deformation follows the instantaneous field strength, the fundamental tone equals a multiple of the AC frequency (depending on the quadratic electrostriction dependence). It becomes audible when the driving frequency lies in the hearing range (16 Hz–20 kHz). The relation between frequency, voltage amplitude and deformation is at the core of the study. Related: microphonics.">由于压电形变与瞬时电场强度相关，声音的基频等于交流电压的某一倍（取决于电致伸缩平方依赖关系）。当交流频率落在人耳可闻范围（16Hz–20kHz）时就会被听到。频率、电压振幅和形变量的关系是核心研究内容。这与微音效应（microphonics）相关。</p>
+      </div>
+    </details>
+    
+    <details class="principle-accordion" open>
+      <summary><strong class="i18n-title" data-zh="电压、参数与声压级" data-en="Voltage, parameters and sound pressure level">电压、参数与声压级</strong></summary>
+      <div class="accordion-body">
+        <p data-zh="声压（声音响度）大致与电场强度、介质形变量或电压振幅呈正相关（强度 ∝ 形变振幅 ∝ U^n）。电容器尺寸、层数、介质材料（种类、粒径）等会改变形变难易，进而影响声压。" data-en="Sound pressure (loudness) roughly scales with field strength, dielectric deformation or voltage amplitude (intensity ∝ deformation amplitude ∝ Uⁿ). Capacitor size, number of layers and dielectric material (type, grain size) change the ease of deformation, hence the sound pressure.">声压（声音响度）大致与电场强度、介质形变量或电压振幅呈正相关（强度 ∝ 形变振幅 ∝ U^n）。电容器尺寸、层数、介质材料（种类、粒径）等会改变形变难易，进而影响声压。</p>
+      </div>
+    </details>
+    
+    <details class="principle-accordion" open>
+      <summary><strong class="i18n-title" data-zh="可研究的参数" data-en="Tunable parameters">可研究的参数</strong></summary>
+      <div class="accordion-body">
+        <p data-zh="交流电压振幅 U、频率 f、电容器容量、介质材料与尺寸、PCB固定方式、周围结构共振等。使用麦克风/激光振动仪可量化振动与声压的依赖关系。" data-en="AC voltage amplitude U, frequency f, capacitance, dielectric material and size, PCB mounting, and resonance of surrounding structures. A microphone or laser vibrometer can quantify the dependence of vibration and sound pressure.">交流电压振幅 U、频率 f、电容器容量、介质材料与尺寸、PCB固定方式、周围结构共振等。使用麦克风/激光振动仪可量化振动与声压的依赖关系。</p>
+      </div>
+    </details>
+    
+
+    <h2 data-zh="参考资料链接" data-en="Reference Links">参考资料链接</h2>
+    <div class="ref-links-box">
+      
+      <ul class="ref-links">
+        
+        <li>
+          <a href="https://youtu.be/F2gX-R1k7MM" target="_blank" rel="noopener noreferrer">EEVblog #855 - Ceramic Capacitor Piezoelectric Effect (youtube, EEVblog, 26.02.2016)</a>
+          
+            <span class="link-tag" data-zh="&#9654; 视频" data-en="&#9654; Video">&#9654; 视频</span>
+          
+        </li>
+        
+        <li>
+          <a href="https://en.wikipedia.org/wiki/Piezoelectricity" target="_blank" rel="noopener noreferrer">Wikipedia: Piezoelectricity</a>
+          
+            <span class="link-tag" data-zh="维基百科" data-en="Wikipedia">维基百科</span>
+          
+        </li>
+        
+        <li>
+          <a href="https://en.wikipedia.org/wiki/Barium_titanate" target="_blank" rel="noopener noreferrer">Wikipedia: Barium titanate</a>
+          
+            <span class="link-tag" data-zh="维基百科" data-en="Wikipedia">维基百科</span>
+          
+        </li>
+        
+        <li>
+          <a href="https://en.wikipedia.org/wiki/Ceramic_capacitor" target="_blank" rel="noopener noreferrer">Wikipedia: Ceramic capacitor</a>
+          
+            <span class="link-tag" data-zh="维基百科" data-en="Wikipedia">维基百科</span>
+          
+        </li>
+        
+        <li>
+          <a href="https://doi.org/10.1109/TEMC.2023.3280922" target="_blank" rel="noopener noreferrer">Compat. 65, 4, 1266-1270 (2023)</a>
+          
+            <span class="link-tag" data-zh="论文" data-en="Paper">论文</span>
+          
+        </li>
+        
+        <li>
+          <a href="https://doi.org/10.3390/s22103869" target="_blank" rel="noopener noreferrer">review. Sensors 22, 10, 3869 (2022)</a>
+          
+            <span class="link-tag" data-zh="论文" data-en="Paper">论文</span>
+          
+        </li>
+        
+        <li>
+          <a href="https://doi.org/10.1109/estc55720.2022.9939506" target="_blank" rel="noopener noreferrer">2022 IEEE 9th Electronics System-Integration Technology Conf. (ESTC) 488-491 (2022)</a>
+          
+            <span class="link-tag" data-zh="论文" data-en="Paper">论文</span>
+          
+        </li>
+        
+        <li>
+          <a href="https://doi.org/10.1109/temc.2020.2993850" target="_blank" rel="noopener noreferrer">Trans. Electromagn. Compat. 62, 4, 1515-1523 (2020)</a>
+          
+            <span class="link-tag" data-zh="论文" data-en="Paper">论文</span>
+          
+        </li>
+        
+        <li>
+          <a href="https://doi.org/10.1109/emcsi38923.2020.9191476" target="_blank" rel="noopener noreferrer">Symposium on Electromagnetic Compatibility &amp; Signal/Power Integrity (EMCSI) 357-362 (2020)</a>
+          
+            <span class="link-tag" data-zh="论文" data-en="Paper">论文</span>
+          
+        </li>
+        
+        <li>
+          <a href="https://www.electronicdesign.com/technologies/analog/article/21154968/samsung-reduce-the-acoustic-noise-effect-from-class-ii-mlcc-vibration" target="_blank" rel="noopener noreferrer">Design, Feb. 26, 2021)</a>
+          
+            <span class="link-tag" data-zh="网页" data-en="Web">网页</span>
+          
+        </li>
+        
+        <li>
+          <a href="https://www.ti.com/lit/pdf/ssztb09" target="_blank" rel="noopener noreferrer">M. Zhao. How to Reduce Acoustic Noise of MLCCs in Power Applications (2016)</a>
+          
+            <span class="link-tag" data-zh="网页" data-en="Web">网页</span>
+          
+        </li>
+        
+      </ul>
+      
+    </div>
+
+    <h2 data-zh="参考资料" data-en="References">参考资料</h2>
+    <div class="ref-box">
+      <ul>
+        
+        <li data-zh="综述：C. Covaci &amp; A. Gontean, &#34;‘Singing’ multilayer ceramic capacitors and mitigation methods — review&#34;, Sensors 22, 3869 (2022)——综合性评论文章。" data-en="Review: C. Covaci &amp; A. Gontean, &#39;Singing multilayer ceramic capacitors and mitigation methods — review&#39;, Sensors 22, 3869 (2022).">综述：C. Covaci &amp; A. Gontean, &#34;‘Singing’ multilayer ceramic capacitors and mitigation methods — review&#34;, Sensors 22, 3869 (2022)——综合性评论文章。</li>
+        
+        <li data-zh="期刊：B.-H. Ko 等, &#34;Analysis of the correlation between acoustic noise and vibration generated by a multi-layer ceramic capacitor&#34;, Microsyst. Technol. 20, 1671 (2014)——声音与振动的关联。" data-en="B.-H. Ko et al., &#39;Analysis of the correlation between acoustic noise and vibration generated by a multi-layer ceramic capacitor&#39;, Microsyst. Technol. 20, 1671 (2014).">期刊：B.-H. Ko 等, &#34;Analysis of the correlation between acoustic noise and vibration generated by a multi-layer ceramic capacitor&#34;, Microsyst. Technol. 20, 1671 (2014)——声音与振动的关联。</li>
+        
+        <li data-zh="期刊：Y. Sun 等, &#34;Measurement methodologies for acoustic noise induced by multilayer ceramic capacitors of power distribution network in mobile systems&#34;, IEEE Trans. EMC 62, 1515 (2020)——手机中电容噪音的测量。" data-en="Y. Sun et al., &#39;Measurement methodologies for acoustic noise induced by multilayer ceramic capacitors of power distribution network in mobile systems&#39;, IEEE Trans. EMC 62, 1515 (2020).">期刊：Y. Sun 等, &#34;Measurement methodologies for acoustic noise induced by multilayer ceramic capacitors of power distribution network in mobile systems&#34;, IEEE Trans. EMC 62, 1515 (2020)——手机中电容噪音的测量。</li>
+        
+        <li data-zh="视频：EEVblog #855 &#34;Ceramic Capacitor Piezoelectric Effect&#34;——直观演示压电效应。" data-en="Video: EEVblog #855 &#39;Ceramic Capacitor Piezoelectric Effect&#39;.">视频：EEVblog #855 &#34;Ceramic Capacitor Piezoelectric Effect&#34;——直观演示压电效应。</li>
+        
+        <li data-zh="概念条目：Wikipedia 的 Piezoelectricity、Barium titanate、Ceramic capacitor、Electrostriction、Ferroelectricity、Hearing range、Microphonics。" data-en="Concepts: Wikipedia entries on Piezoelectricity, Barium titanate, Ceramic capacitor, Electrostriction, Ferroelectricity, Hearing range, Microphonics.">概念条目：Wikipedia 的 Piezoelectricity、Barium titanate、Ceramic capacitor、Electrostriction、Ferroelectricity、Hearing range、Microphonics。</li>
+        
+      </ul>
+    </div>
+  </article>
+
+  <nav class="page-nav">
+    <div class="nav-prev">
+      
+        <a href="problem3.html" data-zh="&larr; 上一题（第3题）" data-en="&larr; Previous (Problem 3)">&larr; 上一题（第3题）</a>
+      
+    </div>
+    <div class="nav-next">
+      
+        <a href="problem5.html" data-zh="下一题（第5题）&rarr;" data-en="Next (Problem 5) &rarr;">下一题（第5题）&rarr;</a>
+      
+    </div>
+  </nav>
+</main>
+
+<footer>
+  <p data-zh="解析整理：基于 IYPT 2027 官方题目与参考工具手册（First Day Draft, July 16, 2026）" data-en="Compiled from the official IYPT 2027 problems and the Reference Kit (First Day Draft, July 16, 2026)">解析整理：基于 IYPT 2027 官方题目与参考工具手册（First Day Draft, July 16, 2026）</p>
+</footer>
+
+<script src="js/i18n.js"></script>
+</body>
+</html>

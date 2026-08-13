@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title data-zh="第5题　Y形摆" data-en="Problem 5 · Y-Shaped Pendulum">第5题　Y形摆</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="page-problem">
+<button class="theme-switch" id="themeSwitch" aria-label="切换暗色模式" title="切换暗色/亮色模式">
+  <span class="icon-light">☀️</span>
+  <span class="icon-dark">🌙</span>
+</button>
+
+<script>
+(function(){
+  const btn = document.getElementById('themeSwitch');
+  const html = document.documentElement;
+  
+  // 读取本地保存的主题
+  const saved = localStorage.getItem('iypt-theme');
+  if (saved) html.setAttribute('data-theme', saved);
+  
+  btn.addEventListener('click', () => {
+    const current = html.getAttribute('data-theme');
+    const next = current === 'dark' ? 'light' : 'dark';
+    html.setAttribute('data-theme', next);
+    localStorage.setItem('iypt-theme', next);
+  });
+})();
+</script>
+
+<div class="lang-switch">
+  <button data-lang="zh" class="active">中文</button>
+  <button data-lang="en">EN</button>
+</div>
+
+<nav class="top-bar container">
+  <a href="index.html" class="home-link" data-zh="&larr; 返回题目列表" data-en="&larr; Back to problem list">&larr; 返回题目列表</a>
+</nav>
+
+<main class="container">
+  <article>
+    <h1 data-zh="第5题　Y形摆" data-en="Problem 5 · Y-Shaped Pendulum">第5题　Y形摆</h1>
+    <p class="title-en">Y-shaped pendulum</p>
+
+    <div class="summary-box">
+      <p data-zh="构造一个鲍迪奇摆（Bowditch pendulum，绳子呈&#34;Y&#34;形的摆），研究摆锤产生的利萨如图形（Lissajous figures）如何取决于相关参数。" data-en="Construct a Bowditch pendulum (a pendulum whose string is split into a &#39;Y&#39; shape) and investigate how the Lissajous figures traced by the bob depend on relevant parameters.">构造一个鲍迪奇摆（Bowditch pendulum，绳子呈&#34;Y&#34;形的摆），研究摆锤产生的利萨如图形（Lissajous figures）如何取决于相关参数。</p>
+    </div>
+
+    <h2 data-zh="物理原理" data-en="Physical Principles">物理原理</h2>
+    
+    <details class="principle-accordion" open>
+      <summary><strong class="i18n-title" data-zh="两个独立自由度" data-en="Two independent degrees of freedom">两个独立自由度</strong></summary>
+      <div class="accordion-body">
+        <p data-zh="Y形摆的绳子分成两股，使摆锤可在两个相互垂直的方向上独立振动，具有两个独立的振动模式。每个模式的回复力/正弦角频率 ωx 和 ωy 可能不同，取决于绳长、摆锤位置等。" data-en="The Y-shaped string lets the bob vibrate independently in two perpendicular directions — two independent modes of oscillation. Each mode&#39;s restoring force and angular frequency (ωx and ωy) may differ, depending on string lengths, bob position, etc.">Y形摆的绳子分成两股，使摆锤可在两个相互垂直的方向上独立振动，具有两个独立的振动模式。每个模式的回复力/正弦角频率 ωx 和 ωy 可能不同，取决于绳长、摆锤位置等。</p>
+      </div>
+    </details>
+    
+    <details class="principle-accordion" open>
+      <summary><strong class="i18n-title" data-zh="利萨如图形" data-en="Lissajous figures">利萨如图形</strong></summary>
+      <div class="accordion-body">
+        <p data-zh="当两个正交振动合成时，摆锤轨迹是利萨如曲线：x = A sin(ωx t + φx)，y = B sin(ωy t + φy)。形状取决于频率比 ωx/ωy 和相位差 Δφ：频率比为有理数时轨迹闭合，为无理数时轨迹遍历整个矩形。" data-en="Superposing the two orthogonal oscillations gives Lissajous curves: x = A sin(ωx t + φx), y = B sin(ωy t + φy). The shape is determined by the frequency ratio ωx/ωy and the phase difference Δφ: a rational ratio gives a closed curve, while an irrational ratio fills the whole rectangle.">当两个正交振动合成时，摆锤轨迹是利萨如曲线：x = A sin(ωx t + φx)，y = B sin(ωy t + φy)。形状取决于频率比 ωx/ωy 和相位差 Δφ：频率比为有理数时轨迹闭合，为无理数时轨迹遍历整个矩形。</p>
+      </div>
+    </details>
+    
+    <details class="principle-accordion" open>
+      <summary><strong class="i18n-title" data-zh="摆参数的影响" data-en="Effect of pendulum parameters">摆参数的影响</strong></summary>
+      <div class="accordion-body">
+        <p data-zh="绳长、摆锤质量、Y形结构的开口几何/绳长比会改变两个模式的频率与相位，从而改变图形。阻尼会衰减振幅，使图形收缩但频率比保持，故图形形状相对稳定。" data-en="String lengths, bob mass and the geometry of the Y junction (angle, anchor spacing) change the two mode frequencies and phases, hence the pattern. Damping attenuates the amplitudes and shrinks the figure, but the frequency ratio is unchanged, so the shape stays fairly stable.">绳长、摆锤质量、Y形结构的开口几何/绳长比会改变两个模式的频率与相位，从而改变图形。阻尼会衰减振幅，使图形收缩但频率比保持，故图形形状相对稳定。</p>
+      </div>
+    </details>
+    
+    <details class="principle-accordion" open>
+      <summary><strong class="i18n-title" data-zh="可研究的参数" data-en="Tunable parameters">可研究的参数</strong></summary>
+      <div class="accordion-body">
+        <p data-zh="绳长 L、两股绳的几何配置（角度、挂点间距）、摆锤质量、初始位移/初速（决定相位差，如需生成特定图应仔细控制释放方式）。" data-en="String length L, geometry of the two strands (angle, anchor spacing), bob mass, initial displacement and initial velocity (they set the phase difference — release carefully to obtain a desired pattern).">绳长 L、两股绳的几何配置（角度、挂点间距）、摆锤质量、初始位移/初速（决定相位差，如需生成特定图应仔细控制释放方式）。</p>
+      </div>
+    </details>
+    
+
+    <h2 data-zh="参考资料链接" data-en="Reference Links">参考资料链接</h2>
+    <div class="ref-links-box">
+      
+      <ul class="ref-links">
+        
+        <li>
+          <a href="https://youtu.be/aTSvwoESDUg" target="_blank" rel="noopener noreferrer">Lissajous figures (youtube, GetAClass - Physics, 20.09.2025)</a>
+          
+            <span class="link-tag" data-zh="&#9654; 视频" data-en="&#9654; Video">&#9654; 视频</span>
+          
+        </li>
+        
+        <li>
+          <a href="https://youtu.be/V9Iv7foI2i4" target="_blank" rel="noopener noreferrer">Sand pendulum || Lissajous patterns || science experiment (youtube, RV TUTORIALS, 07.02.2018)</a>
+          
+            <span class="link-tag" data-zh="&#9654; 视频" data-en="&#9654; Video">&#9654; 视频</span>
+          
+        </li>
+        
+        <li>
+          <a href="https://youtu.be/uPbzhxYTioM" target="_blank" rel="noopener noreferrer">(youtube, Homemade Science with Bruce Yeany, 29.03.2017)</a>
+          
+            <span class="link-tag" data-zh="&#9654; 视频" data-en="&#9654; Video">&#9654; 视频</span>
+          
+        </li>
+        
+        <li>
+          <a href="https://en.wikipedia.org/wiki/Harmonograph" target="_blank" rel="noopener noreferrer">Wikipedia: Harmonograph</a>
+          
+            <span class="link-tag" data-zh="维基百科" data-en="Wikipedia">维基百科</span>
+          
+        </li>
+        
+        <li>
+          <a href="https://en.wikipedia.org/wiki/Lissajous_curve" target="_blank" rel="noopener noreferrer">Wikipedia: Lissajous curve</a>
+          
+            <span class="link-tag" data-zh="维基百科" data-en="Wikipedia">维基百科</span>
+          
+        </li>
+        
+        <li>
+          <a href="https://doi.org/10.59277/RomRepPhys.2023.75.911" target="_blank" rel="noopener noreferrer">figures. Rom. Rep. Phys. 75, 4, 911 (2023)</a>
+          
+            <span class="link-tag" data-zh="论文" data-en="Paper">论文</span>
+          
+        </li>
+        
+        <li>
+          <a href="https://doi.org/10.1007/s11012-020-01197-z" target="_blank" rel="noopener noreferrer">models in planar motion of a pendulum. Meccanica 55, 9, 1655-1677 (2020)</a>
+          
+            <span class="link-tag" data-zh="论文" data-en="Paper">论文</span>
+          
+        </li>
+        
+        <li>
+          <a href="https://doi.org/10.1088/0031-9120/48/3/F05" target="_blank" rel="noopener noreferrer">phosphorescent foil. Phys. Educ. 48, 3, 282-284 (2013)</a>
+          
+            <span class="link-tag" data-zh="论文" data-en="Paper">论文</span>
+          
+        </li>
+        
+        <li>
+          <a href="https://doi.org/10.1023/B:SCED.0000041830.98845.5f" target="_blank" rel="noopener noreferrer">Education 13, 4-5, 401-415 (2004)</a>
+          
+            <span class="link-tag" data-zh="论文" data-en="Paper">论文</span>
+          
+        </li>
+        
+        <li>
+          <a href="https://doi.org/10.1119/1.1309521" target="_blank" rel="noopener noreferrer">R. J. Whitaker. Harmonographs. I. Pendulum design. Am. J. Phys. 69, 2, 162-173 (2001)</a>
+          
+            <span class="link-tag" data-zh="论文" data-en="Paper">论文</span>
+          
+        </li>
+        
+        <li>
+          <a href="https://kvant.mccme.ru/1979/02/slozhenie_vzaimno_perpendikuly.htm" target="_blank" rel="noopener noreferrer">М. Грабовский. Сложение взаимно перпендикулярных колебаний // Квант, №2, 23 (1979)</a>
+          
+            <span class="link-tag" data-zh="网页" data-en="Web">网页</span>
+          
+        </li>
+        
+        <li>
+          <a href="https://en.wikibooks.org/wiki/Trigonometry/For_Enthusiasts/Lissajous_Figures" target="_blank" rel="noopener noreferrer">Lissajous Curve (wikibooks.org, 20/08/2014)</a>
+          
+            <span class="link-tag" data-zh="网页" data-en="Web">网页</span>
+          
+        </li>
+        
+      </ul>
+      
+    </div>
+
+    <h2 data-zh="参考资料" data-en="References">参考资料</h2>
+    <div class="ref-box">
+      <ul>
+        
+        <li data-zh="期刊：R. J. Whitaker, &#34;Harmonographs. I. Pendulum design&#34;, Am. J. Phys. 69, 162 (2001)——谐波绘图仪/双摆设计" data-en="R. J. Whitaker, &#39;Harmonographs. I. Pendulum design&#39;, Am. J. Phys. 69, 162 (2001) — harmonograph / double-pendulum design.">期刊：R. J. Whitaker, &#34;Harmonographs. I. Pendulum design&#34;, Am. J. Phys. 69, 162 (2001)——谐波绘图仪/双摆设计</li>
+        
+        <li data-zh="期刊：Z. Navrátil &amp; L. Poláček, &#34;Lissajous figures drawn by a Blackburn pendulum on phosphorescent foil&#34;, Phys. Educ. 48, 282 (2013)—— 在荧光箔上绘制图的波威克摆" data-en="Z. Navrátil &amp; L. Poláček, &#39;Lissajous figures drawn by a Blackburn pendulum on phosphorescent foil&#39;, Phys. Educ. 48, 282 (2013).">期刊：Z. Navrátil &amp; L. Poláček, &#34;Lissajous figures drawn by a Blackburn pendulum on phosphorescent foil&#34;, Phys. Educ. 48, 282 (2013)—— 在荧光箔上绘制图的波威克摆</li>
+        
+        <li data-zh="期刊：T. B. Greenslade Jr. &#34;All about Lissajous figures&#34;, Phys. Teach. 31, 364 (1993)——综合性论述。" data-en="T. B. Greenslade Jr., &#39;All about Lissajous figures&#39;, Phys. Teach. 31, 364 (1993) — comprehensive account.">期刊：T. B. Greenslade Jr. &#34;All about Lissajous figures&#34;, Phys. Teach. 31, 364 (1993)——综合性论述。</li>
+        
+        <li data-zh="视频：GetAClass &#34;Lissajous figures&#34;、RV TUTORIALS &#34;Sand pendulum, Lissajous patterns&#34; 等，直观演示图形。" data-en="Videos: GetAClass &#39;Lissajous figures&#39;, RV TUTORIALS &#39;Sand pendulum, Lissajous patterns&#39;.">视频：GetAClass &#34;Lissajous figures&#34;、RV TUTORIALS &#34;Sand pendulum, Lissajous patterns&#34; 等，直观演示图形。</li>
+        
+        <li data-zh="概念条目：Wikipedia 的 Lissajous curve、Harmonograph。" data-en="Concepts: Wikipedia entries on Lissajous curve, Harmonograph.">概念条目：Wikipedia 的 Lissajous curve、Harmonograph。</li>
+        
+      </ul>
+    </div>
+  </article>
+
+  <nav class="page-nav">
+    <div class="nav-prev">
+      
+        <a href="problem4.html" data-zh="&larr; 上一题（第4题）" data-en="&larr; Previous (Problem 4)">&larr; 上一题（第4题）</a>
+      
+    </div>
+    <div class="nav-next">
+      
+        <a href="problem6.html" data-zh="下一题（第6题）&rarr;" data-en="Next (Problem 6) &rarr;">下一题（第6题）&rarr;</a>
+      
+    </div>
+  </nav>
+</main>
+
+<footer>
+  <p data-zh="解析整理：基于 IYPT 2027 官方题目与参考工具手册（First Day Draft, July 16, 2026）" data-en="Compiled from the official IYPT 2027 problems and the Reference Kit (First Day Draft, July 16, 2026)">解析整理：基于 IYPT 2027 官方题目与参考工具手册（First Day Draft, July 16, 2026）</p>
+</footer>
+
+<script src="js/i18n.js"></script>
+</body>
+</html>

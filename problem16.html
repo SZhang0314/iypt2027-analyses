@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title data-zh="第16题　磁力旋转木马" data-en="Problem 16 · Magnetic Carousel">第16题　磁力旋转木马</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="page-problem">
+<button class="theme-switch" id="themeSwitch" aria-label="切换暗色模式" title="切换暗色/亮色模式">
+  <span class="icon-light">☀️</span>
+  <span class="icon-dark">🌙</span>
+</button>
+
+<script>
+(function(){
+  const btn = document.getElementById('themeSwitch');
+  const html = document.documentElement;
+  
+  // 读取本地保存的主题
+  const saved = localStorage.getItem('iypt-theme');
+  if (saved) html.setAttribute('data-theme', saved);
+  
+  btn.addEventListener('click', () => {
+    const current = html.getAttribute('data-theme');
+    const next = current === 'dark' ? 'light' : 'dark';
+    html.setAttribute('data-theme', next);
+    localStorage.setItem('iypt-theme', next);
+  });
+})();
+</script>
+
+<div class="lang-switch">
+  <button data-lang="zh" class="active">中文</button>
+  <button data-lang="en">EN</button>
+</div>
+
+<nav class="top-bar container">
+  <a href="index.html" class="home-link" data-zh="&larr; 返回题目列表" data-en="&larr; Back to problem list">&larr; 返回题目列表</a>
+</nav>
+
+<main class="container">
+  <article>
+    <h1 data-zh="第16题　磁力旋转木马" data-en="Problem 16 · Magnetic Carousel">第16题　磁力旋转木马</h1>
+    <p class="title-en">Magnetic carousel</p>
+
+    <div class="summary-box">
+      <p data-zh="把几块钕磁铁固定在水平圆盘上，相邻磁铁取向相反。在圆盘上方水平放置一块固定的非磁性平板。当圆盘绕竖直轴旋转、把一个钢球放在平板上时，钢球可能朝圆盘旋转的相同方向或相反方向运动。请研究该现象并确定运动如何取决于相关参数。" data-en="Several neodymium magnets are fixed on a horizontal disc with alternating orientations. A fixed non-magnetic plate is placed horizontally above the disc. When the disc rotates about a vertical axis and a steel ball is placed on the plate, the ball may move in the same or in the opposite direction as the disc rotation. Investigate the phenomenon and determine how the motion depends on relevant parameters.">把几块钕磁铁固定在水平圆盘上，相邻磁铁取向相反。在圆盘上方水平放置一块固定的非磁性平板。当圆盘绕竖直轴旋转、把一个钢球放在平板上时，钢球可能朝圆盘旋转的相同方向或相反方向运动。请研究该现象并确定运动如何取决于相关参数。</p>
+    </div>
+
+    <h2 data-zh="物理原理" data-en="Physical Principles">物理原理</h2>
+    
+    <details class="principle-accordion" open>
+      <summary><strong class="i18n-title" data-zh="涡流与磁滞拖动" data-en="Eddy currents and hysteresis drag">涡流与磁滞拖动</strong></summary>
+      <div class="accordion-body">
+        <p data-zh="钢球是铁磁体。旋转的交替磁极在钢球中感生出涡流（eddy currents），或通过磁滞（hysteresis）使钢球内部磁化方向滞后于外部磁场。旋转磁场对钢球施加转矩，可使钢球被拖带旋转（类似磁滞电机/涡流制动）。" data-en="The steel ball is ferromagnetic. The rotating alternating poles induce eddy currents in the ball, or its magnetization lags the external field through hysteresis. The rotating field exerts a torque on the ball that can drag it into rotation (like a hysteresis motor or an eddy-current brake).">钢球是铁磁体。旋转的交替磁极在钢球中感生出涡流（eddy currents），或通过磁滞（hysteresis）使钢球内部磁化方向滞后于外部磁场。旋转磁场对钢球施加转矩，可使钢球被拖带旋转（类似磁滞电机/涡流制动）。</p>
+      </div>
+    </details>
+    
+    <details class="principle-accordion" open>
+      <summary><strong class="i18n-title" data-zh="同向或反向运动" data-en="Same- or opposite-direction motion">同向或反向运动</strong></summary>
+      <div class="accordion-body">
+        <p data-zh="钢球能否被拖带或反向运动取决于频率/转速、钢球与磁场的同步性。当磁场旋转较快时，钢球因惯性/涡流阻尼而滞后，可被&#34;拖动&#34;同向运动；在特定参数下，磁化滞后或涡流效应可能导致钢球反向（逆向）滚动。这与软铁磁球在旋转场中的逆向旋转研究相关。" data-en="Whether the ball is dragged along or moves oppositely depends on the rotation speed and on the synchronization between the ball and the field. If the field rotates fast, inertia and eddy damping make the ball lag, so it is &#39;dragged&#39; in the same sense; under certain parameters, magnetization lag or eddy effects make it roll in the opposite sense. This connects to studies of soft ferromagnetic balls in rotating fields.">钢球能否被拖带或反向运动取决于频率/转速、钢球与磁场的同步性。当磁场旋转较快时，钢球因惯性/涡流阻尼而滞后，可被&#34;拖动&#34;同向运动；在特定参数下，磁化滞后或涡流效应可能导致钢球反向（逆向）滚动。这与软铁磁球在旋转场中的逆向旋转研究相关。</p>
+      </div>
+    </details>
+    
+    <details class="principle-accordion" open>
+      <summary><strong class="i18n-title" data-zh="相邻反向磁极的场结构" data-en="Field structure of alternating adjacent poles">相邻反向磁极的场结构</strong></summary>
+      <div class="accordion-body">
+        <p data-zh="相邻磁铁反向排列在平板表面上方形成空间变化的磁场（多极场）。钢球感受到的磁场梯度与相位随圆盘旋转而变化，产生周期性力，驱动球的平动与滚动。磁极数、磁间距、圆盘转速决定力的大小与方向。" data-en="Alternating magnets create a multi-pole magnetic field that varies in space above the plate. The field gradient and phase seen by the ball change with the disc rotation, producing periodic forces that drive both translation and rolling of the ball. The pole count, spacing and rotation speed set the magnitude and direction of the force.">相邻磁铁反向排列在平板表面上方形成空间变化的磁场（多极场）。钢球感受到的磁场梯度与相位随圆盘旋转而变化，产生周期性力，驱动球的平动与滚动。磁极数、磁间距、圆盘转速决定力的大小与方向。</p>
+      </div>
+    </details>
+    
+    <details class="principle-accordion" open>
+      <summary><strong class="i18n-title" data-zh="可研究的参数" data-en="Tunable parameters">可研究的参数</strong></summary>
+      <div class="accordion-body">
+        <p data-zh="圆盘转速、磁铁数目与排布、磁铁强度、磁铁到平板/钢球的间隙、钢球的尺寸与材料（铁磁性质）、平板材料与摩擦。这些决定球是同向还是反向运动及速率。" data-en="Disc rotation speed, number and layout of magnets, magnet strength, gap between magnets and the plate/ball, ball size and material (ferromagnetic properties), plate material and friction — these determine whether the ball moves with or against the rotation and how fast.">圆盘转速、磁铁数目与排布、磁铁强度、磁铁到平板/钢球的间隙、钢球的尺寸与材料（铁磁性质）、平板材料与摩擦。这些决定球是同向还是反向运动及速率。</p>
+      </div>
+    </details>
+    
+
+    <h2 data-zh="参考资料链接" data-en="Reference Links">参考资料链接</h2>
+    <div class="ref-links-box">
+      
+      <ul class="ref-links">
+        
+        <li>
+          <a href="https://www.youtube.com/shorts/mBdkqGopKFI" target="_blank" rel="noopener noreferrer">Белецкий (youtube, Игорь Белецкий (investigator), 13.05.2025)</a>
+          
+            <span class="link-tag" data-zh="&#9654; 视频" data-en="&#9654; Video">&#9654; 视频</span>
+          
+        </li>
+        
+        <li>
+          <a href="https://youtu.be/Yn5Iw2qkWyY" target="_blank" rel="noopener noreferrer">Как работает гистерезисный двигатель? (youtube, GetAClass Физика в опытах и</a>
+          
+            <span class="link-tag" data-zh="&#9654; 视频" data-en="&#9654; Video">&#9654; 视频</span>
+          
+        </li>
+        
+        <li>
+          <a href="https://youtu.be/0svgW6CPGKU" target="_blank" rel="noopener noreferrer">How does a hysteresis motor work? (youtube, GetAClass - Physics, 20.06.2026)</a>
+          
+            <span class="link-tag" data-zh="&#9654; 视频" data-en="&#9654; Video">&#9654; 视频</span>
+          
+        </li>
+        
+        <li>
+          <a href="https://en.wikipedia.org/wiki/Eddy_current" target="_blank" rel="noopener noreferrer">Wikipedia: Eddy current</a>
+          
+            <span class="link-tag" data-zh="维基百科" data-en="Wikipedia">维基百科</span>
+          
+        </li>
+        
+        <li>
+          <a href="https://en.wikipedia.org/wiki/Ferromagnetism" target="_blank" rel="noopener noreferrer">Wikipedia: Ferromagnetism</a>
+          
+            <span class="link-tag" data-zh="维基百科" data-en="Wikipedia">维基百科</span>
+          
+        </li>
+        
+        <li>
+          <a href="https://en.wikipedia.org/wiki/Magnetic_hysteresis" target="_blank" rel="noopener noreferrer">Wikipedia: Magnetic hysteresis</a>
+          
+            <span class="link-tag" data-zh="维基百科" data-en="Wikipedia">维基百科</span>
+          
+        </li>
+        
+        <li>
+          <a href="https://doi.org/10.1038/s41598-025-02214-5" target="_blank" rel="noopener noreferrer">Rep. 15, 1, 18194 (2025)</a>
+          
+            <span class="link-tag" data-zh="论文" data-en="Paper">论文</span>
+          
+        </li>
+        
+        <li>
+          <a href="https://doi.org/10.1038/s41586-021-03966-6" target="_blank" rel="noopener noreferrer">magnetic manipulation of conductive non-magnetic objects. Nature 598, 439-443 (2021)</a>
+          
+            <span class="link-tag" data-zh="论文" data-en="Paper">论文</span>
+          
+        </li>
+        
+        <li>
+          <a href="https://doi.org/10.1103/physreve.102.042201" target="_blank" rel="noopener noreferrer">spinning fields. Phys. Rev. E 102, 4, 042201 (2020)</a>
+          
+            <span class="link-tag" data-zh="论文" data-en="Paper">论文</span>
+          
+        </li>
+        
+        <li>
+          <a href="https://doi.org/10.1016/j.jmmm.2018.12.073" target="_blank" rel="noopener noreferrer">magnetic field. J. Magn. Magn. Mater. 476, 376-381 (2019)</a>
+          
+            <span class="link-tag" data-zh="论文" data-en="Paper">论文</span>
+          
+        </li>
+        
+        <li>
+          <a href="https://doi.org/10.1209/0295-5075/112/50003" target="_blank" rel="noopener noreferrer">C. Gissinger. Wave-induced motion of magnetic spheres. Europhys. Lett. 112, 5, 50003 (2015)</a>
+          
+            <span class="link-tag" data-zh="论文" data-en="Paper">论文</span>
+          
+        </li>
+        
+        <li>
+          <a href="https://web.archive.org/web/20171010231323/https://www.phys.ens.fr/~gissinger/pdf/Gissinge" target="_blank" rel="noopener noreferrer">https://doi.org/10.1209/0295-5075/112/50003, arXiv:1601.01111 [cond-mat.soft]</a>
+          
+            <span class="link-tag" data-zh="网页" data-en="Web">网页</span>
+          
+        </li>
+        
+        <li>
+          <a href="https://www.magneticgames.eu/2016/01/07/free-energy-george-greens-magnetic-ring-vortex-spin-v2/" target="_blank" rel="noopener noreferrer">Games, 01/07/2016)</a>
+          
+            <span class="link-tag" data-zh="网页" data-en="Web">网页</span>
+          
+        </li>
+        
+      </ul>
+      
+    </div>
+
+    <h2 data-zh="参考资料" data-en="References">参考资料</h2>
+    <div class="ref-box">
+      <ul>
+        
+        <li data-zh="概念：Wikipedia 的 Eddy current、Ferromagnetism、Magnetic hysteresis、Remanence、Lenz’s law、Magnetic dipole、Neodymium magnet。" data-en="Concepts: Wikipedia entries on Eddy current, Ferromagnetism, Magnetic hysteresis, Remanence, Lenz&#39;s law, Magnetic dipole, Neodymium magnet.">概念：Wikipedia 的 Eddy current、Ferromagnetism、Magnetic hysteresis、Remanence、Lenz’s law、Magnetic dipole、Neodymium magnet。</li>
+        
+        <li data-zh="期刊：Y. Y. Chau, R.-Y. Zhang, W. Wen, &#34;Reverse rotation of soft ferromagnetic ball in rotating magnetic field&#34;, J. Magn. Magn. Mater. 476, 376 (2019)——软铁磁球在旋转场中的反向旋转，与本题直接相关。" data-en="Y. Y. Chau, R.-Y. Zhang, W. Wen, &#39;Reverse rotation of soft ferromagnetic ball in rotating magnetic field&#39;, J. Magn. Magn. Mater. 476, 376 (2019) — directly relevant.">期刊：Y. Y. Chau, R.-Y. Zhang, W. Wen, &#34;Reverse rotation of soft ferromagnetic ball in rotating magnetic field&#34;, J. Magn. Magn. Mater. 476, 376 (2019)——软铁磁球在旋转场中的反向旋转，与本题直接相关。</li>
+        
+        <li data-zh="期刊：J. Farago 等, &#34;Counterrotation of magnetic beads in spinning fields&#34;, Phys. Rev. E 102, 042201 (2020)——磁性粒子在旋转场中的逆向旋转。" data-en="J. Farago et al., &#39;Counterrotation of magnetic beads in spinning fields&#39;, Phys. Rev. E 102, 042201 (2020).">期刊：J. Farago 等, &#34;Counterrotation of magnetic beads in spinning fields&#34;, Phys. Rev. E 102, 042201 (2020)——磁性粒子在旋转场中的逆向旋转。</li>
+        
+        <li data-zh="期刊：L. M. Barker 等, &#34;Revisiting the far-field model of the force and torque induced on a conductive nonmagnetic sphere by a rotating magnetic dipole&#34;, Sci. Rep. 15, 18194 (2025)——旋转磁偶极子对球体的力与转矩。" data-en="L. M. Barker et al., &#39;Revisiting the far-field model of the force and torque induced on a conductive nonmagnetic sphere by a rotating magnetic dipole&#39;, Sci. Rep. 15, 18194 (2025).">期刊：L. M. Barker 等, &#34;Revisiting the far-field model of the force and torque induced on a conductive nonmagnetic sphere by a rotating magnetic dipole&#34;, Sci. Rep. 15, 18194 (2025)——旋转磁偶极子对球体的力与转矩。</li>
+        
+        <li data-zh="视频：GetAClass &#34;Как работает гистерезисный двигатель? / How does a hysteresis motor work?&#34;——磁滞电机原理，解释同向拖带。" data-en="Video: GetAClass &#39;How does a hysteresis motor work?&#39; — the principle behind same-direction dragging.">视频：GetAClass &#34;Как работает гистерезисный двигатель? / How does a hysteresis motor work?&#34;——磁滞电机原理，解释同向拖带。</li>
+        
+      </ul>
+    </div>
+  </article>
+
+  <nav class="page-nav">
+    <div class="nav-prev">
+      
+        <a href="problem15.html" data-zh="&larr; 上一题（第15题）" data-en="&larr; Previous (Problem 15)">&larr; 上一题（第15题）</a>
+      
+    </div>
+    <div class="nav-next">
+      
+        <a href="problem17.html" data-zh="下一题（第17题）&rarr;" data-en="Next (Problem 17) &rarr;">下一题（第17题）&rarr;</a>
+      
+    </div>
+  </nav>
+</main>
+
+<footer>
+  <p data-zh="解析整理：基于 IYPT 2027 官方题目与参考工具手册（First Day Draft, July 16, 2026）" data-en="Compiled from the official IYPT 2027 problems and the Reference Kit (First Day Draft, July 16, 2026)">解析整理：基于 IYPT 2027 官方题目与参考工具手册（First Day Draft, July 16, 2026）</p>
+</footer>
+
+<script src="js/i18n.js"></script>
+</body>
+</html>

@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title data-zh="第8题　向上驱动的圆盘" data-en="Problem 8 · Upward-Driven Disc">第8题　向上驱动的圆盘</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="page-problem">
+<button class="theme-switch" id="themeSwitch" aria-label="切换暗色模式" title="切换暗色/亮色模式">
+  <span class="icon-light">☀️</span>
+  <span class="icon-dark">🌙</span>
+</button>
+
+<script>
+(function(){
+  const btn = document.getElementById('themeSwitch');
+  const html = document.documentElement;
+  
+  // 读取本地保存的主题
+  const saved = localStorage.getItem('iypt-theme');
+  if (saved) html.setAttribute('data-theme', saved);
+  
+  btn.addEventListener('click', () => {
+    const current = html.getAttribute('data-theme');
+    const next = current === 'dark' ? 'light' : 'dark';
+    html.setAttribute('data-theme', next);
+    localStorage.setItem('iypt-theme', next);
+  });
+})();
+</script>
+
+<div class="lang-switch">
+  <button data-lang="zh" class="active">中文</button>
+  <button data-lang="en">EN</button>
+</div>
+
+<nav class="top-bar container">
+  <a href="index.html" class="home-link" data-zh="&larr; 返回题目列表" data-en="&larr; Back to problem list">&larr; 返回题目列表</a>
+</nav>
+
+<main class="container">
+  <article>
+    <h1 data-zh="第8题　向上驱动的圆盘" data-en="Problem 8 · Upward-Driven Disc">第8题　向上驱动的圆盘</h1>
+    <p class="title-en">Upward-driven disc</p>
+
+    <div class="summary-box">
+      <p data-zh="一个圆盘被夹在两个车轮之间悬挂，可作摆振动。其中一个轮由电机驱动，对圆盘施加向上的驱动力。请研究圆盘的运动。" data-en="A disc is suspended between two wheels and can oscillate like a pendulum. One of the wheels is driven by a motor, providing an upward driving force to the disc. Investigate the motion of the disc.">一个圆盘被夹在两个车轮之间悬挂，可作摆振动。其中一个轮由电机驱动，对圆盘施加向上的驱动力。请研究圆盘的运动。</p>
+    </div>
+
+    <h2 data-zh="物理原理" data-en="Physical Principles">物理原理</h2>
+    
+    <details class="principle-accordion" open>
+      <summary><strong class="i18n-title" data-zh="摆与驱动力的耦合" data-en="Coupling of pendulum and driving force">摆与驱动力的耦合</strong></summary>
+      <div class="accordion-body">
+        <p data-zh="圆盘作为单摆自由振动；驱动轮通过摩擦对圆盘施加随时间变化向上的力。这个力随圆盘角度、轮的角速度而变化，形成自激振动（Froude pendulum 类型）。" data-en="The disc oscillates as a simple pendulum; the drive wheel applies a time-varying upward force through friction. This force depends on the disc angle and the wheel&#39;s angular speed, producing a self-excited oscillation (of the Froude-pendulum type).">圆盘作为单摆自由振动；驱动轮通过摩擦对圆盘施加随时间变化向上的力。这个力随圆盘角度、轮的角速度而变化，形成自激振动（Froude pendulum 类型）。</p>
+      </div>
+    </details>
+    
+    <details class="principle-accordion" open>
+      <summary><strong class="i18n-title" data-zh="混沌动力学" data-en="Chaotic dynamics">混沌动力学</strong></summary>
+      <div class="accordion-body">
+        <p data-zh="这种时变驱动力与摆的非线性耦合，可使系统进入混沌状态——在参数某些区间出现（频段或&#34;period-doubling&#34;），并对外界初始条件具有任意性依赖。最新的 Am. J. Phys. 文章称其为&#34;稳定受迫混沌摆&#34;。" data-en="The time-varying driving force coupled nonlinearly with the pendulum can drive the system into chaos — in certain parameter windows (period-doubling cascades) with sensitive dependence on initial conditions. Recent Am. J. Phys. papers call it a &#39;steadily forced chaotic pendulum&#39;.">这种时变驱动力与摆的非线性耦合，可使系统进入混沌状态——在参数某些区间出现（频段或&#34;period-doubling&#34;），并对外界初始条件具有任意性依赖。最新的 Am. J. Phys. 文章称其为&#34;稳定受迫混沌摆&#34;。</p>
+      </div>
+    </details>
+    
+    <details class="principle-accordion" open>
+      <summary><strong class="i18n-title" data-zh="摩擦与切速等效效应" data-en="Friction and equivalent angular-speed effect">摩擦与切速等效效应</strong></summary>
+      <div class="accordion-body">
+        <p data-zh="摩擦力性质（静/动摩擦、&#34;粘滑&#34;接触力过渡）与轮的转速决定了驱动力的时间依赖。改变电机转速、轮/圆盘材质、夹持力，可观察定态振动、周期倍增与混沌进入的转变。" data-en="The friction law (static/dynamic friction, stick–slip transitions) and the wheel speed determine the time dependence of the driving force. Changing the motor speed, wheel/disc materials and clamping force reveals transitions between steady oscillations, period doubling and chaos.">摩擦力性质（静/动摩擦、&#34;粘滑&#34;接触力过渡）与轮的转速决定了驱动力的时间依赖。改变电机转速、轮/圆盘材质、夹持力，可观察定态振动、周期倍增与混沌进入的转变。</p>
+      </div>
+    </details>
+    
+    <details class="principle-accordion" open>
+      <summary><strong class="i18n-title" data-zh="可研究的参数" data-en="Tunable parameters">可研究的参数</strong></summary>
+      <div class="accordion-body">
+        <p data-zh="电机转速（驱动频率）、驱动力幅值/摩擦系数、圆盘质量与摆长、轮夹持力、阻尼。" data-en="Motor speed (driving frequency), driving amplitude / friction coefficient, disc mass and pendulum length, wheel clamping force, damping.">电机转速（驱动频率）、驱动力幅值/摩擦系数、圆盘质量与摆长、轮夹持力、阻尼。</p>
+      </div>
+    </details>
+    
+
+    <h2 data-zh="参考资料链接" data-en="Reference Links">参考资料链接</h2>
+    <div class="ref-links-box">
+      
+      <ul class="ref-links">
+        
+        <li>
+          <a href="https://doi.org/10.1119/5.0317722" target="_blank" rel="noopener noreferrer">K. T. McDonald. A driven disk with chaotic motion. Am. J. Phys. 94, 6, 486-488 (2026)</a>
+          
+            <span class="link-tag" data-zh="论文" data-en="Paper">论文</span>
+          
+        </li>
+        
+        <li>
+          <a href="https://doi.org/10.1119/5.0147893" target="_blank" rel="noopener noreferrer">L. Maas. The upward-driven disk, a steadily forced chaotic pendulum. Am. J. Phys. 93, 8, 620– 632 (2025)</a>
+          
+            <span class="link-tag" data-zh="论文" data-en="Paper">论文</span>
+          
+        </li>
+        
+        <li>
+          <a href="https://doi.org/10.3390/app12178876" target="_blank" rel="noopener noreferrer">G. Litak, M. Borowiec, and K. Dab̧ ek. The transition to chaos of pendulum systems. Appl. Sci. 12, 17, 8876 (2022)</a>
+          
+            <span class="link-tag" data-zh="论文" data-en="Paper">论文</span>
+          
+        </li>
+        
+        <li>
+          <a href="https://doi.org/10.1016/j.mechmachtheory.2017.08.016" target="_blank" rel="noopener noreferrer">as an example. Mech. Mach. Theory 119, 37-50 (2018)</a>
+          
+            <span class="link-tag" data-zh="论文" data-en="Paper">论文</span>
+          
+        </li>
+        
+        <li>
+          <a href="https://doi.org/10.1007/s11071-016-3097-2" target="_blank" rel="noopener noreferrer">with separation and reattachment. Nonlinear Dyn. 87, 2, 1045-1067 (2017)</a>
+          
+            <span class="link-tag" data-zh="论文" data-en="Paper">论文</span>
+          
+        </li>
+        
+        <li>
+          <a href="https://web.archive.org/web/20110428135801/http://litak.pollub.pl/litak_ijbc1999_561.pdf" target="_blank" rel="noopener noreferrer">–</a>
+          
+            <span class="link-tag" data-zh="网页" data-en="Web">网页</span>
+          
+        </li>
+        
+        <li>
+          <a href="https://figshare.com/articles/media/Supplementary_Material/29119823" target="_blank" rel="noopener noreferrer">Supplementary Material (Leo Maas, figshare, 23/07/2025)</a>
+          
+            <span class="link-tag" data-zh="网页" data-en="Web">网页</span>
+          
+        </li>
+        
+      </ul>
+      
+    </div>
+
+    <h2 data-zh="参考资料" data-en="References">参考资料</h2>
+    <div class="ref-box">
+      <ul>
+        
+        <li data-zh="期刊：L. Maas, &#34;The upward-driven disk, a steadily forced chaotic pendulum&#34;, Am. J. Phys. 93, 620–632 (2025)——本题同名、主要参考。" data-en="L. Maas, &#39;The upward-driven disk, a steadily forced chaotic pendulum&#39;, Am. J. Phys. 93, 620–632 (2025) — the namesake, main reference.">期刊：L. Maas, &#34;The upward-driven disk, a steadily forced chaotic pendulum&#34;, Am. J. Phys. 93, 620–632 (2025)——本题同名、主要参考。</li>
+        
+        <li data-zh="期刊：K. T. McDonald, &#34;A driven disk with chaotic motion&#34;, Am. J. Phys. 94, 486 (2026)。" data-en="K. T. McDonald, &#39;A driven disk with chaotic motion&#39;, Am. J. Phys. 94, 486 (2026).">期刊：K. T. McDonald, &#34;A driven disk with chaotic motion&#34;, Am. J. Phys. 94, 486 (2026)。</li>
+        
+        <li data-zh="期刊：G. Litak 等, &#34;The transition to chaos of pendulum systems&#34;, Appl. Sci. 12, 8876 (2022)；T. Piatkowski &amp; M. Wolski, &#34;Froude pendulum&#34; (Mech. Mach. Theory 119, 37 (2018))——混沌转变理论。" data-en="G. Litak et al., &#39;The transition to chaos of pendulum systems&#39;, Appl. Sci. 12, 8876 (2022); T. Piatkowski &amp; M. Wolski, &#39;Froude pendulum&#39;, Mech. Mach. Theory 119, 37 (2018) — chaos-transition theory.">期刊：G. Litak 等, &#34;The transition to chaos of pendulum systems&#34;, Appl. Sci. 12, 8876 (2022)；T. Piatkowski &amp; M. Wolski, &#34;Froude pendulum&#34; (Mech. Mach. Theory 119, 37 (2018))——混沌转变理论。</li>
+        
+        <li data-zh="作者附加材料 figshare（Supplementary Material）可视化图形。" data-en="Author&#39;s supplementary material on figshare (visualizations).">作者附加材料 figshare（Supplementary Material）可视化图形。</li>
+        
+      </ul>
+    </div>
+  </article>
+
+  <nav class="page-nav">
+    <div class="nav-prev">
+      
+        <a href="problem7.html" data-zh="&larr; 上一题（第7题）" data-en="&larr; Previous (Problem 7)">&larr; 上一题（第7题）</a>
+      
+    </div>
+    <div class="nav-next">
+      
+        <a href="problem9.html" data-zh="下一题（第9题）&rarr;" data-en="Next (Problem 9) &rarr;">下一题（第9题）&rarr;</a>
+      
+    </div>
+  </nav>
+</main>
+
+<footer>
+  <p data-zh="解析整理：基于 IYPT 2027 官方题目与参考工具手册（First Day Draft, July 16, 2026）" data-en="Compiled from the official IYPT 2027 problems and the Reference Kit (First Day Draft, July 16, 2026)">解析整理：基于 IYPT 2027 官方题目与参考工具手册（First Day Draft, July 16, 2026）</p>
+</footer>
+
+<script src="js/i18n.js"></script>
+</body>
+</html>
